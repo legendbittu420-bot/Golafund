@@ -1,0 +1,18 @@
+{
+  "version": "2.6.0",
+  "minSupportedVersion": "2.6.0",
+  "forceUpdate": true,
+  "maintenanceMode": false,
+  "maintenanceMessageBn": "অ্যাপটিতে নতুন ফিচার ও নিরাপত্তা আপগ্রেড চলছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।",
+  "maintenanceMessageEn": "We are rolling out new features and security upgrades. Please check back shortly.",
+  "notesBn": [
+    "নতুন ও আরও নির্ভুল লাইভ ডেটা আপডেট",
+    "উন্নত সিকিউরিটি ও অটো-আপডেট সুরক্ষা",
+    "দ্রুত লোডিং ও ক্র্যাশ-প্রুফ অভিজ্ঞতা"
+  ],
+  "notesEn": [
+    "Fresh live data accuracy improvements",
+    "Enhanced security and automatic update protection",
+    "Faster loading and stale-cache crash recovery"
+  ]
+}

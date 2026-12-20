@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<meta name="theme-color" content="#04070F">
+<title>All Mutual Fund — নেক্সট-জেন ফাইন্যান্স</title>
+<style>
+:root{
+--bg:#04070F;--bg2:#080E1C;--bg3:#0C1528;
+--panel:rgba(14,24,44,.78);--panel2:rgba(20,34,62,.9);
+--neon:#00F0FF;--neon2:#7DF9FF;--violet:#8B5CF6;--violet2:#C4B5FD;
+--gold:#FFD166;--gold2:#FFE9A8;
+--green:#00F5A0;--red:#FF4D6D;--amber:#FFB020;
+--txt:#E8F4FF;--muted:#7C93B8;
+--border:rgba(0,240,255,.18);--border2:rgba(139,92,246,.25);
+--glass:rgba(255,255,255,.04);
+--shadow:0 12px 48px rgba(0,0,0,.6);
+--glow:0 0 28px rgba(0,240,255,.22);
+--radius:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;
+background:
+ radial-gradient(1000px 520px at 8% -8%,rgba(0,240,255,.10),transparent 60%),
+ radial-gradient(900px 480px at 108% 6%,rgba(139,92,246,.12),transparent 60%),
+ linear-gradient(165deg,#04070F,#080E1C 52%,#0C1528);
+color:var(--txt);line-height:1.65;overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--neon),var(--violet));border-radius:6px}
+::-webkit-scrollbar-track{background:transparent}
+
+#splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;
+background:radial-gradient(circle at 50% 40%,#0E1E3C,#04070F 72%);transition:opacity .7s,transform .7s}
+#splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.sp-logo{width:104px;height:104px;border-radius:28px;position:relative;
+background:linear-gradient(135deg,var(--neon),var(--violet));
+display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#04070F;
+box-shadow:0 0 60px rgba(0,240,255,.45),inset 0 2px 10px rgba(255,255,255,.4);animation:spPulse 2s infinite}
+@keyframes spPulse{0%,100%{transform:scale(1);box-shadow:0 0 60px rgba(0,240,255,.45)}50%{transform:scale(1.05);box-shadow:0 0 90px rgba(139,92,246,.6)}}
+.sp-logo::after{content:'';position:absolute;inset:-5px;border-radius:33px;border:1.5px solid rgba(0,240,255,.5);animation:ring 2s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.32);opacity:0}}
+#splash h1{color:#fff;font-size:27px;letter-spacing:3px;font-weight:800;margin-top:24px;text-shadow:0 0 28px rgba(0,240,255,.55)}
+#splash .sub{color:var(--neon);font-size:10.5px;letter-spacing:5px;margin-top:7px}
+#splash .author{color:rgba(255,255,255,.32);font-size:10.5px;margin-top:36px;letter-spacing:1px}
+.sp-bar{width:170px;height:3px;background:rgba(255,255,255,.08);border-radius:3px;margin-top:24px;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:40%;border-radius:3px;background:linear-gradient(90deg,var(--neon),var(--violet));animation:load 1.4s infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+
+#auth{display:none;position:fixed;inset:0;z-index:9000;overflow-y:auto;padding:22px;
+background:radial-gradient(circle at 50% 0%,#10254A,#04070F 75%)}
+#auth.active{display:flex;align-items:center;justify-content:center}
+.auth-wrap{width:100%;max-width:420px}
+.auth-logo{text-align:center;margin-bottom:22px}
+.auth-logo .icon{width:70px;height:70px;border-radius:20px;
+background:linear-gradient(135deg,var(--neon),var(--violet));display:inline-flex;align-items:center;justify-content:center;
+font-size:28px;font-weight:900;color:#04070F;margin-bottom:12px;box-shadow:0 0 48px rgba(0,240,255,.4)}
+.auth-logo h2{color:#fff;font-size:22px;letter-spacing:1px}
+.auth-logo p{color:var(--neon);font-size:10.5px;letter-spacing:3px;margin-top:4px}
+.auth-card{background:var(--panel);backdrop-filter:blur(22px);border:1px solid var(--border);border-radius:24px;padding:28px 24px;box-shadow:var(--shadow)}
+.auth-card h3{font-size:18px;margin-bottom:3px;color:#fff}
+.auth-card .hint{color:var(--muted);font-size:11.5px;margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:10.5px;font-weight:700;color:var(--neon);letter-spacing:.6px;margin-bottom:6px}
+.field input{width:100%;padding:14px 15px;border:1.5px solid rgba(255,255,255,.1);border-radius:13px;
+font-size:15px;font-family:inherit;transition:all .22s;background:rgba(255,255,255,.04);color:#fff}
+.field input::placeholder{color:rgba(255,255,255,.25)}
+.field input:focus{outline:none;border-color:var(--neon);background:rgba(0,240,255,.06);box-shadow:0 0 0 4px rgba(0,240,255,.1)}
+.field .err{color:var(--red);font-size:10.5px;margin-top:4px;display:none}
+.field.invalid input{border-color:var(--red);background:rgba(255,77,109,.08)}
+.field.invalid .err{display:block}
+.btn{width:100%;padding:14px;border:none;border-radius:13px;font-size:14.5px;font-weight:800;
+cursor:pointer;font-family:inherit;transition:all .22s;letter-spacing:.3px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;box-shadow:0 8px 26px rgba(0,240,255,.28)}
+.btn-cyan{background:linear-gradient(135deg,var(--neon),#00B8D4);color:#04070F;box-shadow:0 8px 26px rgba(0,240,255,.25)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#04070F;box-shadow:0 8px 26px rgba(255,209,102,.28)}
+.btn-google{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--border);margin-top:11px;display:flex;align-items:center;justify-content:center;gap:9px}
+.btn-google .g{width:19px;height:19px;border-radius:50%;background:conic-gradient(#4285F4,#34A853,#FBBC05,#EA4335);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800}
+.divider{display:flex;align-items:center;gap:11px;margin:16px 0;color:var(--muted);font-size:10.5px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-foot{text-align:center;font-size:10px;color:var(--muted);margin-top:16px;line-height:1.7}
+.auth-foot b{color:var(--amber)}
+
+#app{display:none;padding-bottom:92px}
+#app.active{display:block}
+header{position:sticky;top:0;z-index:200;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;
+background:rgba(4,7,15,.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+header .brand{display:flex;align-items:center;gap:10px}
+header .bi{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--neon),var(--violet));
+display:flex;align-items:center;justify-content:center;font-weight:900;color:#04070F;font-size:15px;box-shadow:0 0 20px rgba(0,240,255,.3)}
+header .bt h1{font-size:14px;font-weight:800;color:#fff}
+header .bt span{font-size:8.5px;color:var(--neon);letter-spacing:2.2px}
+header .ub{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,rgba(0,240,255,.22),rgba(139,92,246,.22));
+border:1.5px solid var(--neon);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--neon)}
+
+.ticker-wrap{overflow:hidden;background:linear-gradient(90deg,rgba(0,240,255,.06),rgba(139,92,246,.06));border-bottom:1px solid var(--border)}
+.ticker{display:flex;gap:28px;white-space:nowrap;padding:6px 0;animation:tick 26s linear infinite;font-size:10.5px;color:var(--muted);will-change:transform}
+.ticker b{color:var(--neon);font-weight:800}
+.ticker .up{color:var(--green)}.ticker .dn{color:var(--red)}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:300;display:flex;gap:2px;overflow-x:auto;
+padding:7px 7px calc(7px + env(safe-area-inset-bottom));background:rgba(4,7,15,.94);
+backdrop-filter:blur(22px);border-top:1px solid var(--border);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;min-width:62px;padding:8px 5px;border:none;background:none;font-size:9px;
+font-weight:800;color:var(--muted);cursor:pointer;font-family:inherit;border-radius:11px;
+transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button .ic{font-size:16px;line-height:1}
+nav.tabs button.active{color:var(--neon);background:rgba(0,240,255,.1);box-shadow:0 0 16px rgba(0,240,255,.18)}
+
+main{padding:14px;max-width:920px;margin:0 auto}
+.page{display:none;animation:fade .3s}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--radius);
+padding:16px;margin-bottom:13px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+background:linear-gradient(90deg,transparent,rgba(0,240,255,.55),transparent)}
+.card h3{font-size:15px;margin-bottom:9px;display:flex;align-items:center;gap:7px;color:#fff}
+.card .meta{font-size:11.5px;color:var(--muted)}
+
+.hero{position:relative;border-radius:24px;padding:22px 20px;margin-bottom:15px;overflow:hidden;
+background:linear-gradient(135deg,#0C1E3E,#080E1C 55%,#101E3A);border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero::before{content:'';position:absolute;width:240px;height:240px;right:-70px;top:-90px;border-radius:50%;
+background:radial-gradient(circle,rgba(0,240,255,.26),transparent 70%);animation:float 8s infinite}
+.hero::after{content:'';position:absolute;width:170px;height:170px;left:-50px;bottom:-70px;border-radius:50%;
+background:radial-gradient(circle,rgba(139,92,246,.25),transparent 70%);animation:float 10s infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-16px)}}
+.hero .h-tag{font-size:9.5px;letter-spacing:2.5px;color:var(--neon);font-weight:800;margin-bottom:7px}
+.hero h2{font-size:21px;font-weight:900;color:#fff;line-height:1.35;position:relative;z-index:1}
+.hero p{font-size:12px;color:var(--muted);margin-top:7px;position:relative;z-index:1}
+.hero .h-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px;position:relative;z-index:1}
+.hero .h-stat{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:11px;padding:9px;text-align:center}
+.hero .h-stat b{display:block;font-size:16px;color:var(--neon);font-weight:900}
+.hero .h-stat span{font-size:9px;color:var(--muted)}
+
+.market-snap{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:15px}
+.ms-card{background:linear-gradient(135deg,rgba(14,24,44,.92),rgba(8,14,28,.92));border:1px solid var(--border);border-radius:15px;padding:13px 14px;position:relative;overflow:hidden}
+.ms-card::after{content:'';position:absolute;right:-18px;top:-18px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,rgba(0,240,255,.18),transparent 70%)}
+.ms-card .ms-l{font-size:9.5px;color:var(--neon);letter-spacing:1.5px;font-weight:800}
+.ms-card .ms-v{font-size:20px;font-weight:900;margin:3px 0;color:#fff}
+.ms-card .ms-c{font-size:10.5px;color:var(--green);font-weight:700}
+.ms-card .ms-c.neg{color:var(--red)}
+
+.quote{background:linear-gradient(135deg,rgba(0,240,255,.07),rgba(139,92,246,.07));border:1px solid var(--border);border-radius:18px;padding:18px 20px;margin-bottom:15px;position:relative;overflow:hidden}
+.quote::after{content:'"';position:absolute;right:12px;top:-16px;font-size:110px;color:rgba(0,240,255,.08);font-family:Georgia,serif;line-height:1}
+.quote .qt{font-size:14px;font-style:italic;line-height:1.8;position:relative;z-index:1;color:#fff}
+.quote .qa{font-size:11px;color:var(--neon);margin-top:9px;font-weight:700}
+
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.q-tile{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:15px;padding:15px 11px;cursor:pointer;transition:all .22s;text-align:center}
+.q-tile:active{transform:scale(.96);background:rgba(0,240,255,.09)}
+.q-tile .qi{font-size:23px;margin-bottom:5px}
+.q-tile .ql{font-size:11px;font-weight:800;color:var(--txt)}
+
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}
+.chip{padding:7px 14px;border-radius:18px;border:1.5px solid var(--border);background:rgba(255,255,255,.03);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--muted);transition:all .18s}
+.chip.active{background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;border-color:var(--neon);box-shadow:0 0 16px rgba(0,240,255,.3)}
+
+.search{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:13px;font-size:14px;font-family:inherit;margin-bottom:13px;background:rgba(255,255,255,.04);color:#fff}
+.search::placeholder{color:rgba(255,255,255,.26)}
+.search:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 4px rgba(0,240,255,.09)}
+
+.fund{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055);cursor:pointer}
+.fund:last-child{border-bottom:none}
+.fund .logo{width:40px;height:40px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#04070F;position:relative;overflow:hidden}
+.fund .fi{flex:1;min-width:0}
+.fund .fn{font-size:12.5px;font-weight:800;margin-bottom:2px;line-height:1.35;color:#fff}
+.fund .fc{font-size:9.5px;color:var(--muted)}
+.fund .fr{text-align:right;flex-shrink:0}
+.fund .rv{font-size:14.5px;font-weight:900}
+.fund .rv.pos{color:var(--green)}.fund .rv.neg{color:var(--red)}
+.fund .rp{font-size:8.5px;color:var(--muted)}
+
+.badge{display:inline-block;padding:2px 8px;border-radius:11px;font-size:8.5px;font-weight:800}
+.b-low{background:rgba(0,245,160,.15);color:#00F5A0}
+.b-mod{background:rgba(255,176,32,.15);color:#FFB020}
+.b-high{background:rgba(255,77,109,.15);color:#FF4D6D}
+.b-vhigh{background:rgba(255,77,109,.25);color:#FF8A9E}
+
+.qstep{margin-bottom:20px}
+.qstep label{display:block;font-size:12.5px;font-weight:800;margin-bottom:9px;color:#fff}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.qopt{padding:12px 11px;border:1.5px solid var(--border);border-radius:13px;background:rgba(255,255,255,.03);font-size:11.5px;cursor:pointer;font-family:inherit;text-align:left;transition:all .18s;line-height:1.4;color:var(--txt)}
+.qopt.sel{border-color:var(--neon);background:rgba(0,240,255,.09);font-weight:800;box-shadow:0 0 16px rgba(0,240,255,.16)}
+
+.slider-wrap{margin:9px 0}
+.slider-wrap input[type=range]{width:100%;accent-color:var(--neon);height:6px}
+.slider-labels{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:4px}
+.multi-chips{display:flex;gap:7px;flex-wrap:wrap}
+.multi-chip{padding:8px 13px;border-radius:18px;border:1.5px solid var(--border);background:rgba(255,255,255,.03);font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--muted);transition:all .18s}
+.multi-chip.sel{background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;border-color:var(--neon)}
+
+.riskometer{display:flex;gap:4px;margin:9px 0}
+.riskometer .seg{flex:1;height:8px;border-radius:4px;transition:all .22s}
+.riskometer .seg:nth-child(1){background:#00F5A0}
+.riskometer .seg:nth-child(2){background:#8BC34A}
+.riskometer .seg:nth-child(3){background:#FFC107}
+.riskometer .seg:nth-child(4){background:#FF9800}
+.riskometer .seg:nth-child(5){background:#FF4D6D}
+.riskometer .seg:nth-child(6){background:#B71C1C}
+.riskometer .seg.active{box-shadow:0 0 0 2px #fff;transform:scaleY(1.4)}
+
+.rec{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--neon);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow);position:relative}
+.rec .top{display:flex;align-items:flex-start;gap:9px}
+.rec .rk{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;flex-shrink:0}
+.rec .nm{font-size:13.5px;font-weight:900;line-height:1.4;color:#fff}
+.rec .am{font-size:10px;color:var(--muted);margin-top:2px}
+.rec .stats2{display:flex;gap:13px;margin-top:11px;flex-wrap:wrap}
+.rec .s2{font-size:9.5px;color:var(--muted)}
+.rec .s2 b{display:block;font-size:13.5px;color:var(--neon);font-weight:900}
+.rec .why{font-size:11px;color:var(--muted);margin-top:9px;line-height:1.7;background:rgba(0,240,255,.04);padding:9px 11px;border-radius:9px;border-left:2px solid var(--neon)}
+.rec .why b{color:var(--neon)}
+.rec-badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:9px;font-weight:800;margin-left:6px}
+.rb-highest{background:linear-gradient(135deg,#00F5A0,#00B248);color:#04070F}
+.rb-rec{background:rgba(0,240,255,.2);color:var(--neon)}
+.rb-mod{background:rgba(255,176,32,.2);color:var(--amber)}
+.rb-low{background:rgba(255,77,109,.2);color:var(--red)}
+
+.detail-modal{position:fixed;inset:0;background:rgba(2,5,12,.85);backdrop-filter:blur(6px);z-index:9500;display:none;align-items:flex-end;justify-content:center}
+.detail-modal.active{display:flex}
+.detail-sheet{background:linear-gradient(160deg,#0C1E3E,#080E1C);border:1px solid var(--border);border-radius:24px 24px 0 0;padding:22px;width:100%;max-width:520px;max-height:86vh;overflow-y:auto;animation:slideUp .3s;box-shadow:0 -10px 50px rgba(0,240,255,.12)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:none}}
+.detail-sheet h3{font-size:15.5px;margin-bottom:3px;color:#fff}
+.detail-sheet .close{float:right;font-size:21px;cursor:pointer;color:var(--muted);line-height:1;padding:2px 6px}
+.detail-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.detail-row span{color:var(--muted)}
+.detail-row b{color:#fff}
+
+.freq-btns{display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap}
+.freq-btn{flex:1;min-width:66px;padding:9px;border:1.5px solid var(--border);border-radius:9px;background:rgba(255,255,255,.03);font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--muted)}
+.freq-btn.sel{background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;border-color:var(--neon)}
+.rate-btns{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:11px}
+.rate-btn{padding:7px 13px;border:1.5px solid var(--border);border-radius:9px;background:rgba(255,255,255,.03);font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--muted)}
+.rate-btn.sel{background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;border-color:var(--neon)}
+.calc-row{display:flex;gap:9px;margin-bottom:9px}
+.calc-row>div{flex:1}
+.calc-row label{font-size:10px;font-weight:800;color:var(--neon);display:block;margin-bottom:4px;letter-spacing:.3px}
+.calc-row input,.calc-row select{width:100%;padding:11px;border:1.5px solid var(--border);border-radius:11px;font-size:13.5px;font-family:inherit;background:rgba(255,255,255,.04);color:#fff}
+.calc-row input:focus,.calc-row select:focus{outline:none;border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,240,255,.1)}
+.calc-result{background:rgba(0,240,255,.04);border:1px solid rgba(0,240,255,.18);border-radius:13px;padding:15px;margin-top:11px;text-align:center}
+.calc-result .big{font-size:25px;font-weight:900;background:linear-gradient(135deg,var(--neon),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.calc-result .small{font-size:10.5px;color:var(--muted);margin-top:3px}
+.calc-result .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.calc-result .grid .item{background:rgba(255,255,255,.04);border-radius:9px;padding:9px;font-size:10px;color:var(--muted)}
+.calc-result .grid .item b{display:block;font-size:14.5px;color:#fff;font-weight:900;margin-top:2px}
+
+.ind-card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:15px;margin-bottom:11px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.ind-card:active{transform:scale(.98)}
+.ind-card::after{content:'→';position:absolute;right:14px;top:15px;font-size:17px;color:var(--neon);opacity:.6}
+.ind-card .ii{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:9px;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(139,92,246,.15));border:1px solid var(--border)}
+.ind-card .in{font-size:14.5px;font-weight:900;color:#fff;margin-bottom:3px}
+.ind-card .id{font-size:11px;color:var(--muted);line-height:1.6}
+.ind-card .ig{display:inline-block;margin-top:7px;font-size:9.5px;font-weight:800;color:var(--green);background:rgba(0,245,160,.12);padding:3px 9px;border-radius:9px}
+
+.acc-item{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:14px;margin-bottom:9px;cursor:pointer}
+.acc-item h4{font-size:13px;color:#fff;margin-bottom:3px;display:flex;align-items:center;gap:7px}
+.acc-item .acc-a{display:none;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07);font-size:11.5px;color:var(--muted);line-height:1.8}
+.acc-item.open .acc-a{display:block}
+.acc-item .num{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;flex-shrink:0}
+
+.goal-result{background:rgba(0,245,160,.05);border:1px solid rgba(0,245,160,.22);border-radius:13px;padding:15px;margin-top:11px}
+.goal-result .row{display:flex;justify-content:space-between;font-size:11.5px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.goal-result .row b{color:#fff}
+
+.tip-card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:16px;margin-bottom:11px;position:relative;overflow:hidden;transition:all .22s}
+.tip-card:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(0,240,255,.1)}
+.tip-card .ti{font-size:35px;margin-bottom:9px;filter:drop-shadow(0 0 10px rgba(0,240,255,.35))}
+.tip-card .tt{font-size:13.5px;font-weight:900;color:#fff;margin-bottom:5px}
+.tip-card .tb{font-size:11.5px;color:var(--muted);line-height:1.8}
+
+.comm-card{background:linear-gradient(135deg,rgba(0,240,255,.07),rgba(139,92,246,.05));border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:13px}
+.comm-card .ci{font-size:36px;margin-bottom:7px}
+.comm-card .cn{font-size:15px;font-weight:900;color:#fff;margin-bottom:5px}
+.comm-card .cd{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:11px}
+.comm-fund{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:11px;padding:11px;margin-bottom:7px}
+.comm-fund .cfn{font-size:12.5px;font-weight:800;color:#fff}
+.comm-fund .cfm{font-size:10.5px;color:var(--muted);margin-top:2px}
+.comm-fund .cfr{font-size:11.5px;font-weight:800;color:var(--green);margin-top:3px}
+
+.alloc-card{background:linear-gradient(135deg,rgba(0,240,255,.06),rgba(139,92,246,.04));border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:13px}
+.alloc-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:11.5px}
+.alloc-row:last-child{border-bottom:none}
+.alloc-row .al-cat{display:flex;align-items:center;gap:7px}
+.alloc-row .al-pct{font-weight:900;color:var(--neon)}
+.alloc-bar{height:6px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:5px}
+.alloc-bar .fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--neon),var(--violet));transition:width .45s}
+
+.sip-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:9px}
+.sip-card .sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.sip-card .sc-name{font-size:12.5px;font-weight:800;color:#fff}
+.sip-card .sc-amt{font-size:14.5px;font-weight:900;color:var(--neon)}
+.sip-card .sc-meta{font-size:10px;color:var(--muted)}
+.sip-card .sc-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:7px}
+.sip-card .sc-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--neon),var(--violet));transition:width .45s}
+
+.news-item{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.news-item:last-child{border-bottom:none}
+.news-item .ni-icon{font-size:19px;flex-shrink:0}
+.news-item .ni-body{flex:1}
+.news-item .ni-title{font-size:11.5px;font-weight:800;color:#fff;line-height:1.4}
+.news-item .ni-time{font-size:9px;color:var(--muted);margin-top:2px}
+
+.risk-bar{height:10px;border-radius:5px;background:linear-gradient(90deg,#00F5A0,#8BC34A,#FFC107,#FF9800,#FF4D6D,#B71C1C);position:relative;margin:9px 0}
+.risk-bar .marker{position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #080E1C;transform:translateX(-50%);transition:left .45s}
+
+.tax-result{background:rgba(255,176,32,.06);border:1px solid rgba(255,176,32,.22);border-radius:13px;padding:15px;margin-top:11px;font-size:11.5px;color:#FFD166;line-height:1.9}
+.tax-result .row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.tax-result .row b{color:#fff}
+
+.exp-form{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:11px}
+.exp-form .ef-row{display:flex;gap:7px;margin-bottom:7px}
+.exp-form input,.exp-form select{flex:1;padding:10px;border:1.5px solid var(--border);border-radius:9px;font-size:12.5px;font-family:inherit;background:rgba(255,255,255,.04);color:#fff}
+.exp-form input:focus,.exp-form select:focus{outline:none;border-color:var(--neon)}
+.exp-form .ef-btn{width:100%;padding:10px;border:none;border-radius:9px;background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit}
+.exp-cat-title{font-size:11.5px;font-weight:900;color:var(--neon);margin:11px 0 5px;display:flex;align-items:center;gap:5px}
+.exp-item{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.055);border-radius:9px;margin-bottom:5px;font-size:11.5px}
+.exp-item .ei-name{color:#fff;font-weight:700;display:flex;align-items:center;gap:5px}
+.exp-item .ei-amt{color:var(--neon);font-weight:900}
+.exp-item .ei-del{background:none;border:none;color:var(--red);cursor:pointer;font-size:14px;padding:2px 5px}
+.exp-total{background:linear-gradient(135deg,rgba(0,240,255,.08),rgba(139,92,246,.06));border:1px solid var(--border);border-radius:15px;padding:15px;margin-top:13px}
+.exp-total .et-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:12.5px}
+.exp-total .et-row:last-child{border-bottom:none}
+.exp-total .et-row b{color:#fff;font-weight:900}
+.exp-total .et-row .et-highlight{color:var(--neon);font-size:15px}
+
+.gt-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:9px}
+.gt-card .gt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.gt-card .gt-name{font-size:12.5px;font-weight:800;color:#fff}
+.gt-card .gt-pct{font-size:13.5px;font-weight:900;color:var(--neon)}
+.gt-card .gt-meta{font-size:10px;color:var(--muted)}
+.gt-bar{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin-top:7px}
+.gt-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--neon));transition:width .45s}
+
+.edu-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:11px}
+.edu-card .ec-title{font-size:13px;font-weight:900;color:#fff;margin-bottom:7px;display:flex;align-items:center;gap:7px}
+.edu-card .ec-body{font-size:11.5px;color:var(--muted);line-height:1.8}
+
+.income-box{background:linear-gradient(135deg,rgba(0,245,160,.08),rgba(0,240,255,.05));border:1px solid rgba(0,245,160,.3);border-radius:18px;padding:16px;margin-bottom:13px}
+.income-box .ib-val{font-size:26px;font-weight:900;color:var(--green)}
+.income-box .ib-lbl{font-size:10.5px;color:var(--muted)}
+.income-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12px}
+.income-row:last-child{border-bottom:none}
+.income-row b{color:#fff}
+
+.swp-result{background:rgba(0,240,255,.04);border:1px solid rgba(0,240,255,.2);border-radius:13px;padding:15px;margin-top:11px}
+.swp-result .big{font-size:23px;font-weight:900;color:var(--neon);text-align:center;margin-bottom:7px}
+.swp-result .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:11.5px}
+.swp-result .row b{color:#fff}
+
+.ai-box{background:linear-gradient(135deg,rgba(139,92,246,.1),rgba(0,240,255,.06));border:1px solid var(--border2);border-radius:18px;padding:16px;margin-bottom:13px}
+.ai-msg{background:rgba(255,255,255,.05);border:1px solid rgba(139,92,246,.25);border-radius:13px;padding:11px;margin-bottom:9px;font-size:12px;line-height:1.7}
+.ai-msg.user{background:rgba(0,240,255,.08);border-color:rgba(0,240,255,.25);text-align:right}
+.ai-input-row{display:flex;gap:7px;margin-top:9px}
+.ai-input-row input{flex:1;padding:11px;border:1.5px solid var(--border);border-radius:11px;font-size:12.5px;font-family:inherit;background:rgba(255,255,255,.04);color:#fff}
+.ai-input-row button{padding:11px 18px;border:none;border-radius:11px;background:linear-gradient(135deg,var(--neon),var(--violet));color:#04070F;font-weight:800;cursor:pointer;font-family:inherit;font-size:12.5px}
+
+.pt-card{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:13px;margin-bottom:9px}
+.pt-card .pt-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.pt-card .pt-name{font-size:12.5px;font-weight:800;color:#fff}
+.pt-card .pt-val{font-size:14.5px;font-weight:900;color:var(--neon)}
+.pt-card .pt-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;margin-top:3px}
+.pt-card .pt-gain{color:var(--green);font-weight:800}
+.pt-card .pt-loss{color:var(--red);font-weight:800}
+.pt-bar{height:5px;background:rgba(255,255,255,.08);border-radius:3px;overflow:hidden;margin-top:7px}
+.pt-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--neon),var(--violet));transition:width .45s}
+
+.sound-btn{position:fixed;bottom:94px;right:14px;z-index:400;width:42px;height:42px;border-radius:50%;background:rgba(8,14,28,.92);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:all .22s;backdrop-filter:blur(10px)}
+.sound-btn:active{transform:scale(.9)}
+.sound-btn.off{opacity:.4}
+
+#toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%) translateY(18px);background:rgba(8,14,28,.96);border:1px solid var(--neon);color:#fff;padding:11px 22px;border-radius:28px;font-size:12px;z-index:9999;opacity:0;transition:all .28s;pointer-events:none;white-space:nowrap;max-width:90vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 0 26px rgba(0,240,255,.28)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.disc{background:rgba(255,176,32,.06);border:1px solid rgba(255,176,32,.22);border-radius:13px;padding:13px 15px;font-size:10.5px;color:#FFD166;line-height:1.7;margin-top:15px}
+.disc b{color:var(--red)}
+
+.empty{text-align:center;padding:44px 18px;color:var(--muted)}
+.empty .ic{font-size:42px;margin-bottom:11px;opacity:.55}
+
+.offline-banner{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.35);border-radius:11px;padding:9px 13px;font-size:10.5px;color:#FF8A9E;margin-bottom:11px;display:none;align-items:center;gap:7px}
+.offline-banner.show{display:flex}
+.offline-banner .dot{width:7px;height:7px;border-radius:50%;background:#FF4D6D;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.real-return-box{background:rgba(0,245,160,.06);border:1px solid rgba(0,245,160,.28);border-radius:13px;padding:13px;margin-top:11px}
+.real-return-box .rr-row{display:flex;justify-content:space-between;font-size:11.5px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.055)}
+.real-return-box .rr-row:last-child{border-bottom:none}
+.real-return-box .rr-row b{color:#00F5A0}
+.real-return-box .rr-big{font-size:21px;font-weight:900;color:#00F5A0;text-align:center;margin-bottom:7px}
+
+.exposure-bar{display:flex;height:22px;border-radius:11px;overflow:hidden;margin:9px 0}
+.exposure-bar .seg{display:flex;align-items:center;justify-content:center;font-size:8.5px;font-weight:800;color:#04070F;min-width:2px}
+.exposure-legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}
+.exposure-legend .el{display:flex;align-items:center;gap:4px;font-size:9.5px;color:var(--muted)}
+.exposure-legend .el .sw{width:9px;height:9px;border-radius:2px}
+
+.rolling-chart{display:flex;align-items:flex-end;gap:4px;height:86px;padding:7px 0}
+.rolling-chart .bar{flex:1;border-radius:4px 4px 0 0;min-height:4px;position:relative;transition:height .4s}
+.rolling-chart .bar:hover{opacity:.8}
+.rolling-chart .bar .lbl{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:7.5px;color:var(--muted);white-space:nowrap}
+.rolling-wrap{position:relative;padding-bottom:19px}
+
+.exit-warn{background:rgba(255,77,109,.08);border:1px solid rgba(255,77,109,.35);border-radius:11px;padding:11px;margin-top:9px;font-size:11.5px;color:#FF8A9E}
+.exit-warn.safe{background:rgba(0,245,160,.08);border-color:rgba(0,245,160,.35);color:#00F5A0}
+.exit-warn b{font-weight:900}
+
+.bench-compare{margin-top:13px}
+.bench-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:11.5px}
+.bench-row:last-child{border-bottom:none}
+.bench-row .br-name{color:var(--muted)}
+.bench-row .br-val{font-weight:900;color:#fff}
+.bench-row .br-win{color:var(--green)}
+.bench-row .br-lose{color:var(--red)}
+
+.cart-badge{position:fixed;bottom:94px;left:14px;z-index:400;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--neon),var(--violet));display:none;align-items:center;justify-content:center;font-size:17px;cursor:pointer;box-shadow:0 4px 18px rgba(0,240,255,.35);transition:all .22s}
+.cart-badge:active{transform:scale(.9)}
+.cart-badge .cb-count{position:absolute;top:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
+
+.basket-card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:15px;margin-bottom:11px;cursor:pointer;transition:all .22s}
+.basket-card:active{transform:scale(.98)}
+.basket-card .bk-icon{font-size:26px;margin-bottom:5px}
+.basket-card .bk-name{font-size:13.5px;font-weight:900;color:#fff}
+.basket-card .bk-desc{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.basket-card .bk-count{font-size:9.5px;color:var(--neon);margin-top:5px;font-weight:800}
+
+.nfo-item{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:13px;margin-bottom:9px}
+.nfo-item .nfo-name{font-size:12.5px;font-weight:900;color:#fff}
+.nfo-item .nfo-amc{font-size:10px;color:var(--muted);margin-top:2px}
+.nfo-item .nfo-tag{display:inline-block;padding:2px 7px;border-radius:7px;font-size:8.5px;font-weight:800;margin-top:5px;background:rgba(0,240,255,.12);color:var(--neon)}
+.nfo-item .nfo-review{font-size:10.5px;color:var(--muted);margin-top:7px;line-height:1.6}
+
+.swp-plan-result{background:rgba(0,240,255,.04);border:1px solid rgba(0,240,255,.18);border-radius:13px;padding:15px;margin-top:11px}
+.swp-plan-result .row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.055);font-size:11.5px}
+.swp-plan-result .row b{color:#fff}
+.swp-plan-result .warn{background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.28);border-radius:9px;padding:9px;margin-top:9px;font-size:10.5px;color:#FF8A9E}
+
+.roundup-box{background:linear-gradient(135deg,rgba(0,245,160,.07),rgba(0,240,255,.04));border:1px solid rgba(0,245,160,.22);border-radius:17px;padding:15px;margin-bottom:13px}
+.roundup-box .rb-val{font-size:23px;font-weight:900;color:var(--green);text-align:center;margin:7px 0}
+.roundup-box .rb-label{font-size:10.5px;color:var(--muted);text-align:center}
+
+.f-index{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+.f-idx-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:13px;cursor:pointer;transition:all .2s}
+.f-idx-card:active{transform:scale(.97)}
+.f-idx-card .fi-num{font-size:9px;font-weight:800;color:var(--neon);letter-spacing:1.2px}
+.f-idx-card .fi-t{font-size:11.5px;font-weight:800;color:#fff;margin-top:2px}
+.f-idx-card .fi-d{font-size:9.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* ============ REPORT CARD FEATURE ============ */
+.profile-pick{display:flex;align-items:center;gap:12px;padding:13px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;margin-bottom:9px;cursor:pointer;transition:all .2s}
+.profile-pick:hover{border-color:var(--neon)}
+.profile-pick.selected{border-color:var(--neon);background:rgba(0,240,255,.07);box-shadow:0 0 18px rgba(0,240,255,.12)}
+.profile-pick .pp-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:#04070F;flex-shrink:0;overflow:hidden}
+.profile-pick .pp-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-pick .pp-info{flex:1;min-width:0}
+.profile-pick .pp-name{font-size:13.5px;font-weight:900;color:#fff}
+.profile-pick .pp-meta{font-size:10px;color:var(--muted);margin-top:2px}
+.profile-pick .pp-check{font-size:18px;color:var(--neon)}
+
+.fund-select{display:flex;align-items:center;gap:10px;padding:11px 13px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;margin-bottom:7px;cursor:pointer;transition:all .18s}
+.fund-select.selected{border-color:var(--neon);background:rgba(0,240,255,.07)}
+.fund-select .fs-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;flex-shrink:0;transition:all .18s}
+.fund-select.selected .fs-check{background:var(--neon);border-color:var(--neon);color:#04070F}
+.fund-select .fs-info{flex:1;min-width:0}
+.fund-select .fs-name{font-size:12.5px;font-weight:800;color:#fff}
+.fund-select .fs-meta{font-size:10px;color:var(--muted);margin-top:2px}
+
+/* HANDWRITTEN REPORT CARD */
+.report-card{
+  position:relative;width:100%;max-width:560px;margin:0 auto;padding:32px 28px;border-radius:22px;
+  background:linear-gradient(145deg,#FFF9EC,#FBF3E0 45%,#F5EBD0);
+  color:#1a1a2e;box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.08);
+  font-family:'Caveat','Kalam','Comic Sans MS','Segoe Script',cursive;
+  overflow:hidden;
+}
+.report-card::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 10%,rgba(255,209,102,.25),transparent 45%),
+             radial-gradient(circle at 90% 90%,rgba(139,92,246,.12),transparent 50%);
+  pointer-events:none}
+.report-card::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,transparent,transparent 30px,rgba(0,0,0,.03) 30px,rgba(0,0,0,.03) 31px);
+  opacity:.6}
+.rc-brand{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;position:relative;z-index:2}
+.rc-brand .rc-logo{display:flex;align-items:center;gap:8px}
+.rc-brand .rc-logo .rc-bi{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#FFD166,#FFB020);display:flex;align-items:center;justify-content:center;font-weight:900;color:#1a1a2e;font-size:15px;font-family:'Segoe UI',sans-serif;box-shadow:0 3px 10px rgba(255,176,32,.4)}
+.rc-brand .rc-logo .rc-bt{line-height:1.2}
+.rc-brand .rc-logo .rc-bt h4{font-size:16px;font-weight:900;color:#1a1a2e;font-family:'Segoe UI',sans-serif}
+.rc-brand .rc-logo .rc-bt span{font-size:8.5px;letter-spacing:2px;color:#B8860B;font-weight:800;font-family:'Segoe UI',sans-serif}
+.rc-brand .rc-date{font-size:10.5px;color:#6B6B7B;font-family:'Segoe UI',sans-serif;font-weight:700;text-align:right}
+
+.rc-header{display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative;z-index:2}
+.rc-avatar{width:72px;height:72px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.2);border:3px solid #fff;font-family:'Segoe UI',sans-serif;background:linear-gradient(135deg,#8B5CF6,#00F0FF)}
+.rc-avatar img{width:100%;height:100%;object-fit:cover}
+.rc-header .rc-person{flex:1;min-width:0}
+.rc-header .rc-person h2{font-size:25px;font-weight:900;color:#1a1a2e;line-height:1.15;letter-spacing:.3px}
+.rc-header .rc-person p{font-size:13px;color:#6B6B7B;margin-top:3px;font-family:'Segoe UI',sans-serif;font-weight:700}
+
+.rc-message{font-size:15px;line-height:1.65;color:#2a2a3e;margin:12px 0 14px;position:relative;z-index:2;font-style:italic;padding:10px 14px;border-left:3px solid #FFB020;background:rgba(255,176,32,.07);border-radius:0 10px 10px 0}
+
+.rc-divider{height:2px;margin:14px 0;position:relative;z-index:2;background:repeating-linear-gradient(90deg,#B8860B 0,#B8860B 6px,transparent 6px,transparent 12px)}
+.rc-divider::after{content:'✦';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#FBF3E0;padding:0 8px;color:#B8860B;font-size:13px}
+
+.rc-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0;position:relative;z-index:2}
+.rc-stat{background:rgba(255,255,255,.55);border:1.5px solid rgba(184,134,11,.25);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.rc-stat .rs-val{font-size:20px;font-weight:900;color:#B8860B;line-height:1.1;font-family:'Segoe UI',sans-serif}
+.rc-stat .rs-lbl{font-size:9.5px;color:#6B6B7B;margin-top:3px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;font-family:'Segoe UI',sans-serif}
+.rc-stat.green .rs-val{color:#1B7A3D}
+.rc-stat.red .rs-val{color:#B3261E}
+.rc-stat.purple .rs-val{color:#6D28D9}
+
+.rc-funds{margin:12px 0;position:relative;z-index:2}
+.rc-funds h5{font-size:13px;font-weight:900;color:#1a1a2e;margin-bottom:8px;font-family:'Segoe UI',sans-serif;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.rc-fund-row{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;background:rgba(255,255,255,.5);border:1px solid rgba(184,134,11,.18);border-radius:9px;margin-bottom:5px;font-size:13px}
+.rc-fund-row .rf-name{font-weight:700;color:#2a2a3e;line-height:1.3}
+.rc-fund-row .rf-ret{font-weight:900;color:#1B7A3D;font-family:'Segoe UI',sans-serif;font-size:12px;white-space:nowrap;margin-left:8px}
+
+.rc-risk-box{display:flex;align-items:center;gap:10px;margin:12px 0;padding:11px 14px;background:rgba(255,255,255,.55);border:1.5px solid rgba(184,134,11,.25);border-radius:14px;position:relative;z-index:2}
+.rc-risk-box .rr-label{font-size:10.5px;font-weight:800;color:#6B6B7B;font-family:'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.rc-risk-box .rr-val{font-size:15px;font-weight:900;color:#B8860B;flex:1}
+.rc-risk-bar{height:8px;border-radius:4px;background:linear-gradient(90deg,#1B7A3D,#8BC34A,#FFC107,#FF9800,#F44336,#B71C1C);position:relative;width:110px;flex-shrink:0}
+.rc-risk-bar .rr-marker{position:absolute;top:-3px;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #1a1a2e;transform:translateX(-50%);transition:left .4s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+.rc-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(184,134,11,.4);position:relative;z-index:2;font-family:'Segoe UI',sans-serif}
+.rc-footer .rc-brand-foot{display:flex;align-items:center;gap:7px}
+.rc-footer .rc-brand-foot .rc-bf-logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#FFD166,#FFB020);display:flex;align-items:center;justify-content:center;font-weight:900;color:#1a1a2e;font-size:11px}
+.rc-footer .rc-brand-foot .rc-bf-txt{line-height:1.15}
+.rc-footer .rc-brand-foot .rc-bf-txt b{font-size:11.5px;color:#1a1a2e;font-weight:900}
+.rc-footer .rc-brand-foot .rc-bf-txt span{font-size:7.5px;color:#B8860B;letter-spacing:1.5px;font-weight:800}
+.rc-footer .rc-sign{font-family:'Caveat','Segoe Script',cursive;font-size:19px;color:#B8860B;font-weight:700;transform:rotate(-3deg)}
+
+.rc-stamp{position:absolute;bottom:70px;right:24px;width:74px;height:74px;border-radius:50%;border:2px dashed rgba(184,134,11,.45);display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);opacity:.55;pointer-events:none;z-index:1}
+.rc-stamp::before{content:'★';position:absolute;font-size:36px;color:rgba(184,134,11,.25)}
+.rc-stamp span{font-family:'Segoe UI',sans-serif;font-size:7.5px;font-weight:900;color:rgba(184,134,11,.7);letter-spacing:1px;text-align:center;line-height:1.2;padding:0 6px}
+
+.report-actions{display:flex;gap:8px;margin-top:14px}
+.report-actions .btn{flex:1;padding:12px;font-size:12.5px}
+
+@media(max-width:480px){.qopts{grid-template-columns:1fr}main{padding:11px}
+.quick-grid{grid-template-columns:1fr}.calc-row{flex-direction:column}.market-snap{grid-template-columns:1fr}
+.rc-stats{grid-template-columns:1fr 1fr}.rc-header .rc-person h2{font-size:22px}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <div class="sp-logo">MF</div>
+  <h1>All Mutual Fund</h1>
+  <div class="sub">নেক্সট-জেন ফাইন্যান্স</div>
+  <div class="sp-bar"><i></i></div>
+  <div class="author">নির্মাতা: অর্ঘ্য গোস্বামী · Finance Import</div>
+</div>
+
+<div id="auth">
+  <div class="auth-wrap">
+    <div class="auth-logo">
+      <div class="icon">MF</div>
+      <h2>All Mutual Fund</h2>
+      <p>নেক্সট-জেন ফাইন্যান্স</p>
+    </div>
+    <div class="auth-card">
+      <h3>স্বাগতম 👋</h3>
+      <div class="hint">আপনার বিনিয়োগের যাত্রা শুরু করুন</div>
+      <div class="field" id="fName"><label>আপনার নাম</label><input type="text" id="inName" placeholder="যেমন: রাহুল শর্মা"><div class="err">অনুগ্রহ করে নাম লিখুন</div></div>
+      <div class="field" id="fPhone"><label>ফোন নম্বর</label><input type="tel" id="inPhone" placeholder="১০ সংখ্যার মোবাইল নম্বর" maxlength="10"><div class="err">সঠিক ১০ সংখ্যার নম্বর দিন</div></div>
+      <button class="btn btn-primary" onclick="doLogin()">প্রবেশ করুন →</button>
+      <div class="divider">অথবা</div>
+      <button class="btn btn-google" onclick="doGoogle()"><span class="g">G</span> Google দিয়ে সাইন ইন</button>
+      <div class="auth-foot">লগইন করে আপনি স্বীকার করছেন যে <b>বিনিয়োগ নিজের ঝুঁকিতে</b>।<br>Finance Import বা লেখক কোনো আর্থিক ক্ষতির দায় নেবেন না।</div>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="brand"><div class="bi">MF</div><div class="bt"><h1>All Mutual Fund</h1><span>নেক্সট-জেন ফাইন্যান্স</span></div></div>
+    <div class="ub" id="ub">U</div>
+  </header>
+
+  <div class="ticker-wrap"><div class="ticker" id="ticker"></div></div>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main>
+    <div class="offline-banner" id="offlineBanner"><span class="dot"></span> অফলাইন মোড — সর্বশেষ সিঙ্ক করা ডেটা</div>
+
+    <!-- ============ HOME ============ -->
+    <div class="page active" id="p-home">
+      <div class="hero">
+        <div class="h-tag">আগামী ৫ বছরের বিনিয়োগ সাথী</div>
+        <h2>স্মার্ট ইনভেস্টমেন্ট<br>ভবিষ্যতের জন্য</h2>
+        <p>ভারতের টপ মিউচুয়াল ফান্ড, রিয়েল রিটার্ন, স্টক এক্সপোজার, রোলিং রিটার্ন, SWP/STP, AI অ্যাসিস্ট্যান্ট — সব এক অ্যাপে।</p>
+        <div class="h-stats">
+          <div class="h-stat"><b id="hFunds">—</b><span>ফান্ড</span></div>
+          <div class="h-stat"><b id="hAMC">—</b><span>ফান্ড হাউস</span></div>
+          <div class="h-stat"><b id="hCat">—</b><span>বিভাগ</span></div>
+        </div>
+      </div>
+
+      <div class="market-snap">
+        <div class="ms-card"><div class="ms-l">NIFTY 50</div><div class="ms-v" id="niftyVal">24,850</div><div class="ms-c" id="niftyChg">+0.42%</div></div>
+        <div class="ms-card"><div class="ms-l">SENSEX</div><div class="ms-v" id="sensexVal">81,920</div><div class="ms-c" id="sensexChg">+0.38%</div></div>
+      </div>
+
+      <div class="quote" id="quoteBox"><div class="qt">"ধৈর্য হলো বিনিয়োগের সর্বশ্রেষ্ঠ বন্ধু।"</div><div class="qa">— বিনিয়োগ প্রজ্ঞা</div></div>
+
+      <div class="card">
+        <h3>⚡ দ্রুত অ্যাক্সেস</h3>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3>🗂️ ফিচার ইনডেক্স</h3>
+        <div class="meta" style="margin-bottom:4px">সব ফিচার ধাপে ধাপে সাজানো।</div>
+        <div class="f-index" id="featureIndex"></div>
+      </div>
+
+      <div class="disc"><b>⚠ দাবিত্যাগ:</b> এই অ্যাপটি শুধুমাত্র তথ্য প্রদানের উদ্দেশ্যে। এটি কোনো আর্থিক পরামর্শ নয়। বিনিয়োগের সমস্ত ঝুঁকি ব্যবহারকারীর নিজের। Finance Import বা লেখক অর্ঘ্য গোস্বামী কোনো আর্থিক ক্ষতির দায় নেবেন না।</div>
+    </div>
+
+    <!-- ============ REPORT CARD FEATURE (ENHANCED) ============ -->
+    <div class="page" id="p-report">
+      <div class="hero" style="background:linear-gradient(135deg,#2A1A4A,#080E1C)">
+        <div class="h-tag">👤 ব্যক্তি রিপোর্ট কার্ড</div>
+        <h2>আপনার বিনিয়োগ রিপোর্ট</h2>
+        <p>নাম, ছবি ও যেকোনো সংখ্যক মিউচুয়াল ফান্ড নির্বাচন করুন — ফিউচারিস্টিক হাতে লেখা রিপোর্ট কার্ড পান। রেটিং, ১০০-এর মধ্যে পয়েন্ট, স্পেশাল আইডি ও অটোগ্রাফ সহ।</p>
+      </div>
+
+      <div class="card">
+        <h3>👤 ব্যক্তির তথ্য</h3>
+        <div class="meta" style="margin-bottom:12px">নাম, বয়স, শহর ও ছবি দিন — রিপোর্ট কার্ডে যাবে।</div>
+        <div class="field" style="margin-bottom:12px">
+          <label>পূর্ণ নাম *</label>
+          <input type="text" id="rcName" placeholder="যেমন: রাহুল শর্মা">
+        </div>
+        <div class="calc-row">
+          <div><label>বয়স</label><input type="number" id="rcAge" value="30"></div>
+          <div><label>শহর</label><input type="text" id="rcCity" placeholder="যেমন: কলকাতা" value="কলকাতা"></div>
+        </div>
+        <div class="field" style="margin-bottom:12px">
+          <label>প্রোফাইল ছবি (ঐচ্ছিক)</label>
+          <input type="file" id="rcPhoto" accept="image/*" onchange="handleProfilePhoto(event)" style="padding:10px">
+          <div style="font-size:9.5px;color:var(--muted);margin-top:5px">ছবি দিলে রিপোর্ট কার্ডে দেখাবে। না দিলে নামের প্রথম অক্ষর।</div>
+        </div>
+        <div id="photoPreview" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h3>📊 ফান্ড নির্বাচন (যত খুশি)</h3>
+        <div class="meta" style="margin-bottom:12px">ভারতের যেকোনো মিউচুয়াল ফান্ড বেছে নিন — একটি বা অনেকগুলো। সব মিলিয়ে রিপোর্ট তৈরি হবে।</div>
+        <input type="text" class="search" id="rcFundSearch" placeholder="ফান্ডের নাম, AMC বা ক্যাটাগরি খুঁজুন..." oninput="renderReportFundSelect()">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="rcCatChips"></div>
+        <div id="rcFundList" style="max-height:320px;overflow-y:auto;margin-bottom:8px"></div>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <button class="btn btn-cyan" style="flex:1;padding:9px;font-size:11.5px" onclick="selectAllReportFunds()">✅ সব সিলেক্ট</button>
+          <button class="btn" style="flex:1;padding:9px;font-size:11.5px;background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--border)" onclick="clearReportFunds()">🗑️ ক্লিয়ার</button>
+        </div>
+        <div id="rcSelectedFunds" style="font-size:11px;color:var(--muted)"></div>
+      </div>
+
+      <div class="card">
+        <h3>📊 রিপোর্ট প্রিভিউ</h3>
+        <div class="meta" style="margin-bottom:12px">নিচে আপনার রিপোর্ট কার্ড। ডাউনলোড করতে পারেন।</div>
+        <button class="btn btn-gold" style="margin-bottom:12px" onclick="generateReportCard()">✨ রিপোর্ট কার্ড তৈরি করুন</button>
+        <div id="reportPreview"></div>
+      </div>
+    </div>
+
+    <!-- ============ 01 OFFLINE ============ -->
+    <div class="page" id="p-offline">
+      <div class="hero" style="background:linear-gradient(135deg,#122A4A,#080E1C)">
+        <div class="h-tag">01 · 📴 অফলাইন পোর্টফোলিও</div>
+        <h2>ইন্টারনেট ছাড়াই দেখুন</h2>
+        <p>সর্বশেষ সিঙ্ক করা পোর্টফোলিও ও রিপোর্ট অফলাইনে দেখার সুবিধা।</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <button class="btn btn-cyan" style="flex:1" onclick="syncOffline()">🔄 সিঙ্ক করুন</button>
+          <button class="btn" style="flex:1;background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--border)" onclick="clearOffline()">🗑️ ক্যাশ মুছুন</button>
+        </div>
+        <div id="offlineStatus" style="font-size:11.5px;color:var(--muted)"></div>
+      </div>
+      <div id="offlinePortfolio"></div>
+    </div>
+
+    <!-- ============ 02 REAL RETURN ============ -->
+    <div class="page" id="p-realreturn">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">02 · 📊 রিয়েল রিটার্ন</div>
+        <h2>মুদ্রাস্ফীতি বাদে প্রকৃত লাভ</h2>
+        <p>আপনার বিনিয়োগ আসলে কতটা বাড়ছে — মুদ্রাস্ফীতির পরেও।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row"><div><label>বিনিয়োগের পরিমাণ (₹)</label><input type="number" id="rrAmount" value="100000"></div></div>
+        <div class="calc-row">
+          <div><label>বর্তমান মূল্য (₹)</label><input type="number" id="rrCurrent" value="150000"></div>
+          <div><label>বছর</label><input type="number" id="rrYears" value="5"></div>
+        </div>
+        <div class="calc-row"><div><label>মুদ্রাস্ফীতি (%)</label><input type="number" id="rrInfl" value="6"></div></div>
+        <button class="btn btn-primary" onclick="calcRealReturn()">রিয়েল রিটার্ন গণনা</button>
+        <div id="rrResult"></div>
+      </div>
+      <div class="card"><h3>💡 রিয়েল রিটার্ন কী?</h3><div class="meta" style="line-height:1.8">নমিনাল রিটার্ন থেকে মুদ্রাস্ফীতি বাদ দিলে যা পাওয়া যায়, সেটাই রিয়েল রিটার্ন। যেমন — ১২% রিটার্ন ও ৬% মুদ্রাস্ফীতি হলে রিয়েল রিটার্ন ≈ ৫.৬৬%।</div></div>
+    </div>
+
+    <!-- ============ 03 EXPOSURE ============ -->
+    <div class="page" id="p-exposure">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">03 · 🏢 স্টক ও সেক্টর এক্সপোজার</div>
+        <h2>আপনার টাকা কোথায় খাটছে?</h2>
+        <p>আপনার সব ফান্ড মিলিয়ে কোন কোম্পানি বা সেক্টরে কত শতাংশ বিনিয়োগ আছে।</p>
+      </div>
+      <div class="card"><h3>📊 কোম্পানি এক্সপোজার</h3><div class="meta" style="margin-bottom:12px">আপনার পোর্টফোলিওর টপ কোম্পানি।</div><div id="exposureStocks"></div></div>
+      <div class="card"><h3>🏭 সেক্টর এক্সপোজার</h3><div class="meta" style="margin-bottom:12px">কোন সেক্টরে কত শতাংশ বিনিয়োগ।</div><div id="exposureSectors"></div></div>
+    </div>
+
+    <!-- ============ 04 ROLLING ============ -->
+    <div class="page" id="p-rolling">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">04 · 📉 রোলিং রিটার্ন</div>
+        <h2>যেকোনো সময় বিনিয়োগ করলে কেমন রিটার্ন?</h2>
+        <p>নির্দিষ্ট সময়ের বদলে যেকোনো সময় বিনিয়োগ করলে ফান্ডের গড় রিটার্ন।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row"><div><label>ফান্ড নির্বাচন করুন</label><select id="rollFund" onchange="renderRolling()"></select></div></div>
+        <div class="calc-row"><div><label>রিটার্নের সময়কাল (বছর)</label>
+          <select id="rollYears" onchange="renderRolling()"><option value="1">1 বছর</option><option value="3" selected>3 বছর</option><option value="5">5 বছর</option></select>
+        </div></div>
+        <div id="rollingResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ 05 EXIT LOAD ============ -->
+    <div class="page" id="p-exitload">
+      <div class="hero" style="background:linear-gradient(135deg,#3A0D0D,#1A0808)">
+        <div class="h-tag">05 · ⚠️ এক্সিট লোড অ্যালার্ট</div>
+        <h2>টাকা তোলার আগে সতর্ক হন</h2>
+        <p>কোনো ফান্ডে এক্সিট লোড বা ট্যাক্স কাটবে কি না — আগেই জানুন।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row"><div><label>ফান্ডের ধরন</label>
+          <select id="elType" onchange="checkExitLoad()"><option value="equity">ইকুইটি ফান্ড</option><option value="debt">ডেট ফান্ড</option><option value="elss">ELSS (ট্যাক্স সেভিং)</option><option value="hybrid">হাইব্রিড ফান্ড</option></select>
+        </div></div>
+        <div class="calc-row">
+          <div><label>বিনিয়োগের পর কত মাস হয়েছে?</label><input type="number" id="elMonths" value="3" oninput="checkExitLoad()"></div>
+          <div><label>বিনিয়োগের পরিমাণ (₹)</label><input type="number" id="elAmount" value="100000" oninput="checkExitLoad()"></div>
+        </div>
+        <button class="btn btn-primary" onclick="checkExitLoad()">চেক করুন</button>
+        <div id="elResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ 06 BENCHMARK ============ -->
+    <div class="page" id="p-benchmark">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">06 · 📊 বেঞ্চমার্ক তুলনা</div>
+        <h2>ফান্ড বনাম বেঞ্চমার্ক</h2>
+        <p>ফান্ডটি তার বেঞ্চমার্ক সূচকের চেয়ে ভালো পারফর্ম করছে কি না।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row"><div><label>ফান্ড নির্বাচন করুন</label><select id="benchFund" onchange="renderBenchmark()"></select></div></div>
+        <div id="benchResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ 07 ROUNDUP ============ -->
+    <div class="page" id="p-roundup">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">07 · 🪙 রাউন্ড-আপ ইনভেস্টিং</div>
+        <h2>খুচরো টাকা জমিয়ে বিনিয়োগ</h2>
+        <p>প্রতিদিনের খরচের খুচরো টাকা জমিয়ে স্বয়ংক্রিয়ভাবে মিউচুয়াল ফান্ডে বিনিয়োগ।</p>
+      </div>
+      <div class="roundup-box">
+        <div class="rb-label">আজকের রাউন্ড-আপ</div>
+        <div class="rb-val" id="ruToday">₹0</div>
+        <div class="rb-label">এই মাসে মোট জমা</div>
+        <div class="rb-val" id="ruMonth">₹0</div>
+      </div>
+      <div class="card">
+        <h3>🛒 খরচ যোগ করুন</h3>
+        <div class="exp-form">
+          <div class="ef-row"><input type="number" id="ruAmt" placeholder="খরচের পরিমাণ (₹)" value="185"></div>
+          <button class="ef-btn" onclick="addRoundUp()">খরচ যোগ করুন ও রাউন্ড-আপ হিসাব</button>
+        </div>
+        <div id="ruHistory"></div>
+      </div>
+      <div class="card"><h3>📈 রাউন্ড-আপ বিনিয়োগের ভবিষ্যৎ</h3><div class="meta" style="margin-bottom:12px">প্রতিদিন গড়ে কত জমা হচ্ছে তার ভিত্তিতে ভবিষ্যৎ মূল্য।</div><div id="ruFuture"></div></div>
+    </div>
+
+    <!-- ============ 08 BASKETS ============ -->
+    <div class="page" id="p-basket">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">08 · 🧺 ফান্ড বাস্কেট</div>
+        <h2>রেডিমেড পোর্টফোলিও</h2>
+        <p>ট্যাক্স সেভিং, রিটায়ারমেন্ট বা হাই গ্রোথ — থিম অনুযায়ী তৈরি ফান্ড প্যাকেজ।</p>
+      </div>
+      <div id="basketList"></div>
+    </div>
+
+    <!-- ============ 09 NFO ============ -->
+    <div class="page" id="p-nfo">
+      <div class="hero" style="background:linear-gradient(135deg,#2A1A4A,#080E1C)">
+        <div class="h-tag">09 · 🆕 NFO ট্র্যাকার</div>
+        <h2>নতুন ফান্ড অফার</h2>
+        <p>বাজারে নতুন আসা মিউচুয়াল ফান্ড ও বিশেষজ্ঞদের রিভিউ।</p>
+      </div>
+      <div id="nfoList"></div>
+    </div>
+
+    <!-- ============ 10 SMART SWP ============ -->
+    <div class="page" id="p-swpplanner">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">10 · 📊 স্মার্ট SWP প্ল্যানার</div>
+        <h2>অবসরের পর নিয়মিত আয়</h2>
+        <p>মূলধন সুরক্ষিত রেখে প্রতি মাসে কত টাকা তুলতে পারবেন।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row"><div><label>মোট মূলধন (₹)</label><input type="number" id="spCorpus" value="5000000"></div></div>
+        <div class="calc-row">
+          <div><label>প্রত্যাশিত রিটার্ন (%)</label><input type="number" id="spRet" value="10"></div>
+          <div><label>মাসিক উইথড্র (₹)</label><input type="number" id="spMonthly" value="25000"></div>
+        </div>
+        <div class="calc-row"><div><label>কত বছর চালাতে চান?</label><input type="number" id="spYears" value="20"></div></div>
+        <button class="btn btn-primary" onclick="calcSmartSWP()">প্ল্যান দেখুন</button>
+        <div id="spResult"></div>
+      </div>
+      <div class="card"><h3>💡 মূলধন সুরক্ষার পরামর্শ</h3><div id="spTips"></div></div>
+    </div>
+
+    <!-- ============ 11 CART ============ -->
+    <div class="page" id="p-cart">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">11 · 🛒 ফান্ড কার্ট</div>
+        <h2>একাধিক ফান্ড একসাথে</h2>
+        <p>পছন্দের ফান্ড কার্টে যোগ করুন — একবারে বিনিয়োগ করুন।</p>
+      </div>
+      <div class="card">
+        <input type="text" class="search" id="cartSearch" placeholder="ফান্ড খুঁজে কার্টে যোগ করুন..." oninput="searchCart()">
+        <div id="cartSearchList"></div>
+      </div>
+      <div id="cartList"></div>
+      <div id="cartSummary"></div>
+    </div>
+
+    <!-- ============ 12 RISK ============ -->
+    <div class="page" id="p-riskcalc">
+      <div class="hero" style="background:linear-gradient(135deg,#1A0D3A,#080E1C)">
+        <div class="h-tag">12 · 🛡️ রিস্ক প্রোফাইল</div>
+        <h2>আপনার ঝুঁকি প্রোফাইল জানুন</h2>
+        <p>কয়েকটি প্রশ্নের উত্তর দিয়ে বুঝুন আপনার জন্য কোন ধরনের ফান্ড উপযুক্ত।</p>
+      </div>
+      <div class="card">
+        <div class="qstep"><label>১. আপনার বয়স কত?</label><div class="qopts" id="rq1"><button class="qopt" data-v="1" onclick="pickRisk(this,'rq1')">৫০+</button><button class="qopt" data-v="2" onclick="pickRisk(this,'rq1')">৪০–৫০</button><button class="qopt" data-v="3" onclick="pickRisk(this,'rq1')">৩০–৪০</button><button class="qopt" data-v="4" onclick="pickRisk(this,'rq1')">২০–৩০</button></div></div>
+        <div class="qstep"><label>২. আপনার আয়ের স্থিতিশীলতা?</label><div class="qopts" id="rq2"><button class="qopt" data-v="1" onclick="pickRisk(this,'rq2')">অনিয়মিত</button><button class="qopt" data-v="2" onclick="pickRisk(this,'rq2')">কম স্থিতিশীল</button><button class="qopt" data-v="3" onclick="pickRisk(this,'rq2')">স্থিতিশীল</button><button class="qopt" data-v="4" onclick="pickRisk(this,'rq2')">খুব স্থিতিশীল</button></div></div>
+        <div class="qstep"><label>৩. বাজার পড়লে আপনি কী করবেন?</label><div class="qopts" id="rq3"><button class="qopt" data-v="1" onclick="pickRisk(this,'rq3')">সব বিক্রি করব</button><button class="qopt" data-v="2" onclick="pickRisk(this,'rq3')">কিছু বিক্রি করব</button><button class="qopt" data-v="3" onclick="pickRisk(this,'rq3')">ধৈর্য ধরব</button><button class="qopt" data-v="4" onclick="pickRisk(this,'rq3')">আরও কিনব</button></div></div>
+        <div class="qstep"><label>৪. আপনার বিনিয়োগের অভিজ্ঞতা?</label><div class="qopts" id="rq4"><button class="qopt" data-v="1" onclick="pickRisk(this,'rq4')">নেই</button><button class="qopt" data-v="2" onclick="pickRisk(this,'rq4')">কম</button><button class="qopt" data-v="3" onclick="pickRisk(this,'rq4')">মাঝারি</button><button class="qopt" data-v="4" onclick="pickRisk(this,'rq4')">বেশি</button></div></div>
+        <button class="btn btn-primary" onclick="calcRiskProfile()">আমার রিস্ক প্রোফাইল দেখুন</button>
+        <div id="riskResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ INCOME ============ -->
+    <div class="page" id="p-income">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">💵 ইনকাম প্ল্যানার</div>
+        <h2>আপনার আয় থেকে বিনিয়োগ</h2>
+        <p>মাসিক আয় লিখুন — কত টাকা বিনিয়োগ করা উচিত তার সম্পূর্ণ পরিকল্পনা।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row"><div><label>মাসিক আয় (₹)</label><input type="number" id="incMonthly" value="50000" oninput="calcIncomePlan()"></div></div>
+        <div class="calc-row">
+          <div><label>মাসিক খরচ (₹)</label><input type="number" id="incExpense" value="30000" oninput="calcIncomePlan()"></div>
+          <div><label>জরুরি তহবিল (₹)</label><input type="number" id="incEmergency" value="100000" oninput="calcIncomePlan()"></div>
+        </div>
+        <div class="calc-row">
+          <div><label>বয়স</label><input type="number" id="incAge" value="30" oninput="calcIncomePlan()"></div>
+          <div><label>ঝুঁকি সহনশীলতা</label>
+            <select id="incRisk" onchange="calcIncomePlan()"><option value="1">খুব কম</option><option value="2">কম</option><option value="3" selected>মাঝারি</option><option value="4">বেশি</option><option value="5">খুব বেশি</option></select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="calcIncomePlan()">বিনিয়োগ পরিকল্পনা দেখুন</button>
+        <div id="incomeResult"></div>
+      </div>
+      <div class="card"><h3>📊 আয় অনুযায়ী বিনিয়োগ সুপারিশ</h3><div class="meta" style="margin-bottom:12px">আপনার আয়ের শতাংশ হিসেবে বিনিয়োগের আদর্শ تقسیم।</div><div id="incomeDetail"></div></div>
+    </div>
+
+    <!-- ============ SWP & STP ============ -->
+    <div class="page" id="p-swp">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">🔄 SWP & STP</div>
+        <h2>সিস্টেমেটিক উইথড্র ও ট্রান্সফার</h2>
+        <p>SWP — নিয়মিত আয়ের জন্য টাকা তোলা। STP — এক ফান্ড থেকে অন্য ফান্ডে টাকা সরানো।</p>
+      </div>
+      <div class="card">
+        <h3>💰 SWP ক্যালকুলেটর</h3>
+        <div class="meta" style="margin-bottom:12px">মোট বিনিয়োগ থেকে প্রতি মাসে কত টাকা তুলতে পারবেন।</div>
+        <div class="calc-row">
+          <div><label>মোট বিনিয়োগ (₹)</label><input type="number" id="swpCorpus" value="1000000"></div>
+          <div><label>প্রত্যাশিত রিটার্ন (%)</label><input type="number" id="swpRet" value="12"></div>
+        </div>
+        <div class="calc-row">
+          <div><label>মাসিক উইথড্র (₹)</label><input type="number" id="swpMonthly" value="8000"></div>
+          <div><label>কত বছর?</label><input type="number" id="swpYears" value="10"></div>
+        </div>
+        <button class="btn btn-primary" onclick="calcSWP()">SWP গণনা করুন</button>
+        <div id="swpResult"></div>
+      </div>
+      <div class="card">
+        <h3>🔄 STP ক্যালকুলেটর</h3>
+        <div class="meta" style="margin-bottom:12px">এক ফান্ড থেকে অন্য ফান্ডে ধাপে ধাপে টাকা সরানোর পরিকল্পনা।</div>
+        <div class="calc-row">
+          <div><label>মোট মূলধন (₹)</label><input type="number" id="stpCorpus" value="500000"></div>
+          <div><label>মাসিক ট্রান্সফার (₹)</label><input type="number" id="stpMonthly" value="25000"></div>
+        </div>
+        <div class="calc-row">
+          <div><label>সোর্স ফান্ড রিটার্ন (%)</label><input type="number" id="stpRet1" value="6"></div>
+          <div><label>ডেস্টিনেশন ফান্ড রিটার্ন (%)</label><input type="number" id="stpRet2" value="12"></div>
+        </div>
+        <button class="btn btn-primary" onclick="calcSTP()">STP গণনা করুন</button>
+        <div id="stpResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ AI ============ -->
+    <div class="page" id="p-ai">
+      <div class="hero" style="background:linear-gradient(135deg,#2A0D3A,#080E1C)">
+        <div class="h-tag">🤖 AI অ্যাসিস্ট্যান্ট</div>
+        <h2>আপনার বিনিয়োগ সহকারী</h2>
+        <p>মিউচুয়াল ফান্ড সম্পর্কে যেকোনো প্রশ্ন করুন — তাৎক্ষণিক উত্তর পান।</p>
+      </div>
+      <div class="ai-box">
+        <div id="aiChat"></div>
+        <div class="ai-input-row">
+          <input type="text" id="aiInput" placeholder="যেমন: SIP কী? বা কোন ফান্ড ভালো?" onkeypress="if(event.key==='Enter')askAI()">
+          <button onclick="askAI()">পাঠান</button>
+        </div>
+        <div style="font-size:9.5px;color:var(--muted);margin-top:7px">💡 উদাহরণ: "SIP কী?", "ELSS কী?", "কোন ফান্ড ভালো?", "ঝুঁকি কীভাবে বুঝব?", "ট্যাক্স কত?"</div>
+      </div>
+      <div class="card">
+        <h3>💡 দ্রুত প্রশ্ন</h3>
+        <div class="quick-grid">
+          <div class="q-tile" onclick="quickAsk('SIP কী?')"><div class="qi">📅</div><div class="ql">SIP কী?</div></div>
+          <div class="q-tile" onclick="quickAsk('ELSS কী?')"><div class="qi">🧾</div><div class="ql">ELSS কী?</div></div>
+          <div class="q-tile" onclick="quickAsk('কোন ফান্ড ভালো?')"><div class="qi">🏆</div><div class="ql">কোন ফান্ড ভালো?</div></div>
+          <div class="q-tile" onclick="quickAsk('ঝুঁকি কীভাবে বুঝব?')"><div class="qi">🛡️</div><div class="ql">ঝুঁকি কীভাবে বুঝব?</div></div>
+          <div class="q-tile" onclick="quickAsk('ট্যাক্স কত?')"><div class="qi">💰</div><div class="ql">ট্যাক্স কত?</div></div>
+          <div class="q-tile" onclick="quickAsk('SWP কী?')"><div class="qi">🔄</div><div class="ql">SWP কী?</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PORTFOLIO ============ -->
+    <div class="page" id="p-portfolio">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">📈 পোর্টফোলিও ট্র্যাকার</div>
+        <h2>আপনার বিনিয়োগের সম্পূর্ণ চিত্র</h2>
+        <p>আপনার সব বিনিয়োগ যোগ করুন — লাভ-ক্ষতি ও রিটার্ন বিশ্লেষণ দেখুন।</p>
+      </div>
+      <div class="card">
+        <h3>➕ নতুন বিনিয়োগ যোগ করুন</h3>
+        <div class="exp-form">
+          <div class="ef-row"><input type="text" id="ptName" placeholder="ফান্ডের নাম (যেমন: HDFC Mid Cap Fund)"></div>
+          <div class="ef-row">
+            <input type="number" id="ptInvested" placeholder="বিনিয়োগ (₹)" value="100000">
+            <input type="number" id="ptCurrent" placeholder="বর্তমান মূল্য (₹)" value="120000">
+          </div>
+          <div class="ef-row">
+            <input type="number" id="ptUnits" placeholder="ইউনিট সংখ্যা" value="1000">
+            <select id="ptCat"><option value="Large Cap">Large Cap</option><option value="Mid Cap">Mid Cap</option><option value="Small Cap">Small Cap</option><option value="Flexi Cap">Flexi Cap</option><option value="ELSS">ELSS</option><option value="Index">Index</option><option value="Debt">Debt</option><option value="Hybrid">Hybrid</option></select>
+          </div>
+          <div class="ef-row"><input type="number" id="ptMonths" placeholder="ধরে রাখার মাস" value="12"></div>
+          <button class="ef-btn" onclick="addPortfolioItem()">বিনিয়োগ যোগ করুন</button>
+        </div>
+      </div>
+      <div id="ptList"></div>
+      <div id="ptSummary"></div>
+    </div>
+
+    <!-- ============ PLAN ============ -->
+    <div class="page" id="p-plan">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">⭐ আমার পরিকল্পনা</div>
+        <h2>আপনার সংরক্ষিত ফান্ড</h2>
+        <p>পছন্দের ফান্ড সংরক্ষণ করুন — আপনার বিনিয়োগ পরিকল্পনা এক জায়গায়।</p>
+      </div>
+      <div id="planBox"><div class="empty"><div class="ic">⭐</div><div>কোনো সংরক্ষিত পরিকল্পনা নেই</div></div></div>
+    </div>
+
+    <!-- ============ QUIZ ============ -->
+    <div class="page" id="p-quiz">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">🎯 প্রশ্নমালা</div>
+        <h2>আপনার বিনিয়োগ প্রোফাইল</h2>
+        <p>উত্তর দিন — সেরা ১০টি ফান্ড সুপারিশ তৈরি হবে।</p>
+      </div>
+      <div class="card">
+        <div class="qstep"><label>১. কতদিন বিনিয়োগ করতে চান?</label><div class="qopts" id="q1"><button class="qopt" data-v="short" onclick="pick(this,'q1')">১ বছরের কম</button><button class="qopt" data-v="medium" onclick="pick(this,'q1')">১–৩ বছর</button><button class="qopt" data-v="long" onclick="pick(this,'q1')">৩–৫ বছর</button><button class="qopt" data-v="verylong" onclick="pick(this,'q1')">৫+ বছর</button></div></div>
+        <div class="qstep"><label>২. ঝুঁকি নেওয়ার ক্ষমতা</label><div class="slider-wrap"><input type="range" id="riskSlider" min="1" max="5" value="3" oninput="updateRiskLabel()"><div class="slider-labels"><span>খুব কম</span><span>কম</span><span>মাঝারি</span><span>বেশি</span><span>খুব বেশি</span></div></div><div style="text-align:center;font-size:11.5px;font-weight:800;color:var(--neon);margin-top:5px" id="riskLabel">মাঝারি</div><div class="riskometer" id="riskometer"><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
+        <div class="qstep"><label>৩. মূল আর্থিক লক্ষ্য</label><div class="multi-chips" id="q3"><button class="multi-chip" data-v="preserve" onclick="toggleMulti(this,'q3')">মূলধন সংরক্ষণ</button><button class="multi-chip" data-v="income" onclick="toggleMulti(this,'q3')">নিয়মিত আয়</button><button class="multi-chip" data-v="growth" onclick="toggleMulti(this,'q3')">দীর্ঘমেয়াদী বৃদ্ধি</button><button class="multi-chip" data-v="tax" onclick="toggleMulti(this,'q3')">কর সঞ্চয়</button></div></div>
+        <div class="qstep"><label>৪. রিটার্ন পছন্দ</label><div class="multi-chips" id="q4"><button class="multi-chip" data-v="stable" onclick="toggleMulti(this,'q4')">কম কিন্তু স্থিতিশীল</button><button class="multi-chip" data-v="balanced" onclick="toggleMulti(this,'q4')">মাঝারি ভারসাম্য</button><button class="multi-chip" data-v="aggressive" onclick="toggleMulti(this,'q4')">উচ্চ বৃদ্ধি</button></div></div>
+        <button class="btn btn-primary" onclick="makeRec()">১০টি সুপারিশ পান →</button>
+      </div>
+    </div>
+
+    <div class="page" id="p-rec"><div id="recBox"><div class="empty"><div class="ic">📋</div><div>প্রথমে প্রশ্নমালা পূরণ করুন</div></div></div></div>
+
+    <!-- ============ ALLOCATOR ============ -->
+    <div class="page" id="p-allocator">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">💰 ক্যাপিটাল অ্যালোকেটর</div>
+        <h2>আপনার মূলধন ভাগ করুন</h2>
+        <p>দৈনিক, সাপ্তাহিক, মাসিক বা বার্ষিক — যেভাবে খুশি বিনিয়োগ করুন।</p>
+      </div>
+      <div class="card">
+        <div style="font-size:10.5px;font-weight:800;color:var(--neon);margin-bottom:5px">বিনিয়োগের ধরন</div>
+        <div class="freq-btns" id="allocFreq">
+          <button class="freq-btn" data-v="daily" onclick="setAllocFreq(this,'daily')">দৈনিক</button>
+          <button class="freq-btn" data-v="weekly" onclick="setAllocFreq(this,'weekly')">সাপ্তাহিক</button>
+          <button class="freq-btn sel" data-v="monthly" onclick="setAllocFreq(this,'monthly')">মাসিক</button>
+          <button class="freq-btn" data-v="yearly" onclick="setAllocFreq(this,'yearly')">বার্ষিক</button>
+        </div>
+        <div class="calc-row"><div><label id="allocAmtLabel">মাসিক বিনিয়োগ (₹)</label><input type="number" id="allocCapital" value="10000" oninput="renderAllocation()"></div></div>
+        <div class="calc-row"><div><label>ঝুঁকি সহনশীলতা</label>
+          <select id="allocRisk" onchange="renderAllocation()"><option value="1">খুব কম</option><option value="2">কম</option><option value="3" selected>মাঝারি</option><option value="4">বেশি</option><option value="5">খুব বেশি</option></select>
+        </div></div>
+        <button class="btn btn-primary" onclick="renderAllocation()">অ্যালোকেশন দেখুন</button>
+        <div id="allocResult" style="margin-top:13px"></div>
+      </div>
+      <div class="card"><h3>📊 ক্যাটাগরি অনুযায়ী সুপারিশ</h3><div id="allocDetail"></div></div>
+    </div>
+
+    <!-- ============ SIP ============ -->
+    <div class="page" id="p-sip">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">📅 SIP ট্র্যাকার</div>
+        <h2>আপনার SIP পোর্টফোলিও</h2>
+        <p>দৈনিক, সাপ্তাহিক, মাসিক বা বার্ষিক — যেকোনো ফ্রিকোয়েন্সিতে SIP যোগ করুন।</p>
+      </div>
+      <div class="card">
+        <div style="font-size:10.5px;font-weight:800;color:var(--neon);margin-bottom:5px">SIP ফ্রিকোয়েন্সি</div>
+        <div class="freq-btns" id="sipFreq">
+          <button class="freq-btn" data-v="daily" onclick="setSipFreq(this,'daily')">দৈনিক</button>
+          <button class="freq-btn" data-v="weekly" onclick="setSipFreq(this,'weekly')">সাপ্তাহিক</button>
+          <button class="freq-btn sel" data-v="monthly" onclick="setSipFreq(this,'monthly')">মাসিক</button>
+          <button class="freq-btn" data-v="yearly" onclick="setSipFreq(this,'yearly')">বার্ষিক</button>
+        </div>
+        <div class="calc-row"><div><label>ফান্ডের নাম</label><input type="text" id="sipName" placeholder="যেমন: HDFC Mid Cap Fund"></div></div>
+        <div class="calc-row"><div><label id="sipAmtLabel">মাসিক SIP (₹)</label><input type="number" id="sipAmt" value="5000"></div><div><label>রিটার্ন (%)</label><input type="number" id="sipRet" value="12"></div></div>
+        <div class="calc-row"><div><label>কত বছর?</label><input type="number" id="sipYears" value="10"></div></div>
+        <button class="btn btn-primary" onclick="addSip()">SIP যোগ করুন</button>
+      </div>
+      <div id="sipList"></div>
+      <div id="sipSummary"></div>
+    </div>
+
+    <!-- ============ EXPENSE ============ -->
+    <div class="page" id="p-expense">
+      <div class="hero" style="background:linear-gradient(135deg,#3A0D1A,#1A0808)">
+        <div class="h-tag">💸 এক্সপেন্স ট্র্যাকার</div>
+        <h2>আপনার খরচের সম্পূর্ণ হিসাব</h2>
+        <p>ম্যানুয়ালি খরচ লিখুন — গাড়ির সার্ভিসিং থেকে সব খরচের বিস্তারিত।</p>
+      </div>
+      <div class="card">
+        <h3>➕ নতুন খরচ যোগ করুন</h3>
+        <div class="exp-form">
+          <div class="ef-row"><input type="text" id="expName" placeholder="খরচের নাম (যেমন: গাড়ির সার্ভিসিং)"></div>
+          <div class="ef-row">
+            <input type="number" id="expAmt" placeholder="পরিমাণ (₹)" value="1000">
+            <select id="expFreq"><option value="monthly">মাসিক</option><option value="yearly">বার্ষিক</option><option value="weekly">সাপ্তাহিক</option><option value="daily">দৈনিক</option></select>
+          </div>
+          <div class="ef-row">
+            <select id="expCat"><option value="গৃহস্থালি">🏠 গৃহস্থালি</option><option value="যানবাহন">🚗 যানবাহন</option><option value="খাদ্য">🍔 খাদ্য</option><option value="শিক্ষা">📚 শিক্ষা</option><option value="স্বাস্থ্য">🏥 স্বাস্থ্য</option><option value="বিনোদন">🎬 বিনোদন</option><option value="অন্যান্য">📦 অন্যান্য</option></select>
+          </div>
+          <button class="ef-btn" onclick="addExpense()">খরচ যোগ করুন</button>
+        </div>
+      </div>
+      <div id="expList"></div>
+      <div id="expSummary"></div>
+    </div>
+
+    <!-- ============ COMPARE ============ -->
+    <div class="page" id="p-compare">
+      <div class="card" style="border-color:var(--neon);box-shadow:0 0 26px rgba(0,240,255,.12)">
+        <h3>⚖️ ফান্ড তুলনা</h3>
+        <div class="meta" style="margin-bottom:13px">যেকোনো দুটি ফান্ড সার্চ করে পাশাপাশি তুলনা করুন।</div>
+        <div class="calc-row"><div><label>ফান্ড ১ সার্চ</label><input type="text" id="cmpSearch1" placeholder="নাম লিখুন..." oninput="searchCompare(1)"></div></div>
+        <div id="cmpList1" style="max-height:120px;overflow-y:auto;margin-bottom:9px"></div>
+        <div class="calc-row"><div><label>ফান্ড ২ সার্চ</label><input type="text" id="cmpSearch2" placeholder="নাম লিখুন..." oninput="searchCompare(2)"></div></div>
+        <div id="cmpList2" style="max-height:120px;overflow-y:auto;margin-bottom:9px"></div>
+        <button class="btn btn-primary" onclick="compareSelected()">তুলনা করুন</button>
+        <div id="cmpResult" style="margin-top:13px"></div>
+      </div>
+    </div>
+
+    <!-- ============ WATCHLIST ============ -->
+    <div class="page" id="p-watchlist">
+      <div class="hero" style="background:linear-gradient(135deg,#2A1A4A,#080E1C)">
+        <div class="h-tag">👁️ ওয়াচলিস্ট</div>
+        <h2>আপনার পছন্দের ফান্ড</h2>
+        <p>পছন্দের ফান্ড ওয়াচলিস্টে যোগ করুন — দাম ও রিটার্ন এক নজরে দেখুন।</p>
+      </div>
+      <div class="card">
+        <input type="text" class="search" id="wlSearch" placeholder="ফান্ড খুঁজে ওয়াচলিস্টে যোগ করুন..." oninput="searchWatchlist()">
+        <div id="wlSearchList"></div>
+      </div>
+      <div id="wlList"></div>
+    </div>
+
+    <!-- ============ TAX ============ -->
+    <div class="page" id="p-tax">
+      <div class="hero" style="background:linear-gradient(135deg,#3A2A0D,#1A1208)">
+        <div class="h-tag">🧾 ট্যাক্স ক্যালকুলেটর</div>
+        <h2>মিউচুয়াল ফান্ডে কর হিসাব</h2>
+        <p>ইকুইটি ও ডেট ফান্ডে STCG/LTCG কর হিসাব করুন।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row"><div><label>ফান্ডের ধরন</label><select id="taxType"><option value="equity">ইকুইটি ফান্ড</option><option value="debt">ডেট ফান্ড</option><option value="elss">ELSS</option></select></div></div>
+        <div class="calc-row">
+          <div><label>ক্রয় মূল্য (₹)</label><input type="number" id="taxBuy" value="100000"></div>
+          <div><label>বিক্রয় মূল্য (₹)</label><input type="number" id="taxSell" value="150000"></div>
+        </div>
+        <div class="calc-row">
+          <div><label>ধরে রাখার সময় (মাস)</label><input type="number" id="taxMonths" value="18"></div>
+          <div><label>ট্যাক্স স্ল্যাব (%)</label><select id="taxSlab"><option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="30" selected>30%</option></select></div>
+        </div>
+        <button class="btn btn-primary" onclick="calcTax()">কর গণনা করুন</button>
+        <div id="taxResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ GOAL TRACKER ============ -->
+    <div class="page" id="p-goaltracker">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">🎯 গোল ট্র্যাকার</div>
+        <h2>আপনার আর্থিক লক্ষ্য</h2>
+        <p>লক্ষ্য যোগ করুন — কতটা অর্জিত হয়েছে তার অগ্রগতি দেখুন।</p>
+      </div>
+      <div class="card">
+        <div class="calc-row">
+          <div><label>লক্ষ্যের নাম</label><input type="text" id="gtName" placeholder="যেমন: গাড়ি কেনা"></div>
+          <div><label>লক্ষ্যমাত্রা (₹)</label><input type="number" id="gtTarget" value="500000"></div>
+        </div>
+        <div class="calc-row"><div><label>বর্তমান সঞ্চয় (₹)</label><input type="number" id="gtSaved" value="100000"></div></div>
+        <button class="btn btn-primary" onclick="addGoalTracker()">লক্ষ্য যোগ করুন</button>
+      </div>
+      <div id="gtList"></div>
+    </div>
+
+    <!-- ============ GOAL PLANNER ============ -->
+    <div class="page" id="p-goal">
+      <div class="card" style="border-color:var(--neon)">
+        <h3>🏠 গাড়ি / বাড়ি / মোবাইল কেনার প্ল্যানিং</h3>
+        <div class="meta" style="margin-bottom:13px">আপনার লক্ষ্য লিখুন — সম্পূর্ণ হিসাব দেখুন।</div>
+        <div class="calc-row">
+          <div><label>কী কিনতে চান?</label><select id="goalType"><option value="গাড়ি">🚗 গাড়ি</option><option value="বাড়ি">🏠 বাড়ি</option><option value="মোবাইল">📱 মোবাইল</option><option value="অন্যান্য">🎯 অন্যান্য</option></select></div>
+          <div><label>লক্ষ্যের দাম (₹)</label><input type="number" id="goalPrice" value="800000"></div>
+        </div>
+        <div class="calc-row">
+          <div><label>প্রতি মাসে বিনিয়োগ (₹)</label><input type="number" id="goalInv" value="10000"></div>
+          <div><label>সম্ভাব্য রিটার্ন (%)</label><input type="number" id="goalRet" value="12"></div>
+        </div>
+        <div class="calc-row">
+          <div><label>কত বছরে অর্জন?</label><input type="number" id="goalYears" value="5"></div>
+          <div><label>বর্তমান সঞ্চয় (₹)</label><input type="number" id="goalSavings" value="50000"></div>
+        </div>
+        <button class="btn btn-primary" onclick="calcGoalPlan()">সম্পূর্ণ পরিকল্পনা দেখুন</button>
+        <div id="goalPlanResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ NEWS ============ -->
+    <div class="page" id="p-news">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">📰 মার্কেট নিউজ</div>
+        <h2>বাজারের সর্বশেষ খবর</h2>
+        <p>মিউচুয়াল ফান্ড ও বাজার সম্পর্কে গুরুত্বপূর্ণ খবর।</p>
+      </div>
+      <div class="card" id="newsBox"></div>
+    </div>
+
+    <!-- ============ COMMODITY ============ -->
+    <div class="page" id="p-commodity">
+      <div class="hero" style="background:linear-gradient(135deg,#3A2A0D,#1A1208)">
+        <div class="h-tag">🥇 কমোডিটি স্পেশাল</div>
+        <h2>গোল্ড · সিলভার · এনার্জি</h2>
+        <p>ভারতের সেরা কমোডিটি ফান্ড — সোনা, রূপা ও এনার্জি সেক্টরের টপ পারফর্মার।</p>
+      </div>
+      <div id="commodityBox"></div>
+    </div>
+
+    <!-- ============ INDUSTRY ============ -->
+    <div class="page" id="p-industry">
+      <div class="card" style="border-color:var(--neon)">
+        <h3>🚀 ভারতে আগামী ৫ বছরে হাই-গ্রোথ ইন্ডাস্ট্রি</h3>
+        <div class="meta" style="margin-bottom:13px">৫টি ইন্ডাস্ট্রি — প্রতিটি থেকে ২টি করে সম্ভাবনাময় ফান্ড।</div>
+      </div>
+      <div id="industryBox"></div>
+    </div>
+
+    <!-- ============ ALL FUNDS ============ -->
+    <div class="page" id="p-funds">
+      <input type="text" class="search" id="fSearch" placeholder="ফান্ডের নাম বা ফান্ড হাউস খুঁজুন..." oninput="renderFunds()">
+      <div class="chips" id="chips"></div>
+      <div id="fundList"></div>
+    </div>
+
+    <!-- ============ CALCULATOR ============ -->
+    <div class="page" id="p-calc">
+      <div class="card" style="border-color:var(--neon)">
+        <h3>🧮 ফিউচার কম্পাউন্ডিং ক্যালকুলেটর</h3>
+        <div class="meta" style="margin-bottom:11px">মাসিক/সাপ্তাহিক/বার্ষিক বিনিয়োগের ভবিষ্যৎ মূল্য।</div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--neon);margin-bottom:5px">বিনিয়োগের ধরন</div>
+        <div class="freq-btns" id="invType"><button class="freq-btn sel" data-v="monthly" onclick="setFreq(this,'invType')">মাসিক</button><button class="freq-btn" data-v="weekly" onclick="setFreq(this,'invType')">সাপ্তাহিক</button><button class="freq-btn" data-v="yearly" onclick="setFreq(this,'invType')">বার্ষিক</button></div>
+        <div class="calc-row"><div><label>বিনিয়োগ (₹)</label><input type="number" id="cAmt" value="5000"></div><div><label>বছর</label><input type="number" id="cYears" value="10"></div></div>
+        <div style="font-size:10.5px;font-weight:800;color:var(--neon);margin-bottom:5px">প্রত্যাশিত বার্ষিক রিটার্ন</div>
+        <div class="rate-btns" id="rateBtns"><button class="rate-btn" data-v="8" onclick="setRate(this)">8%</button><button class="rate-btn" data-v="10" onclick="setRate(this)">10%</button><button class="rate-btn sel" data-v="12" onclick="setRate(this)">12%</button><button class="rate-btn" data-v="15" onclick="setRate(this)">15%</button><button class="rate-btn" data-v="custom" onclick="setRate(this)">কাস্টম</button></div>
+        <div class="calc-row" id="customRateRow" style="display:none"><div><label>কাস্টম (%)</label><input type="number" id="cCustomRate" value="12"></div></div>
+        <div class="calc-row"><div><label>বার্ষিক অতিরিক্ত (₹)</label><input type="number" id="cExtra" value="0"></div><div><label>মুদ্রাস্ফীতি (%)</label><input type="number" id="cInfl" value="6"></div></div>
+        <button class="btn btn-primary" onclick="calcCompound()">গণনা করুন</button>
+        <div id="calcResult"></div>
+      </div>
+      <div class="card">
+        <h3>🎯 লক্ষ্য পরিকল্পনা</h3>
+        <div class="meta" style="margin-bottom:11px">লক্ষ্যমাত্রা থেকে মাসিক SIP।</div>
+        <div class="calc-row"><div><label>লক্ষ্য (₹)</label><input type="number" id="gAmt" value="1000000"></div><div><label>বছর</label><input type="number" id="gYears" value="10"></div></div>
+        <div class="calc-row"><div><label>রিটার্ন (%)</label><input type="number" id="gRet" value="12"></div></div>
+        <button class="btn btn-primary" onclick="calcGoal()">SIP গণনা</button>
+        <div id="goalResult"></div>
+      </div>
+    </div>
+
+    <!-- ============ LOSS ============ -->
+    <div class="page" id="p-loss">
+      <div class="hero" style="background:linear-gradient(135deg,#3A0D0D,#1A0808)">
+        <div class="h-tag">📉 লস হলে কী করবেন</div>
+        <h2>বাজার পড়লেই আতঙ্ক নয়</h2>
+        <p>প্রতিটি বিনিয়োগকারী লসের মুখোমুখি হন। সঠিক কৌশলে লস থেকে ঘুরে দাঁড়ানো সম্ভব।</p>
+      </div>
+      <div id="lossBox"></div>
+    </div>
+
+    <!-- ============ WITHDRAW ============ -->
+    <div class="page" id="p-withdraw">
+      <div class="hero" style="background:linear-gradient(135deg,#0D3A2A,#08201A)">
+        <div class="h-tag">💰 কখন টাকা তুলবেন</div>
+        <h2>উইথড্রলের সঠিক সময়</h2>
+        <p>সময়ের আগে টাকা তুললে রিটার্ন নষ্ট হতে পারে।</p>
+      </div>
+      <div id="withdrawBox"></div>
+    </div>
+
+    <!-- ============ TIPS ============ -->
+    <div class="page" id="p-tips">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">💡 ফাইন্যান্সিয়াল টিপস</div>
+        <h2>টাকা সম্পর্কে জরুরি কথা</h2>
+        <p>ছোট ছোট অভ্যাস বড় পরিবর্তন আনতে পারে।</p>
+      </div>
+      <div id="tipsBox"></div>
+    </div>
+
+    <!-- ============ EDU ============ -->
+    <div class="page" id="p-edu">
+      <div class="hero" style="background:linear-gradient(135deg,#1A2A4A,#080E1C)">
+        <div class="h-tag">📚 শিক্ষা</div>
+        <h2>মিউচুয়াল ফান্ড সম্পর্কে জানুন</h2>
+        <p>বিনিয়োগের মূল ধারণাগুলো সহজ ভাষায় শিখুন।</p>
+      </div>
+      <div id="eduBox"></div>
+    </div>
+
+    <!-- ============ FAQ ============ -->
+    <div class="page" id="p-faq">
+      <div class="card">
+        <h3>❓ সাধারণ প্রশ্নের উত্তর</h3>
+        <div class="meta" style="margin-bottom:13px">মিউচুয়াল ফান্ড সম্পর্কে সাধারণ প্রশ্ন।</div>
+        <div id="faqList"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="detail-modal" id="detailModal" onclick="if(event.target===this)closeDetail()"><div class="detail-sheet" id="detailSheet"></div></div>
+<div class="sound-btn" id="soundBtn" onclick="toggleSound()">🔊</div>
+<div class="cart-badge" id="cartBadge" onclick="tab('cart')">🛒<span class="cb-count" id="cartCount">0</span></div>
+<div id="toast"></div>
+
+<script>
+/* ================= SOUND ================= */
+let soundOn=true,audioCtx=null;
+function initAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(audioCtx&&audioCtx.state==='suspended'){audioCtx.resume()}}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundBtn').textContent=soundOn?'🔊':'🔇';document.getElementById('soundBtn').classList.toggle('off',!soundOn);if(soundOn){initAudio();clickSound()}toast(soundOn?'সাউন্ড চালু':'সাউন্ড বন্ধ')}
+function playTone(f,d,t='sine',v=.1){if(!soundOn)return;initAudio();if(!audioCtx)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=f;o.type=t;g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d/1000);o.start(audioCtx.currentTime);o.stop(audioCtx.currentTime+d/1000)}catch(e){}}
+function clickSound(){playTone(700,60,'sine',.08)}
+function successSound(){playTone(523,100,'sine',.1);setTimeout(()=>playTone(659,100,'sine',.1),90);setTimeout(()=>playTone(784,150,'sine',.1),180)}
+function errorSound(){playTone(220,220,'sawtooth',.08)}
+function calcSound(){playTone(440,80,'sine',.07);setTimeout(()=>playTone(660,120,'sine',.07),80)}
+function swipeSound(){playTone(520,40,'sine',.05)}
+document.addEventListener('click',function(){initAudio()},{once:true});
+
+/* ================= COMPREHENSIVE INDIA MUTUAL FUND DATABASE ================= */
+const FUNDS=[
+// ===== LARGE CAP =====
+{name:"Nippon India Large Cap Fund",amc:"Nippon India Mutual Fund",cat:"Large Cap",risk:"High",ter:1.5,r1:6.4,r3:17.9,r5:18.1},
+{name:"ICICI Prudential Large Cap Fund",amc:"ICICI Prudential Mutual Fund",cat:"Large Cap",risk:"High",ter:1.5,r1:6.7,r3:17.8,r5:17.8},
+{name:"Invesco India Largecap Fund",amc:"Invesco Mutual Fund",cat:"Large Cap",risk:"High",ter:2.04,r1:6.3,r3:17.4,r5:14.9},
+{name:"SBI Large Cap Fund",amc:"SBI Mutual Fund",cat:"Large Cap",risk:"High",ter:1.52,r1:6.2,r3:13.6,r5:13.0},
+{name:"Bandhan Large Cap Fund",amc:"Bandhan Mutual Fund",cat:"Large Cap",risk:"High",ter:2.05,r1:6.1,r3:16.4,r5:13.7},
+{name:"Quant Large Cap Fund",amc:"Quant Mutual Fund",cat:"Large Cap",risk:"High",ter:1.96,r1:6.1,r3:16.4,r5:0},
+{name:"HDFC Top 100 Fund",amc:"HDFC Mutual Fund",cat:"Large Cap",risk:"High",ter:1.6,r1:6.0,r3:16.2,r5:15.8},
+{name:"Mirae Asset Large Cap Fund",amc:"Mirae Asset Mutual Fund",cat:"Large Cap",risk:"High",ter:1.55,r1:5.8,r3:14.5,r5:14.2},
+{name:"Axis Bluechip Fund",amc:"Axis Mutual Fund",cat:"Large Cap",risk:"High",ter:1.7,r1:5.5,r3:13.2,r5:13.8},
+{name:"Kotak Bluechip Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Large Cap",risk:"High",ter:1.65,r1:6.5,r3:16.0,r5:15.2},
+{name:"Aditya Birla Sun Life Frontline Equity Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Large Cap",risk:"High",ter:1.6,r1:6.2,r3:15.8,r5:15.0},
+{name:"DSP Top 100 Equity Fund",amc:"DSP Mutual Fund",cat:"Large Cap",risk:"High",ter:1.7,r1:6.0,r3:14.8,r5:14.5},
+{name:"Tata Large Cap Fund",amc:"Tata Mutual Fund",cat:"Large Cap",risk:"High",ter:1.65,r1:5.8,r3:14.2,r5:14.0},
+{name:"Franklin India Bluechip Fund",amc:"Franklin Templeton Mutual Fund",cat:"Large Cap",risk:"High",ter:1.75,r1:5.5,r3:13.5,r5:13.2},
+{name:"Edelweiss Large Cap Fund",amc:"Edelweiss Mutual Fund",cat:"Large Cap",risk:"High",ter:1.8,r1:5.9,r3:14.0,r5:14.2},
+{name:"L&T India Large Cap Fund",amc:"L&T Mutual Fund",cat:"Large Cap",risk:"High",ter:1.7,r1:5.7,r3:13.8,r5:13.5},
+{name:"IDFC Large Cap Fund",amc:"IDFC Mutual Fund",cat:"Large Cap",risk:"High",ter:1.75,r1:5.6,r3:13.6,r5:13.8},
+{name:"Union Large Cap Fund",amc:"Union Mutual Fund",cat:"Large Cap",risk:"High",ter:1.85,r1:5.8,r3:14.2,r5:14.0},
+
+// ===== INDEX =====
+{name:"UTI Nifty 50 Index Fund",amc:"UTI Mutual Fund",cat:"Index",risk:"High",ter:0.35,r1:6.8,r3:16.5,r5:16.9},
+{name:"HDFC Index Fund Nifty 50",amc:"HDFC Mutual Fund",cat:"Index",risk:"High",ter:0.4,r1:6.7,r3:16.3,r5:16.7},
+{name:"ICICI Prudential Nifty 50 Index Fund",amc:"ICICI Prudential Mutual Fund",cat:"Index",risk:"High",ter:0.45,r1:6.6,r3:16.1,r5:16.5},
+{name:"SBI Nifty Index Fund",amc:"SBI Mutual Fund",cat:"Index",risk:"High",ter:0.5,r1:6.5,r3:15.9,r5:16.2},
+{name:"Nippon India Nifty 50 Index Fund",amc:"Nippon India Mutual Fund",cat:"Index",risk:"High",ter:0.42,r1:6.6,r3:16.0,r5:16.3},
+{name:"Kotak Nifty 50 Index Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Index",risk:"High",ter:0.4,r1:6.7,r3:16.2,r5:16.6},
+{name:"Axis Nifty 50 Index Fund",amc:"Axis Mutual Fund",cat:"Index",risk:"High",ter:0.48,r1:6.5,r3:15.8,r5:16.0},
+{name:"Motilal Oswal Nifty 50 Index Fund",amc:"Motilal Oswal Mutual Fund",cat:"Index",risk:"High",ter:0.38,r1:6.8,r3:16.4,r5:16.8},
+{name:"UTI Nifty Next 50 Index Fund",amc:"UTI Mutual Fund",cat:"Index",risk:"High",ter:0.45,r1:8.2,r3:18.5,r5:19.0},
+{name:"HDFC Nifty Next 50 Index Fund",amc:"HDFC Mutual Fund",cat:"Index",risk:"High",ter:0.48,r1:8.0,r3:18.2,r5:18.8},
+{name:"ICICI Prudential Nifty Next 50 Index Fund",amc:"ICICI Prudential Mutual Fund",cat:"Index",risk:"High",ter:0.5,r1:7.9,r3:18.0,r5:18.5},
+{name:"SBI Nifty Next 50 Index Fund",amc:"SBI Mutual Fund",cat:"Index",risk:"High",ter:0.52,r1:7.8,r3:17.8,r5:18.2},
+{name:"Nippon India Nifty Next 50 Index Fund",amc:"Nippon India Mutual Fund",cat:"Index",risk:"High",ter:0.48,r1:8.1,r3:18.3,r5:18.7},
+
+// ===== MID CAP =====
+{name:"HDFC Mid Cap Fund",amc:"HDFC Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.55,r1:8.2,r3:22.1,r5:24.0},
+{name:"Kotak Emerging Equity Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.6,r1:7.9,r3:21.5,r5:23.5},
+{name:"Axis Midcap Fund",amc:"Axis Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.7,r1:7.5,r3:20.8,r5:22.8},
+{name:"Nippon India Growth Fund",amc:"Nippon India Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.65,r1:7.8,r3:21.2,r5:23.2},
+{name:"SBI Mid Cap Fund",amc:"SBI Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.58,r1:7.6,r3:20.5,r5:22.0},
+{name:"Quant Mid Cap Fund",amc:"Quant Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.9,r1:8.5,r3:23.0,r5:25.5},
+{name:"Mirae Asset Midcap Fund",amc:"Mirae Asset Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.6,r1:7.8,r3:20.9,r5:22.5},
+{name:"DSP Midcap Fund",amc:"DSP Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.65,r1:7.6,r3:20.2,r5:21.8},
+{name:"Tata Mid Cap Fund",amc:"Tata Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.7,r1:7.4,r3:19.8,r5:21.2},
+{name:"Aditya Birla Sun Life Mid Cap Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.68,r1:7.7,r3:20.5,r5:22.0},
+{name:"Invesco India Mid Cap Fund",amc:"Invesco Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.75,r1:7.5,r3:20.0,r5:21.5},
+{name:"Franklin India Mid Cap Fund",amc:"Franklin Templeton Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.8,r1:7.3,r3:19.5,r5:20.8},
+{name:"Edelweiss Mid Cap Fund",amc:"Edelweiss Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.78,r1:7.6,r3:20.2,r5:21.8},
+{name:"L&T Midcap Fund",amc:"L&T Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.72,r1:7.4,r3:19.8,r5:21.0},
+{name:"IDFC Mid Cap Fund",amc:"IDFC Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.8,r1:7.2,r3:19.5,r5:20.5},
+{name:"Union Midcap Fund",amc:"Union Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.85,r1:7.5,r3:20.0,r5:21.2},
+
+// ===== SMALL CAP =====
+{name:"HDFC Small Cap Fund",amc:"HDFC Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.7,r1:10.5,r3:25.8,r5:28.5},
+{name:"SBI Small Cap Fund",amc:"SBI Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.75,r1:10.0,r3:24.5,r5:27.0},
+{name:"Nippon India Small Cap Fund",amc:"Nippon India Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.8,r1:11.2,r3:26.5,r5:29.2},
+{name:"Kotak Small Cap Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.65,r1:9.8,r3:23.8,r5:26.2},
+{name:"Axis Small Cap Fund",amc:"Axis Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.6,r1:9.5,r3:23.0,r5:25.8},
+{name:"Quant Small Cap Fund",amc:"Quant Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.95,r1:11.8,r3:27.2,r5:30.5},
+{name:"Mirae Asset Small Cap Fund",amc:"Mirae Asset Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.7,r1:10.2,r3:24.8,r5:27.5},
+{name:"DSP Small Cap Fund",amc:"DSP Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.75,r1:10.0,r3:24.2,r5:26.8},
+{name:"Tata Small Cap Fund",amc:"Tata Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.8,r1:9.8,r3:23.8,r5:26.0},
+{name:"Aditya Birla Sun Life Small Cap Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.78,r1:10.0,r3:24.0,r5:26.5},
+{name:"Invesco India Smallcap Fund",amc:"Invesco Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.85,r1:9.5,r3:23.2,r5:25.5},
+{name:"Franklin India Smaller Companies Fund",amc:"Franklin Templeton Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.8,r1:9.8,r3:23.8,r5:26.0},
+{name:"Edelweiss Small Cap Fund",amc:"Edelweiss Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.82,r1:9.6,r3:23.5,r5:25.8},
+{name:"L&T Small Cap Fund",amc:"L&T Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.78,r1:9.7,r3:23.6,r5:25.5},
+{name:"IDFC Small Cap Fund",amc:"IDFC Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.85,r1:9.4,r3:23.0,r5:25.0},
+{name:"Union Small Cap Fund",amc:"Union Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.88,r1:9.6,r3:23.5,r5:25.2},
+
+// ===== FLEXI CAP =====
+{name:"Parag Parikh Flexi Cap Fund",amc:"PPFAS Mutual Fund",cat:"Flexi Cap",risk:"High",ter:0.65,r1:8.8,r3:20.2,r5:22.5},
+{name:"HDFC Flexi Cap Fund",amc:"HDFC Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.5,r1:8.0,r3:20.5,r5:21.8},
+{name:"UTI Flexi Cap Fund",amc:"UTI Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.6,r1:7.2,r3:18.5,r5:19.8},
+{name:"Kotak Flexicap Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.55,r1:7.8,r3:19.2,r5:20.5},
+{name:"Axis Flexi Cap Fund",amc:"Axis Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.65,r1:7.0,r3:17.8,r5:19.0},
+{name:"SBI Flexicap Fund",amc:"SBI Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.6,r1:7.5,r3:18.8,r5:20.0},
+{name:"Mirae Asset Flexi Cap Fund",amc:"Mirae Asset Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.55,r1:7.4,r3:18.0,r5:19.2},
+{name:"Quant Flexi Cap Fund",amc:"Quant Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.85,r1:8.5,r3:21.0,r5:23.0},
+{name:"DSP Flexi Cap Fund",amc:"DSP Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.6,r1:7.6,r3:19.0,r5:20.2},
+{name:"Tata Flexi Cap Fund",amc:"Tata Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.65,r1:7.2,r3:18.2,r5:19.5},
+{name:"Aditya Birla Sun Life Flexi Cap Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.62,r1:7.4,r3:18.5,r5:19.8},
+{name:"Invesco India Flexi Cap Fund",amc:"Invesco Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.7,r1:7.0,r3:17.8,r5:19.0},
+{name:"Franklin India Flexi Cap Fund",amc:"Franklin Templeton Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.68,r1:7.2,r3:18.0,r5:19.2},
+{name:"Edelweiss Flexi Cap Fund",amc:"Edelweiss Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.72,r1:7.4,r3:18.2,r5:19.5},
+{name:"L&T Flexicap Fund",amc:"L&T Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.65,r1:7.3,r3:18.0,r5:19.2},
+{name:"IDFC Flexi Cap Fund",amc:"IDFC Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.7,r1:7.1,r3:17.8,r5:19.0},
+{name:"Union Flexi Cap Fund",amc:"Union Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.75,r1:7.2,r3:18.0,r5:19.2},
+
+// ===== ELSS =====
+{name:"Mirae Asset Tax Saver Fund",amc:"Mirae Asset Mutual Fund",cat:"ELSS",risk:"High",ter:1.6,r1:7.8,r3:19.5,r5:21.0},
+{name:"Quant Tax Plan",amc:"Quant Mutual Fund",cat:"ELSS",risk:"High",ter:1.85,r1:9.2,r3:22.5,r5:24.8},
+{name:"HDFC Tax Saver Fund",amc:"HDFC Mutual Fund",cat:"ELSS",risk:"High",ter:1.65,r1:7.5,r3:18.5,r5:20.2},
+{name:"SBI Magnum Taxgain Scheme",amc:"SBI Mutual Fund",cat:"ELSS",risk:"High",ter:1.7,r1:7.3,r3:18.0,r5:19.8},
+{name:"Axis Long Term Equity Fund",amc:"Axis Mutual Fund",cat:"ELSS",risk:"High",ter:1.65,r1:6.8,r3:16.5,r5:18.5},
+{name:"Nippon India Tax Saver Fund",amc:"Nippon India Mutual Fund",cat:"ELSS",risk:"High",ter:1.75,r1:7.2,r3:17.5,r5:19.2},
+{name:"Kotak Tax Saver Fund",amc:"Kotak Mahindra Mutual Fund",cat:"ELSS",risk:"High",ter:1.7,r1:7.4,r3:18.2,r5:19.8},
+{name:"DSP Tax Saver Fund",amc:"DSP Mutual Fund",cat:"ELSS",risk:"High",ter:1.68,r1:7.6,r3:18.8,r5:20.5},
+{name:"Tata India Tax Savings Fund",amc:"Tata Mutual Fund",cat:"ELSS",risk:"High",ter:1.72,r1:7.2,r3:17.8,r5:19.5},
+{name:"Aditya Birla Sun Life Tax Relief 96",amc:"Aditya Birla Sun Life Mutual Fund",cat:"ELSS",risk:"High",ter:1.7,r1:7.3,r3:18.0,r5:19.6},
+{name:"Invesco India Tax Plan",amc:"Invesco Mutual Fund",cat:"ELSS",risk:"High",ter:1.8,r1:7.0,r3:17.5,r5:19.0},
+{name:"Franklin India Taxshield Fund",amc:"Franklin Templeton Mutual Fund",cat:"ELSS",risk:"High",ter:1.75,r1:7.1,r3:17.6,r5:19.2},
+{name:"Edelweiss Tax Advantage Fund",amc:"Edelweiss Mutual Fund",cat:"ELSS",risk:"High",ter:1.8,r1:7.0,r3:17.4,r5:18.8},
+{name:"L&T Tax Advantage Fund",amc:"L&T Mutual Fund",cat:"ELSS",risk:"High",ter:1.78,r1:7.0,r3:17.5,r5:19.0},
+{name:"IDFC Tax Advantage Fund",amc:"IDFC Mutual Fund",cat:"ELSS",risk:"High",ter:1.82,r1:6.9,r3:17.2,r5:18.6},
+
+// ===== HYBRID =====
+{name:"ICICI Prudential Balanced Advantage Fund",amc:"ICICI Prudential Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.2,r1:6.5,r3:12.5,r5:13.2},
+{name:"HDFC Balanced Advantage Fund",amc:"HDFC Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.3,r1:6.8,r3:13.0,r5:13.8},
+{name:"SBI Equity Hybrid Fund",amc:"SBI Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.35,r1:6.2,r3:11.8,r5:12.5},
+{name:"Kotak Equity Hybrid Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.4,r1:6.0,r3:11.5,r5:12.2},
+{name:"Axis Equity Hybrid Fund",amc:"Axis Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.45,r1:5.8,r3:11.0,r5:11.8},
+{name:"Nippon India Balanced Advantage Fund",amc:"Nippon India Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.38,r1:6.1,r3:11.8,r5:12.5},
+{name:"Mirae Asset Hybrid Equity Fund",amc:"Mirae Asset Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.42,r1:5.9,r3:11.2,r5:12.0},
+{name:"DSP Equity & Bond Fund",amc:"DSP Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.45,r1:5.8,r3:11.0,r5:11.8},
+{name:"Tata Balanced Advantage Fund",amc:"Tata Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.48,r1:5.7,r3:10.8,r5:11.5},
+{name:"Aditya Birla Sun Life Balanced Advantage Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.4,r1:6.0,r3:11.5,r5:12.2},
+{name:"Invesco India Balanced Advantage Fund",amc:"Invesco Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.5,r1:5.6,r3:10.5,r5:11.2},
+{name:"Franklin India Balanced Advantage Fund",amc:"Franklin Templeton Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.48,r1:5.7,r3:10.8,r5:11.5},
+{name:"Edelweiss Balanced Advantage Fund",amc:"Edelweiss Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.52,r1:5.5,r3:10.2,r5:11.0},
+{name:"L&T Hybrid Equity Fund",amc:"L&T Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.5,r1:5.6,r3:10.5,r5:11.2},
+{name:"IDFC Hybrid Equity Fund",amc:"IDFC Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.55,r1:5.4,r3:10.0,r5:10.8},
+
+// ===== DEBT =====
+{name:"HDFC Corporate Bond Fund",amc:"HDFC Mutual Fund",cat:"Debt",risk:"Low",ter:0.45,r1:7.2,r3:6.5,r5:7.0},
+{name:"ICICI Prudential Corporate Bond Fund",amc:"ICICI Prudential Mutual Fund",cat:"Debt",risk:"Low",ter:0.5,r1:7.0,r3:6.3,r5:6.8},
+{name:"SBI Corporate Bond Fund",amc:"SBI Mutual Fund",cat:"Debt",risk:"Low",ter:0.48,r1:7.1,r3:6.4,r5:6.9},
+{name:"Kotak Corporate Bond Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Debt",risk:"Low",ter:0.42,r1:7.3,r3:6.6,r5:7.1},
+{name:"Nippon India Corporate Bond Fund",amc:"Nippon India Mutual Fund",cat:"Debt",risk:"Low",ter:0.55,r1:6.9,r3:6.2,r5:6.7},
+{name:"Axis Corporate Bond Fund",amc:"Axis Mutual Fund",cat:"Debt",risk:"Low",ter:0.52,r1:7.0,r3:6.3,r5:6.8},
+{name:"HDFC Short Term Debt Fund",amc:"HDFC Mutual Fund",cat:"Debt",risk:"Low",ter:0.4,r1:7.5,r3:6.8,r5:7.2},
+{name:"ICICI Prudential Short Term Fund",amc:"ICICI Prudential Mutual Fund",cat:"Debt",risk:"Low",ter:0.45,r1:7.3,r3:6.6,r5:7.0},
+{name:"SBI Magnum Gilt Fund",amc:"SBI Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.55,r1:8.2,r3:5.5,r5:6.8},
+{name:"HDFC Gilt Fund",amc:"HDFC Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.5,r1:8.0,r3:5.3,r5:6.6},
+{name:"Nippon India Gilt Fund",amc:"Nippon India Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.52,r1:7.9,r3:5.2,r5:6.5},
+{name:"Kotak Gilt Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.48,r1:8.1,r3:5.4,r5:6.7},
+{name:"Mirae Asset Debt Fund",amc:"Mirae Asset Mutual Fund",cat:"Debt",risk:"Low",ter:0.5,r1:7.1,r3:6.2,r5:6.8},
+{name:"DSP Corporate Bond Fund",amc:"DSP Mutual Fund",cat:"Debt",risk:"Low",ter:0.48,r1:7.0,r3:6.1,r5:6.7},
+{name:"Tata Corporate Bond Fund",amc:"Tata Mutual Fund",cat:"Debt",risk:"Low",ter:0.5,r1:6.9,r3:6.0,r5:6.6},
+{name:"Aditya Birla Sun Life Corporate Bond Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Debt",risk:"Low",ter:0.52,r1:6.8,r3:5.9,r5:6.5},
+{name:"Invesco India Corporate Bond Fund",amc:"Invesco Mutual Fund",cat:"Debt",risk:"Low",ter:0.55,r1:6.7,r3:5.8,r5:6.4},
+{name:"Franklin India Corporate Bond Fund",amc:"Franklin Templeton Mutual Fund",cat:"Debt",risk:"Low",ter:0.53,r1:6.8,r3:5.9,r5:6.5},
+{name:"Edelweiss Corporate Bond Fund",amc:"Edelweiss Mutual Fund",cat:"Debt",risk:"Low",ter:0.56,r1:6.7,r3:5.8,r5:6.4},
+{name:"L&T Corporate Bond Fund",amc:"L&T Mutual Fund",cat:"Debt",risk:"Low",ter:0.54,r1:6.8,r3:5.9,r5:6.5},
+
+// ===== GOLD =====
+{name:"Nippon India Gold Savings Fund",amc:"Nippon India Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.45,r1:12.5,r3:10.2,r5:11.5},
+{name:"HDFC Gold Fund",amc:"HDFC Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.48,r1:12.2,r3:10.0,r5:11.2},
+{name:"SBI Gold Fund",amc:"SBI Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.5,r1:12.0,r3:9.8,r5:11.0},
+{name:"Kotak Gold Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.52,r1:11.8,r3:9.6,r5:10.8},
+{name:"ICICI Prudential Gold ETF",amc:"ICICI Prudential Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.3,r1:12.8,r3:10.5,r5:11.8},
+{name:"Axis Gold Fund",amc:"Axis Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.55,r1:11.7,r3:9.5,r5:10.6},
+{name:"Mirae Asset Gold ETF",amc:"Mirae Asset Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.32,r1:12.6,r3:10.3,r5:11.6},
+{name:"DSP Gold Fund",amc:"DSP Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.5,r1:12.0,r3:9.8,r5:11.0},
+{name:"Tata Gold Fund",amc:"Tata Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.52,r1:11.8,r3:9.6,r5:10.8},
+{name:"Aditya Birla Sun Life Gold Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.54,r1:11.7,r3:9.5,r5:10.6},
+{name:"Invesco India Gold Fund",amc:"Invesco Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.56,r1:11.6,r3:9.4,r5:10.5},
+{name:"Franklin India Gold Fund",amc:"Franklin Templeton Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.55,r1:11.6,r3:9.4,r5:10.5},
+
+// ===== SECTORAL / THEMATIC =====
+{name:"Nippon India Pharma Fund",amc:"Nippon India Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.8,r1:9.5,r3:18.5,r5:20.2},
+{name:"SBI Healthcare Opportunities Fund",amc:"SBI Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.85,r1:9.2,r3:18.0,r5:19.8},
+{name:"ICICI Prudential Technology Fund",amc:"ICICI Prudential Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.75,r1:10.5,r3:20.5,r5:22.0},
+{name:"HDFC Banking & Financial Services Fund",amc:"HDFC Mutual Fund",cat:"Sectoral",risk:"High",ter:1.7,r1:8.2,r3:16.5,r5:18.0},
+{name:"Kotak Banking & Financial Services Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Sectoral",risk:"High",ter:1.72,r1:8.0,r3:16.2,r5:17.8},
+{name:"Nippon India Banking Fund",amc:"Nippon India Mutual Fund",cat:"Sectoral",risk:"High",ter:1.78,r1:8.5,r3:17.0,r5:18.5},
+{name:"SBI Banking & Financial Services Fund",amc:"SBI Mutual Fund",cat:"Sectoral",risk:"High",ter:1.75,r1:8.3,r3:16.8,r5:18.2},
+{name:"Quant Infrastructure Fund",amc:"Quant Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.95,r1:9.8,r3:19.5,r5:21.5},
+{name:"Nippon India Power & Infra Fund",amc:"Nippon India Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.85,r1:9.5,r3:18.8,r5:20.5},
+{name:"Tata Digital India Fund",amc:"Tata Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.8,r1:10.2,r3:20.0,r5:21.8},
+{name:"Aditya Birla Sun Life Digital India Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.82,r1:10.0,r3:19.8,r5:21.5},
+{name:"ICICI Prudential FMCG Fund",amc:"ICICI Prudential Mutual Fund",cat:"Sectoral",risk:"High",ter:1.7,r1:7.5,r3:14.0,r5:15.5},
+{name:"SBI FMCG Fund",amc:"SBI Mutual Fund",cat:"Sectoral",risk:"High",ter:1.72,r1:7.3,r3:13.8,r5:15.2},
+{name:"Nippon India Consumption Fund",amc:"Nippon India Mutual Fund",cat:"Sectoral",risk:"High",ter:1.8,r1:7.8,r3:14.5,r5:16.0},
+{name:"Mirae Asset Healthcare Fund",amc:"Mirae Asset Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.75,r1:9.0,r3:17.5,r5:19.2},
+
+// ===== INTERNATIONAL / GLOBAL =====
+{name:"Parag Parikh Global Fund",amc:"PPFAS Mutual Fund",cat:"International",risk:"High",ter:1.2,r1:12.5,r3:15.2,r5:16.0},
+{name:"Nippon India US Equity Opportunities Fund",amc:"Nippon India Mutual Fund",cat:"International",risk:"High",ter:1.5,r1:14.0,r3:16.5,r5:17.2},
+{name:"Motilal Oswal S&P 500 Index Fund",amc:"Motilal Oswal Mutual Fund",cat:"International",risk:"High",ter:0.6,r1:13.5,r3:15.8,r5:16.5},
+{name:"ICICI Prudential US Bluechip Equity Fund",amc:"ICICI Prudential Mutual Fund",cat:"International",risk:"High",ter:1.45,r1:13.8,r3:16.0,r5:16.8},
+{name:"SBI International Access - US Equity Fund",amc:"SBI Mutual Fund",cat:"International",risk:"High",ter:1.5,r1:13.6,r3:15.8,r5:16.5},
+{name:"HDFC Developed World Indexes Fund",amc:"HDFC Mutual Fund",cat:"International",risk:"High",ter:0.65,r1:12.8,r3:14.5,r5:15.2},
+{name:"Kotak Global Emerging Market Fund",amc:"Kotak Mahindra Mutual Fund",cat:"International",risk:"High",ter:1.55,r1:11.5,r3:13.5,r5:14.2},
+{name:"DSP Global Allocation Fund",amc:"DSP Mutual Fund",cat:"International",risk:"High",ter:1.5,r1:11.0,r3:13.0,r5:13.8},
+{name:"Franklin India Feeder - Franklin U.S. Opportunities Fund",amc:"Franklin Templeton Mutual Fund",cat:"International",risk:"High",ter:1.6,r1:13.2,r3:15.5,r5:16.2},
+{name:"Edelweiss US Technology Equity Fund",amc:"Edelweiss Mutual Fund",cat:"International",risk:"Very High",ter:1.7,r1:15.0,r3:17.5,r5:18.2},
+{name:"Tata Resources & Energy Fund",amc:"Tata Mutual Fund",cat:"International",risk:"Very High",ter:1.75,r1:10.5,r3:14.0,r5:15.0},
+
+// ===== QUANT / ALTERNATIVE =====
+{name:"Quant Active Fund",amc:"Quant Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.9,r1:8.8,r3:21.5,r5:23.8},
+{name:"Quant Absolute Fund",amc:"Quant Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.85,r1:7.5,r3:14.5,r5:15.8},
+{name:"Quant Infrastructure Fund",amc:"Quant Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.95,r1:9.8,r3:19.5,r5:21.5},
+{name:"Quant Consumption Fund",amc:"Quant Mutual Fund",cat:"Sectoral",risk:"High",ter:1.9,r1:8.5,r3:16.5,r5:18.0},
+{name:"Quant ESG Equity Fund",amc:"Quant Mutual Fund",cat:"Sectoral",risk:"High",ter:1.92,r1:8.2,r3:16.0,r5:17.5},
+{name:"Quant Business Cycle Fund",amc:"Quant Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.88,r1:8.6,r3:20.8,r5:22.5},
+
+// ===== MORE AMCs - LARGE & MID =====
+{name:"Mahindra Manulife Large Cap Fund",amc:"Mahindra Manulife Mutual Fund",cat:"Large Cap",risk:"High",ter:1.8,r1:5.8,r3:13.8,r5:14.0},
+{name:"Mahindra Manulife Mid Cap Fund",amc:"Mahindra Manulife Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.82,r1:7.3,r3:19.5,r5:20.8},
+{name:"Mahindra Manulife Small Cap Fund",amc:"Mahindra Manulife Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.85,r1:9.5,r3:23.2,r5:25.0},
+{name:"Mahindra Manulife Flexi Cap Fund",amc:"Mahindra Manulife Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.8,r1:7.2,r3:18.0,r5:19.2},
+{name:"Baroda BNP Paribas Large Cap Fund",amc:"Baroda BNP Paribas Mutual Fund",cat:"Large Cap",risk:"High",ter:1.7,r1:5.9,r3:14.0,r5:14.2},
+{name:"Baroda BNP Paribas Mid Cap Fund",amc:"Baroda BNP Paribas Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.75,r1:7.4,r3:19.8,r5:21.0},
+{name:"Baroda BNP Paribas Small Cap Fund",amc:"Baroda BNP Paribas Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.8,r1:9.6,r3:23.5,r5:25.2},
+{name:"Baroda BNP Paribas Flexi Cap Fund",amc:"Baroda BNP Paribas Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.72,r1:7.3,r3:18.2,r5:19.5},
+{name:"Baroda BNP Paribas ELSS Fund",amc:"Baroda BNP Paribas Mutual Fund",cat:"ELSS",risk:"High",ter:1.75,r1:7.2,r3:17.8,r5:19.2},
+{name:"Canara Robeco Large Cap Fund",amc:"Canara Robeco Mutual Fund",cat:"Large Cap",risk:"High",ter:1.65,r1:6.1,r3:14.5,r5:14.8},
+{name:"Canara Robeco Mid Cap Fund",amc:"Canara Robeco Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.7,r1:7.6,r3:20.2,r5:21.5},
+{name:"Canara Robeco Small Cap Fund",amc:"Canara Robeco Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.75,r1:9.7,r3:23.8,r5:25.5},
+{name:"Canara Robeco Flexi Cap Fund",amc:"Canara Robeco Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.68,r1:7.4,r3:18.5,r5:19.8},
+{name:"Canara Robeco ELSS Tax Saver Fund",amc:"Canara Robeco Mutual Fund",cat:"ELSS",risk:"High",ter:1.7,r1:7.3,r3:18.0,r5:19.5},
+{name:"Nippon India Focused Equity Fund",amc:"Nippon India Mutual Fund",cat:"Large Cap",risk:"High",ter:1.68,r1:6.5,r3:15.5,r5:16.2},
+{name:"SBI Focused Equity Fund",amc:"SBI Mutual Fund",cat:"Large Cap",risk:"High",ter:1.62,r1:6.8,r3:16.0,r5:16.8},
+{name:"HDFC Focused 30 Fund",amc:"HDFC Mutual Fund",cat:"Large Cap",risk:"High",ter:1.7,r1:6.3,r3:15.2,r5:16.0},
+{name:"ICICI Prudential Focused Equity Fund",amc:"ICICI Prudential Mutual Fund",cat:"Large Cap",risk:"High",ter:1.65,r1:6.6,r3:15.8,r5:16.5},
+{name:"Kotak Focused Equity Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Large Cap",risk:"High",ter:1.68,r1:6.4,r3:15.5,r5:16.2},
+{name:"Axis Focused 25 Fund",amc:"Axis Mutual Fund",cat:"Large Cap",risk:"High",ter:1.72,r1:6.0,r3:14.8,r5:15.5},
+
+// ===== MORE - VALUE / CONTRA =====
+{name:"ICICI Prudential Value Discovery Fund",amc:"ICICI Prudential Mutual Fund",cat:"Value",risk:"High",ter:1.55,r1:7.5,r3:18.2,r5:19.5},
+{name:"SBI Contra Fund",amc:"SBI Mutual Fund",cat:"Value",risk:"High",ter:1.6,r1:8.0,r3:19.0,r5:20.5},
+{name:"HDFC Capital Builder Value Fund",amc:"HDFC Mutual Fund",cat:"Value",risk:"High",ter:1.62,r1:7.2,r3:17.5,r5:18.8},
+{name:"Kotak Contra Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Value",risk:"High",ter:1.65,r1:7.4,r3:17.8,r5:19.2},
+{name:"Nippon India Value Fund",amc:"Nippon India Mutual Fund",cat:"Value",risk:"High",ter:1.68,r1:7.3,r3:17.6,r5:19.0},
+{name:"Axis Value Fund",amc:"Axis Mutual Fund",cat:"Value",risk:"High",ter:1.7,r1:7.0,r3:17.0,r5:18.2},
+{name:"Mirae Asset Value Fund",amc:"Mirae Asset Mutual Fund",cat:"Value",risk:"High",ter:1.65,r1:7.2,r3:17.4,r5:18.6},
+{name:"DSP Value Fund",amc:"DSP Mutual Fund",cat:"Value",risk:"High",ter:1.68,r1:7.1,r3:17.2,r5:18.4},
+{name:"Tata Equity PE Fund",amc:"Tata Mutual Fund",cat:"Value",risk:"High",ter:1.7,r1:7.0,r3:17.0,r5:18.2},
+
+// ===== MORE - DIVIDEND YIELD =====
+{name:"ICICI Prudential Dividend Yield Equity Fund",amc:"ICICI Prudential Mutual Fund",cat:"Dividend Yield",risk:"High",ter:1.6,r1:7.0,r3:15.5,r5:16.8},
+{name:"UTI Dividend Yield Fund",amc:"UTI Mutual Fund",cat:"Dividend Yield",risk:"High",ter:1.65,r1:6.8,r3:15.2,r5:16.5},
+{name:"SBI Dividend Yield Fund",amc:"SBI Mutual Fund",cat:"Dividend Yield",risk:"High",ter:1.62,r1:7.1,r3:15.8,r5:17.0},
+{name:"HDFC Dividend Yield Fund",amc:"HDFC Mutual Fund",cat:"Dividend Yield",risk:"High",ter:1.64,r1:6.9,r3:15.4,r5:16.6},
+{name:"Kotak Dividend Yield Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Dividend Yield",risk:"High",ter:1.66,r1:6.7,r3:15.0,r5:16.2},
+{name:"Nippon India Dividend Yield Fund",amc:"Nippon India Mutual Fund",cat:"Dividend Yield",risk:"High",ter:1.68,r1:6.8,r3:15.2,r5:16.4},
+
+// ===== MORE - ARBITRAGE =====
+{name:"HDFC Arbitrage Fund",amc:"HDFC Mutual Fund",cat:"Arbitrage",risk:"Low",ter:0.4,r1:6.5,r3:5.8,r5:6.2},
+{name:"ICICI Prudential Arbitrage Fund",amc:"ICICI Prudential Mutual Fund",cat:"Arbitrage",risk:"Low",ter:0.42,r1:6.4,r3:5.7,r5:6.1},
+{name:"SBI Arbitrage Opportunities Fund",amc:"SBI Mutual Fund",cat:"Arbitrage",risk:"Low",ter:0.45,r1:6.3,r3:5.6,r5:6.0},
+{name:"Kotak Arbitrage Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Arbitrage",risk:"Low",ter:0.38,r1:6.6,r3:5.9,r5:6.3},
+{name:"Nippon India Arbitrage Fund",amc:"Nippon India Mutual Fund",cat:"Arbitrage",risk:"Low",ter:0.44,r1:6.2,r3:5.5,r5:5.9},
+{name:"Axis Arbitrage Fund",amc:"Axis Mutual Fund",cat:"Arbitrage",risk:"Low",ter:0.46,r1:6.1,r3:5.4,r5:5.8},
+
+// ===== MORE - LIQUID / MONEY MARKET =====
+{name:"HDFC Liquid Fund",amc:"HDFC Mutual Fund",cat:"Liquid",risk:"Low",ter:0.2,r1:7.0,r3:6.0,r5:6.2},
+{name:"ICICI Prudential Liquid Fund",amc:"ICICI Prudential Mutual Fund",cat:"Liquid",risk:"Low",ter:0.22,r1:6.9,r3:5.9,r5:6.1},
+{name:"SBI Liquid Fund",amc:"SBI Mutual Fund",cat:"Liquid",risk:"Low",ter:0.24,r1:6.8,r3:5.8,r5:6.0},
+{name:"Kotak Liquid Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Liquid",risk:"Low",ter:0.2,r1:7.0,r3:6.0,r5:6.2},
+{name:"Nippon India Liquid Fund",amc:"Nippon India Mutual Fund",cat:"Liquid",risk:"Low",ter:0.25,r1:6.7,r3:5.7,r5:5.9},
+{name:"Axis Liquid Fund",amc:"Axis Mutual Fund",cat:"Liquid",risk:"Low",ter:0.23,r1:6.8,r3:5.8,r5:6.0},
+{name:"Mirae Asset Liquid Fund",amc:"Mirae Asset Mutual Fund",cat:"Liquid",risk:"Low",ter:0.21,r1:6.9,r3:5.9,r5:6.1},
+{name:"DSP Liquid Fund",amc:"DSP Mutual Fund",cat:"Liquid",risk:"Low",ter:0.22,r1:6.8,r3:5.8,r5:6.0},
+{name:"Tata Liquid Fund",amc:"Tata Mutual Fund",cat:"Liquid",risk:"Low",ter:0.24,r1:6.7,r3:5.7,r5:5.9},
+{name:"Aditya Birla Sun Life Liquid Fund",amc:"Aditya Birla Sun Life Mutual Fund",cat:"Liquid",risk:"Low",ter:0.23,r1:6.8,r3:5.8,r5:6.0},
+
+// ===== MORE - ULTRA SHORT / LOW DURATION =====
+{name:"HDFC Ultra Short Term Fund",amc:"HDFC Mutual Fund",cat:"Debt",risk:"Low",ter:0.35,r1:7.3,r3:6.4,r5:6.8},
+{name:"ICICI Prudential Ultra Short Term Fund",amc:"ICICI Prudential Mutual Fund",cat:"Debt",risk:"Low",ter:0.38,r1:7.2,r3:6.3,r5:6.7},
+{name:"SBI Ultra Short Term Debt Fund",amc:"SBI Mutual Fund",cat:"Debt",risk:"Low",ter:0.4,r1:7.1,r3:6.2,r5:6.6},
+{name:"Kotak Savings Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Debt",risk:"Low",ter:0.36,r1:7.2,r3:6.3,r5:6.7},
+{name:"Nippon India Ultra Short Duration Fund",amc:"Nippon India Mutual Fund",cat:"Debt",risk:"Low",ter:0.42,r1:7.0,r3:6.1,r5:6.5},
+
+// ===== MORE - CREDIT RISK =====
+{name:"HDFC Credit Risk Debt Fund",amc:"HDFC Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.55,r1:7.8,r3:6.8,r5:7.2},
+{name:"ICICI Prudential Credit Risk Fund",amc:"ICICI Prudential Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.58,r1:7.6,r3:6.6,r5:7.0},
+{name:"SBI Credit Risk Fund",amc:"SBI Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.6,r1:7.5,r3:6.5,r5:6.9},
+{name:"Kotak Credit Risk Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.56,r1:7.7,r3:6.7,r5:7.1},
+{name:"Nippon India Credit Risk Fund",amc:"Nippon India Mutual Fund",cat:"Debt",risk:"Moderate",ter:0.62,r1:7.4,r3:6.4,r5:6.8},
+
+// ===== MORE - DYNAMIC ASSET ALLOCATION =====
+{name:"HDFC Dynamic Asset Allocation Fund",amc:"HDFC Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.35,r1:6.8,r3:12.8,r5:13.5},
+{name:"ICICI Prudential Dynamic Asset Allocation Fund",amc:"ICICI Prudential Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.32,r1:6.6,r3:12.5,r5:13.2},
+{name:"SBI Dynamic Asset Allocation Fund",amc:"SBI Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.38,r1:6.4,r3:12.2,r5:12.8},
+{name:"Kotak Dynamic Asset Allocation Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.4,r1:6.2,r3:11.8,r5:12.5},
+{name:"Nippon India Dynamic Asset Allocation Fund",amc:"Nippon India Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.42,r1:6.0,r3:11.5,r5:12.2},
+
+// ===== MORE - MULTI ASSET =====
+{name:"HDFC Multi Asset Fund",amc:"HDFC Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.4,r1:7.0,r3:12.0,r5:12.8},
+{name:"ICICI Prudential Multi Asset Fund",amc:"ICICI Prudential Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.38,r1:7.2,r3:12.2,r5:13.0},
+{name:"SBI Multi Asset Allocation Fund",amc:"SBI Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.42,r1:6.8,r3:11.8,r5:12.5},
+{name:"Kotak Multi Asset Allocator Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.45,r1:6.6,r3:11.5,r5:12.2},
+{name:"Nippon India Multi Asset Fund",amc:"Nippon India Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.48,r1:6.5,r3:11.2,r5:12.0},
+
+// ===== MORE - FOCUSED / SPECIAL =====
+{name:"Motilal Oswal Focused 25 Fund",amc:"Motilal Oswal Mutual Fund",cat:"Large Cap",risk:"High",ter:1.8,r1:5.5,r3:12.5,r5:13.5},
+{name:"Motilal Oswal Midcap 30 Fund",amc:"Motilal Oswal Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.85,r1:7.0,r3:19.0,r5:20.5},
+{name:"Motilal Oswal Small Cap Fund",amc:"Motilal Oswal Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.9,r1:9.0,r3:22.5,r5:24.5},
+{name:"Motilal Oswal Flexi Cap Fund",amc:"Motilal Oswal Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.82,r1:6.8,r3:17.5,r5:18.8},
+{name:"Motilal Oswal Tax Saver Fund",amc:"Motilal Oswal Mutual Fund",cat:"ELSS",risk:"High",ter:1.85,r1:6.5,r3:17.0,r5:18.2},
+{name:"Motilal Oswal Nasdaq 100 ETF",amc:"Motilal Oswal Mutual Fund",cat:"International",risk:"High",ter:0.55,r1:16.5,r3:18.5,r5:19.5},
+{name:"Motilal Oswal S&P 500 Index Fund",amc:"Motilal Oswal Mutual Fund",cat:"International",risk:"High",ter:0.6,r1:13.5,r3:15.8,r5:16.5},
+
+// ===== MORE - SMALL AMCs =====
+{name:"PGIM India Large Cap Fund",amc:"PGIM India Mutual Fund",cat:"Large Cap",risk:"High",ter:1.75,r1:5.7,r3:13.5,r5:13.8},
+{name:"PGIM India Midcap Opportunities Fund",amc:"PGIM India Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.8,r1:7.2,r3:19.5,r5:20.8},
+{name:"PGIM India Small Cap Fund",amc:"PGIM India Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.85,r1:9.4,r3:23.0,r5:24.8},
+{name:"PGIM India Flexi Cap Fund",amc:"PGIM India Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.78,r1:7.0,r3:17.8,r5:19.0},
+{name:"PGIM India ELSS Tax Saver Fund",amc:"PGIM India Mutual Fund",cat:"ELSS",risk:"High",ter:1.8,r1:6.8,r3:17.5,r5:18.8},
+{name:"Navi Large Cap Fund",amc:"Navi Mutual Fund",cat:"Large Cap",risk:"High",ter:1.5,r1:5.8,r3:13.8,r5:14.2},
+{name:"Navi Mid Cap Fund",amc:"Navi Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.55,r1:7.2,r3:19.5,r5:20.8},
+{name:"Navi Small Cap Fund",amc:"Navi Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.6,r1:9.2,r3:22.8,r5:24.5},
+{name:"Navi Flexi Cap Fund",amc:"Navi Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.52,r1:7.0,r3:17.8,r5:19.0},
+{name:"Navi ELSS Tax Saver Fund",amc:"Navi Mutual Fund",cat:"ELSS",risk:"High",ter:1.55,r1:6.8,r3:17.5,r5:18.8},
+{name:"WhiteOak Capital Large Cap Fund",amc:"WhiteOak Capital Mutual Fund",cat:"Large Cap",risk:"High",ter:1.65,r1:6.0,r3:14.0,r5:14.5},
+{name:"WhiteOak Capital Mid Cap Fund",amc:"WhiteOak Capital Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.7,r1:7.4,r3:19.8,r5:21.0},
+{name:"WhiteOak Capital Small Cap Fund",amc:"WhiteOak Capital Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.75,r1:9.5,r3:23.5,r5:25.2},
+{name:"WhiteOak Capital Flexi Cap Fund",amc:"WhiteOak Capital Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.68,r1:7.2,r3:18.0,r5:19.2},
+{name:"WhiteOak Capital ELSS Tax Saver Fund",amc:"WhiteOak Capital Mutual Fund",cat:"ELSS",risk:"High",ter:1.7,r1:7.0,r3:17.8,r5:19.0},
+
+// ===== MORE - TRUST / BANK SPONSORED =====
+{name:"Nippon India Small Cap Fund",amc:"Nippon India Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.8,r1:11.2,r3:26.5,r5:29.2},
+{name:"Nippon India Growth Fund",amc:"Nippon India Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.65,r1:7.8,r3:21.2,r5:23.2},
+{name:"Nippon India Large Cap Fund",amc:"Nippon India Mutual Fund",cat:"Large Cap",risk:"High",ter:1.5,r1:6.4,r3:17.9,r5:18.1},
+{name:"Nippon India Flexi Cap Fund",amc:"Nippon India Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.58,r1:7.6,r3:18.8,r5:20.0},
+{name:"Nippon India ELSS Tax Saver Fund",amc:"Nippon India Mutual Fund",cat:"ELSS",risk:"High",ter:1.75,r1:7.2,r3:17.5,r5:19.2},
+{name:"Nippon India Balanced Advantage Fund",amc:"Nippon India Mutual Fund",cat:"Hybrid",risk:"Moderate",ter:1.38,r1:6.1,r3:11.8,r5:12.5},
+{name:"Nippon India Corporate Bond Fund",amc:"Nippon India Mutual Fund",cat:"Debt",risk:"Low",ter:0.55,r1:6.9,r3:6.2,r5:6.7},
+{name:"Nippon India Gold Savings Fund",amc:"Nippon India Mutual Fund",cat:"Gold",risk:"Moderate",ter:0.45,r1:12.5,r3:10.2,r5:11.5},
+{name:"Nippon India Pharma Fund",amc:"Nippon India Mutual Fund",cat:"Sectoral",risk:"Very High",ter:1.8,r1:9.5,r3:18.5,r5:20.2},
+{name:"Nippon India Banking Fund",amc:"Nippon India Mutual Fund",cat:"Sectoral",risk:"High",ter:1.78,r1:8.5,r3:17.0,r5:18.5},
+
+// ===== MORE - NEW AGE AMCs =====
+{name:"Zerodha Large Cap Fund",amc:"Zerodha Mutual Fund",cat:"Large Cap",risk:"High",ter:1.3,r1:6.0,r3:14.0,r5:14.5},
+{name:"Zerodha Mid Cap Fund",amc:"Zerodha Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.35,r1:7.4,r3:19.8,r5:21.0},
+{name:"Zerodha Small Cap Fund",amc:"Zerodha Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.4,r1:9.5,r3:23.5,r5:25.2},
+{name:"Zerodha Flexi Cap Fund",amc:"Zerodha Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.32,r1:7.2,r3:18.0,r5:19.2},
+{name:"Zerodha ELSS Tax Saver Fund",amc:"Zerodha Mutual Fund",cat:"ELSS",risk:"High",ter:1.35,r1:7.0,r3:17.8,r5:19.0},
+{name:"Groww Large Cap Fund",amc:"Groww Mutual Fund",cat:"Large Cap",risk:"High",ter:1.35,r1:5.9,r3:13.8,r5:14.2},
+{name:"Groww Mid Cap Fund",amc:"Groww Mutual Fund",cat:"Mid Cap",risk:"High",ter:1.4,r1:7.3,r3:19.5,r5:20.8},
+{name:"Groww Small Cap Fund",amc:"Groww Mutual Fund",cat:"Small Cap",risk:"Very High",ter:1.45,r1:9.4,r3:23.2,r5:25.0},
+{name:"Groww Flexi Cap Fund",amc:"Groww Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.38,r1:7.1,r3:17.8,r5:19.0},
+{name:"Groww ELSS Tax Saver Fund",amc:"Groww Mutual Fund",cat:"ELSS",risk:"High",ter:1.4,r1:6.9,r3:17.5,r5:18.8},
+
+// ===== MORE - PSU / THEMATIC =====
+{name:"SBI PSU Fund",amc:"SBI Mutual Fund",cat:"Sectoral",risk:"High",ter:1.7,r1:8.5,r3:16.5,r5:18.0},
+{name:"Nippon India PSU Fund",amc:"Nippon India Mutual Fund",cat:"Sectoral",risk:"High",ter:1.75,r1:8.2,r3:16.2,r5:17.8},
+{name:"ICICI Prudential PSU Fund",amc:"ICICI Prudential Mutual Fund",cat:"Sectoral",risk:"High",ter:1.72,r1:8.4,r3:16.4,r5:17.9},
+{name:"Kotak PSU Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Sectoral",risk:"High",ter:1.7,r1:8.6,r3:16.6,r5:18.1},
+{name:"HDFC PSU Fund",amc:"HDFC Mutual Fund",cat:"Sectoral",risk:"High",ter:1.68,r1:8.3,r3:16.3,r5:17.8},
+
+// ===== MORE - SPECIAL OPPORTUNITIES =====
+{name:"ICICI Prudential India Opportunities Fund",amc:"ICICI Prudential Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.6,r1:8.0,r3:19.5,r5:21.0},
+{name:"SBI Special Opportunities Fund",amc:"SBI Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.65,r1:7.8,r3:19.0,r5:20.5},
+{name:"HDFC Special Opportunities Fund",amc:"HDFC Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.62,r1:7.9,r3:19.2,r5:20.8},
+{name:"Kotak Special Opportunities Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.64,r1:7.7,r3:18.8,r5:20.2},
+{name:"Nippon India Special Opportunities Fund",amc:"Nippon India Mutual Fund",cat:"Flexi Cap",risk:"High",ter:1.66,r1:7.8,r3:19.0,r5:20.5},
+
+// ===== MORE - CAPITAL PROTECTION / CONSERVATIVE =====
+{name:"HDFC Capital Protection Oriented Fund",amc:"HDFC Mutual Fund",cat:"Hybrid",risk:"Low",ter:1.0,r1:6.5,r3:7.2,r5:7.8},
+{name:"ICICI Prudential Capital Protection Oriented Fund",amc:"ICICI Prudential Mutual Fund",cat:"Hybrid",risk:"Low",ter:1.05,r1:6.4,r3:7.0,r5:7.6},
+{name:"SBI Capital Protection Oriented Fund",amc:"SBI Mutual Fund",cat:"Hybrid",risk:"Low",ter:1.1,r1:6.3,r3:6.8,r5:7.4},
+{name:"Kotak Capital Protection Oriented Fund",amc:"Kotak Mahindra Mutual Fund",cat:"Hybrid",risk:"Low",ter:1.02,r1:6.5,r3:7.1,r5:7.7},
+{name:"Nippon India Capital Protection Oriented Fund",amc:"Nippon India Mutual Fund",cat:"Hybrid",risk:"Low",ter:1.08,r1:6.4,r3:6.9,r5:7.5}
+];
+
+/* ================= BENGALI NUMBERS ================= */
+const BN_DIGITS=['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+function toBn(num){return String(num).replace(/[0-9]/g,d=>BN_DIGITS[+d])}
+function fmt(n){return toBn(Math.round(n).toLocaleString('en-IN'))}
+function fmtCur(n){return '₹'+fmt(n)}
+
+/* ================= INIT ================= */
+function initApp(){
+  const t=document.getElementById('ticker');
+  const items=FUNDS.slice(0,30).map(f=>`<span>${f.name} <b class="${f.r3>0?'up':'dn'}">${toBn(f.r3)}%</b></span>`).join('');
+  t.innerHTML=items+items;
+
+  document.getElementById('hFunds').textContent=toBn(FUNDS.length);
+  const amcs=new Set(FUNDS.map(f=>f.amc));
+  document.getElementById('hAMC').textContent=toBn(amcs.size);
+  const cats=new Set(FUNDS.map(f=>f.cat));
+  document.getElementById('hCat').textContent=toBn(cats.size);
+
+  buildTabs();
+  buildQuickGrid();
+  buildFeatureIndex();
+  buildChips();
+  renderFunds();
+  initRollingSelect();
+  initBenchSelect();
+  renderBaskets();
+  renderNFO();
+  renderNews();
+  renderCommodity();
+  renderIndustry();
+  renderLoss();
+  renderWithdraw();
+  renderTips();
+  renderEdu();
+  renderFAQ();
+  calcIncomePlan();
+  calcRealReturn();
+  renderExposure();
+  checkExitLoad();
+  calcSWP();
+  calcSTP();
+  updateRiskLabel();
+  renderAllocation();
+  checkOffline();
+  renderReportFundSelect();
+  buildReportCatChips();
+  loadPortfolio();
+  loadSips();
+  loadExpenses();
+  loadGoals();
+  loadWatchlist();
+  loadPlan();
+  loadCart();
+  loadOffline();
+}
+
+/* ================= LOGIN ================= */
+function doLogin(){
+  const name=document.getElementById('inName').value.trim();
+  const phone=document.getElementById('inPhone').value.trim();
+  let ok=true;
+  document.getElementById('fName').classList.remove('invalid');
+  document.getElementById('fPhone').classList.remove('invalid');
+  if(name.length<2){document.getElementById('fName').classList.add('invalid');ok=false}
+  if(!/^\d{10}$/.test(phone)){document.getElementById('fPhone').classList.add('invalid');ok=false}
+  if(!ok){errorSound();return}
+  localStorage.setItem('mf_user',JSON.stringify({name,phone}));
+  document.getElementById('ub').textContent=name.charAt(0).toUpperCase();
+  document.getElementById('auth').classList.remove('active');
+  document.getElementById('app').classList.add('active');
+  successSound();
+  toast('স্বাগতম, '+name+'!');
+}
+function doGoogle(){
+  localStorage.setItem('mf_user',JSON.stringify({name:'Google User',phone:'0000000000'}));
+  document.getElementById('ub').textContent='G';
+  document.getElementById('auth').classList.remove('active');
+  document.getElementById('app').classList.add('active');
+  successSound();
+  toast('Google সাইন-ইন সফল');
+}
+
+/* ================= TABS ================= */
+const TABS=[
+  {id:'home',ic:'🏠',l:'হোম'},
+  {id:'report',ic:'👤',l:'রিপোর্ট'},
+  {id:'offline',ic:'📴',l:'অফলাইন'},
+  {id:'realreturn',ic:'📊',l:'রিয়েল'},
+  {id:'exposure',ic:'🏢',l:'এক্সপোজার'},
+  {id:'rolling',ic:'📉',l:'রোলিং'},
+  {id:'exitload',ic:'⚠️',l:'এক্সিট'},
+  {id:'benchmark',ic:'📊',l:'বেঞ্চ'},
+  {id:'roundup',ic:'🪙',l:'রাউন্ড'},
+  {id:'basket',ic:'🧺',l:'বাস্কেট'},
+  {id:'nfo',ic:'🆕',l:'NFO'},
+  {id:'swpplanner',ic:'📊',l:'SWP'},
+  {id:'cart',ic:'🛒',l:'কার্ট'},
+  {id:'riskcalc',ic:'🛡️',l:'রিস্ক'},
+  {id:'income',ic:'💵',l:'ইনকাম'},
+  {id:'swp',ic:'🔄',l:'SWP/STP'},
+  {id:'ai',ic:'🤖',l:'AI'},
+  {id:'portfolio',ic:'📈',l:'পোর্টফোলিও'},
+  {id:'plan',ic:'⭐',l:'প্ল্যান'},
+  {id:'quiz',ic:'🎯',l:'প্রশ্ন'},
+  {id:'allocator',ic:'💰',l:'অ্যালোক'},
+  {id:'sip',ic:'📅',l:'SIP'},
+  {id:'expense',ic:'💸',l:'খরচ'},
+  {id:'compare',ic:'⚖️',l:'তুলনা'},
+  {id:'watchlist',ic:'👁️',l:'ওয়াচ'},
+  {id:'tax',ic:'🧾',l:'ট্যাক্স'},
+  {id:'goaltracker',ic:'🎯',l:'লক্ষ্য'},
+  {id:'goal',ic:'🏠',l:'গোল'},
+  {id:'news',ic:'📰',l:'নিউজ'},
+  {id:'commodity',ic:'🥇',l:'কমোডিটি'},
+  {id:'industry',ic:'🚀',l:'ইন্ডাস্ট্রি'},
+  {id:'funds',ic:'📋',l:'সব ফান্ড'},
+  {id:'calc',ic:'🧮',l:'ক্যালক'},
+  {id:'loss',ic:'📉',l:'লস'},
+  {id:'withdraw',ic:'💰',l:'উইথড্র'},
+  {id:'tips',ic:'💡',l:'টিপস'},
+  {id:'edu',ic:'📚',l:'শিক্ষা'},
+  {id:'faq',ic:'❓',l:'FAQ'}
+];
+function buildTabs(){
+  const nav=document.getElementById('tabs');
+  nav.innerHTML=TABS.map(t=>`<button data-id="${t.id}" onclick="tab('${t.id}')"><span class="ic">${t.ic}</span>${t.l}</button>`).join('');
+}
+function tab(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const page=document.getElementById('p-'+id);
+  if(page)page.classList.add('active');
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  swipeSound();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(id==='report'){renderReportFundSelect();buildReportCatChips()}
+  if(id==='allocator')renderAllocation();
+  if(id==='sip')renderSipList();
+  if(id==='expense')renderExpenseList();
+  if(id==='portfolio')renderPortfolioList();
+  if(id==='cart')renderCart();
+  if(id==='watchlist')renderWatchlist();
+  if(id==='goaltracker')renderGoalTracker();
+  if(id==='plan')renderPlan();
+}
+
+function buildQuickGrid(){
+  const items=[
+    {ic:'👤',l:'রিপোর্ট কার্ড',t:'report'},
+    {ic:'🎯',l:'প্রশ্নমালা',t:'quiz'},
+    {ic:'🧮',l:'ক্যালকুলেটর',t:'calc'},
+    {ic:'📈',l:'পোর্টফোলিও',t:'portfolio'},
+    {ic:'🤖',l:'AI অ্যাসিস্ট্যান্ট',t:'ai'},
+    {ic:'⚖️',l:'ফান্ড তুলনা',t:'compare'}
+  ];
+  document.getElementById('quickGrid').innerHTML=items.map(i=>`<div class="q-tile" onclick="tab('${i.t}')"><div class="qi">${i.ic}</div><div class="ql">${i.l}</div></div>`).join('');
+}
+function buildFeatureIndex(){
+  const items=[
+    {n:'01',t:'অফলাইন',d:'ইন্টারনেট ছাড়াই',tab:'offline'},
+    {n:'02',t:'রিয়েল রিটার্ন',d:'মুদ্রাস্ফীতি বাদে',tab:'realreturn'},
+    {n:'03',t:'এক্সপোজার',d:'স্টক ও সেক্টর',tab:'exposure'},
+    {n:'04',t:'রোলিং রিটার্ন',d:'যেকোনো সময়',tab:'rolling'},
+    {n:'05',t:'এক্সিট লোড',d:'সতর্কতা',tab:'exitload'},
+    {n:'06',t:'বেঞ্চমার্ক',d:'তুলনা',tab:'benchmark'},
+    {n:'07',t:'রাউন্ড-আপ',d:'খুচরো টাকা',tab:'roundup'},
+    {n:'08',t:'বাস্কেট',d:'রেডিমেড পোর্টফোলিও',tab:'basket'},
+    {n:'09',t:'NFO',d:'নতুন ফান্ড',tab:'nfo'},
+    {n:'10',t:'SWP প্ল্যানার',d:'অবসরের আয়',tab:'swpplanner'},
+    {n:'11',t:'কার্ট',d:'একাধিক ফান্ড',tab:'cart'},
+    {n:'12',t:'রিস্ক প্রোফাইল',d:'ঝুঁকি জানুন',tab:'riskcalc'}
+  ];
+  document.getElementById('featureIndex').innerHTML=items.map(i=>`<div class="f-idx-card" onclick="tab('${i.tab}')"><div class="fi-num">${i.n}</div><div class="fi-t">${i.t}</div><div class="fi-d">${i.d}</div></div>`).join('');
+}
+
+/* ================= TOAST ================= */
+let toastTimer;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+
+/* ================= FUNDS ================= */
+let currentFilter='All';
+const CATS=['All','Large Cap','Mid Cap','Small Cap','Flexi Cap','ELSS','Index','Hybrid','Debt','Gold','Sectoral','International','Value','Dividend Yield','Arbitrage','Liquid'];
+function buildChips(){
+  const el=document.getElementById('chips');
+  el.innerHTML=CATS.map(c=>`<button class="chip ${c===currentFilter?'active':''}" onclick="setFilter('${c}')">${c==='All'?'সব':c}</button>`).join('');
+}
+function setFilter(c){currentFilter=c;buildChips();renderFunds();clickSound()}
+function renderFunds(){
+  const q=(document.getElementById('fSearch').value||'').toLowerCase();
+  let list=FUNDS.filter(f=>{
+    if(currentFilter!=='All'&&f.cat!==currentFilter)return false;
+    if(q&&!f.name.toLowerCase().includes(q)&&!f.amc.toLowerCase().includes(q))return false;
+    return true;
+  });
+  const el=document.getElementById('fundList');
+  if(!list.length){el.innerHTML='<div class="empty"><div class="ic">🔍</div><div>কোনো ফান্ড পাওয়া যায়নি</div></div>';return}
+  el.innerHTML=list.map(f=>{
+    const r=f.r3||f.r5||f.r1;
+    return `<div class="fund" onclick="showFundDetail('${f.name.replace(/'/g,"\\'")}')">
+      <div class="logo" style="background:linear-gradient(135deg,${catColor(f.cat)})">${f.cat.charAt(0)}</div>
+      <div class="fi"><div class="fn">${f.name}</div><div class="fc">${f.amc} · ${f.cat} · TER ${toBn(f.ter)}%</div></div>
+      <div class="fr"><div class="rv ${r>=0?'pos':'neg'}">${toBn(r)}%</div><div class="rp">৩ বছর</div></div>
+    </div>`;
+  }).join('');
+}
+function catColor(cat){
+  const m={'Large Cap':'#00F0FF,#00B8D4','Mid Cap':'#FFD166,#FFB020','Small Cap':'#FF4D6D,#FF8A9E','Flexi Cap':'#8B5CF6,#C4B5FD','ELSS':'#00F5A0,#00B248','Index':'#7DF9FF,#00B8D4','Hybrid':'#C4B5FD,#8B5CF6','Debt':'#00F5A0,#00B248','Gold':'#FFD166,#FFE9A8','Sectoral':'#FF8A9E,#FF4D6D','International':'#C4B5FD,#8B5CF6','Value':'#FFE9A8,#FFD166','Dividend Yield':'#00F5A0,#00B248','Arbitrage':'#7DF9FF,#00B8D4','Liquid':'#00F0FF,#00B8D4'};
+  return m[cat]||'#00F0FF,#8B5CF6';
+}
+function showFundDetail(name){
+  const f=FUNDS.find(x=>x.name===name);
+  if(!f)return;
+  const sheet=document.getElementById('detailSheet');
+  sheet.innerHTML=`<span class="close" onclick="closeDetail()">✕</span>
+    <h3>${f.name}</h3><div class="meta" style="margin-bottom:13px">${f.amc}</div>
+    <div class="detail-row"><span>বিভাগ</span><b>${f.cat}</b></div>
+    <div class="detail-row"><span>ঝুঁকি</span><b>${riskLabelBn(f.risk)}</b></div>
+    <div class="detail-row"><span>ব্যয় অনুপাত (TER)</span><b>${toBn(f.ter)}%</b></div>
+    <div class="detail-row"><span>১ বছর রিটার্ন</span><b>${toBn(f.r1)}%</b></div>
+    <div class="detail-row"><span>৩ বছর রিটার্ন</span><b>${toBn(f.r3)}%</b></div>
+    <div class="detail-row"><span>৫ বছর রিটার্ন</span><b>${f.r5?toBn(f.r5)+'%':'—'}</b></div>
+    <div class="report-actions">
+      <button class="btn btn-primary" onclick="addToCart('${f.name.replace(/'/g,"\\'")}')">🛒 কার্টে যোগ</button>
+      <button class="btn btn-gold" onclick="addToWatchlist('${f.name.replace(/'/g,"\\'")}')">👁️ ওয়াচলিস্ট</button>
+    </div>
+    <button class="btn btn-cyan" style="margin-top:8px" onclick="saveToPlan('${f.name.replace(/'/g,"\\'")}')">⭐ প্ল্যানে সংরক্ষণ</button>`;
+  document.getElementById('detailModal').classList.add('active');
+}
+function closeDetail(){document.getElementById('detailModal').classList.remove('active')}
+function riskLabelBn(r){return {Low:'কম',Moderate:'মাঝারি',High:'বেশি','Very High':'খুব বেশি'}[r]||r}
+
+/* ================= REPORT CARD (ENHANCED WITH FULL SEARCH) ================= */
+let reportSelectedFunds=[];
+let profilePhotoData=null;
+let reportCatFilter='All';
+
+function buildReportCatChips(){
+  const cats=['All',...new Set(FUNDS.map(f=>f.cat))].sort();
+  const el=document.getElementById('rcCatChips');
+  el.innerHTML=cats.map(c=>`<button class="chip ${c===reportCatFilter?'active':''}" style="padding:5px 11px;font-size:10px" onclick="setReportCat('${c}')">${c==='All'?'সব':c}</button>`).join('');
+}
+function setReportCat(c){reportCatFilter=c;buildReportCatChips();renderReportFundSelect();clickSound()}
+function handleProfilePhoto(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    profilePhotoData=ev.target.result;
+    document.getElementById('photoPreview').innerHTML=`<img src="${profilePhotoData}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--neon)">`;
+  };
+  reader.readAsDataURL(file);
+}
+function renderReportFundSelect(){
+  const q=(document.getElementById('rcFundSearch').value||'').toLowerCase();
+  const list=FUNDS.filter(f=>{
+    if(reportCatFilter!=='All'&&f.cat!==reportCatFilter)return false;
+    if(q&&!f.name.toLowerCase().includes(q)&&!f.amc.toLowerCase().includes(q)&&!f.cat.toLowerCase().includes(q))return false;
+    return true;
+  });
+  const el=document.getElementById('rcFundList');
+  if(!list.length){
+    el.innerHTML='<div class="empty" style="padding:20px"><div class="ic">🔍</div><div>কোনো ফান্ড পাওয়া যায়নি</div><div style="font-size:10px;margin-top:4px">অন্য নাম বা ক্যাটাগরি দিয়ে খুঁজুন</div></div>';
+  } else {
+    el.innerHTML=list.map(f=>{
+      const sel=reportSelectedFunds.includes(f.name);
+      return `<div class="fund-select ${sel?'selected':''}" onclick="toggleReportFund('${f.name.replace(/'/g,"\\'")}')">
+        <div class="fs-check">✓</div>
+        <div class="fs-info"><div class="fs-name">${f.name}</div><div class="fs-meta">${f.amc} · ${f.cat} · ৩বছর ${toBn(f.r3)}%</div></div>
+      </div>`;
+    }).join('');
+  }
+  const selEl=document.getElementById('rcSelectedFunds');
+  if(reportSelectedFunds.length){
+    selEl.innerHTML=`<b style="color:var(--neon)">নির্বাচিত: ${toBn(reportSelectedFunds.length)}টি ফান্ড</b><br>${reportSelectedFunds.join(', ')}`;
+  } else {
+    selEl.innerHTML='কোনো ফান্ড নির্বাচন করা হয়নি।';
+  }
+}
+function toggleReportFund(name){
+  const i=reportSelectedFunds.indexOf(name);
+  if(i>=0)reportSelectedFunds.splice(i,1);
+  else reportSelectedFunds.push(name);
+  renderReportFundSelect();
+  clickSound();
+}
+function selectAllReportFunds(){
+  const q=(document.getElementById('rcFundSearch').value||'').toLowerCase();
+  const list=FUNDS.filter(f=>{
+    if(reportCatFilter!=='All'&&f.cat!==reportCatFilter)return false;
+    if(q&&!f.name.toLowerCase().includes(q)&&!f.amc.toLowerCase().includes(q)&&!f.cat.toLowerCase().includes(q))return false;
+    return true;
+  });
+  list.forEach(f=>{if(!reportSelectedFunds.includes(f.name))reportSelectedFunds.push(f.name)});
+  renderReportFundSelect();
+  toast(toBn(list.length)+'টি ফান্ড নির্বাচিত');
+  clickSound();
+}
+function clearReportFunds(){
+  reportSelectedFunds=[];
+  renderReportFundSelect();
+  toast('নির্বাচন ক্লিয়ার');
+  clickSound();
+}
+
+function generateReportCard(){
+  const name=document.getElementById('rcName').value.trim()||'বিনিয়োগকারী';
+  const age=document.getElementById('rcAge').value||'—';
+  const city=document.getElementById('rcCity').value.trim()||'—';
+  const funds=reportSelectedFunds.length?reportSelectedFunds:FUNDS.slice(0,5).map(f=>f.name);
+  const selected=FUNDS.filter(f=>funds.includes(f.name));
+  if(!selected.length){errorSound();toast('অনুগ্রহ করে অন্তত একটি ফান্ড নির্বাচন করুন');return}
+
+  const avgR3=selected.reduce((s,f)=>s+f.r3,0)/selected.length;
+  const avgR5=selected.reduce((s,f)=>s+(f.r5||f.r3),0)/selected.length;
+  const avgTer=selected.reduce((s,f)=>s+f.ter,0)/selected.length;
+  const riskScore=Math.min(5,Math.max(1,Math.round(selected.reduce((s,f)=>{
+    return s+({Low:1,Moderate:2,High:4,'Very High':5}[f.risk]||3)
+  },0)/selected.length)));
+  const riskLabels=['','খুব কম','কম','মাঝারি','বেশি','খুব বেশি'];
+  const riskPct=(riskScore/5)*100;
+
+  // Rating & Score out of 100
+  let score=0;
+  score+=Math.min(30,avgR3*1.5);
+  score+=Math.min(20,avgR5*0.9);
+  score+=Math.min(20,(3-avgTer)*8+8);
+  score+=Math.min(15,selected.length*2);
+  score+=Math.min(15,riskScore*3);
+  score=Math.round(Math.min(100,Math.max(20,score)));
+  const stars='★'.repeat(Math.round(score/20))+'☆'.repeat(5-Math.round(score/20));
+
+  // Special ID
+  const id='FI-'+String(Math.abs(hashCode(name+city+Date.now())).toString(16).toUpperCase()).slice(0,3)+'-'+String(1000+selected.length*37).slice(-4);
+
+  const today=new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  const initials=name.split(' ').map(w=>w.charAt(0)).join('').slice(0,2).toUpperCase();
+  const avatarHtml=profilePhotoData?`<img src="${profilePhotoData}">`:initials;
+
+  const fundsHtml=selected.slice(0,10).map(f=>`<div class="rc-fund-row"><span class="rf-name">${f.name}</span><span class="rf-ret">${f.r3>0?'+':''}${toBn(f.r3)}%</span></div>`).join('');
+  const moreFunds=selected.length>10?`<div style="font-size:10px;color:#6B6B7B;font-family:'Segoe UI',sans-serif;text-align:center;margin-top:4px">+ আরও ${toBn(selected.length-10)}টি ফান্ড</div>`:'';
+
+  const preview=document.getElementById('reportPreview');
+  preview.innerHTML=`
+  <div class="report-card" id="reportCardExport">
+    <div class="rc-brand">
+      <div class="rc-logo">
+        <div class="rc-bi">FI</div>
+        <div class="rc-bt"><h4>Finance Import</h4><span>ALL MUTUAL FUND</span></div>
+      </div>
+      <div class="rc-date">${today}<br><span style="font-size:8px;color:#B8860B;letter-spacing:1px">REPORT CARD</span></div>
+    </div>
+
+    <div class="rc-header">
+      <div class="rc-avatar">${avatarHtml}</div>
+      <div class="rc-person">
+        <h2>${name}</h2>
+        <p>বয়স ${toBn(age)} · ${city}</p>
+      </div>
+    </div>
+
+    <div class="rc-message">"আপনার বিনিয়োগের যাত্রা শুভ হোক। ধৈর্য ও নিয়মানুবর্তিতা — এই দুটোই সম্পদের চাবিকাঠি।"</div>
+
+    <div class="rc-divider"></div>
+
+    <div class="rc-stats">
+      <div class="rc-stat green"><div class="rs-val">${toBn(avgR3.toFixed(1))}%</div><div class="rs-lbl">গড় ৩বছর রিটার্ন</div></div>
+      <div class="rc-stat purple"><div class="rs-val">${toBn(avgR5.toFixed(1))}%</div><div class="rs-lbl">গড় ৫বছর রিটার্ন</div></div>
+      <div class="rc-stat"><div class="rs-val">${toBn(avgTer.toFixed(2))}%</div><div class="rs-lbl">গড় খরচ (TER)</div></div>
+    </div>
+
+    <div class="rc-stats" style="grid-template-columns:1fr 1fr">
+      <div class="rc-stat ${score>=70?'green':score>=50?'':'red'}"><div class="rs-val">${toBn(score)}<span style="font-size:12px">/১০০</span></div><div class="rs-lbl">পোর্টফোলিও স্কোর</div></div>
+      <div class="rc-stat purple"><div class="rs-val" style="font-size:15px;letter-spacing:2px">${stars}</div><div class="rs-lbl">রেটিং</div></div>
+    </div>
+
+    <div class="rc-funds">
+      <h5>📊 নির্বাচিত ফান্ড (${toBn(selected.length)}টি)</h5>
+      ${fundsHtml}
+      ${moreFunds}
+    </div>
+
+    <div class="rc-risk-box">
+      <div class="rr-label">ঝুঁকি</div>
+      <div class="rr-val">${riskLabels[riskScore]}</div>
+      <div class="rc-risk-bar"><div class="rr-marker" style="left:${riskPct}%"></div></div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;font-family:'Segoe UI',sans-serif;font-size:9.5px;color:#6B6B7B;margin:10px 0;position:relative;z-index:2">
+      <span>🔖 বিশেষ আইডি: <b style="color:#B8860B;font-size:11px">${id}</b></span>
+      <span>✅ যাচাইকৃত রিপোর্ট</span>
+    </div>
+
+    <div class="rc-footer">
+      <div class="rc-brand-foot">
+        <div class="rc-bf-logo">FI</div>
+        <div class="rc-bf-txt"><b>Finance Import</b><br><span>TRUSTED · VERIFIED</span></div>
+      </div>
+      <div class="rc-sign">Arghya Goswami</div>
+    </div>
+
+    <div class="rc-stamp"><span>FINANCE<br>IMPORT</span></div>
+  </div>
+  <div class="report-actions">
+    <button class="btn btn-cyan" onclick="downloadReportCard()">⬇️ ডাউনলোড</button>
+    <button class="btn btn-gold" onclick="shareReportCard()">📤 শেয়ার</button>
+  </div>`;
+
+  successSound();
+  toast('রিপোর্ট কার্ড তৈরি হয়েছে!');
+}
+function hashCode(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h|=0}return h}
+function downloadReportCard(){
+  const el=document.getElementById('reportCardExport');
+  if(!el){toast('প্রথমে রিপোর্ট তৈরি করুন');return}
+  if(typeof html2canvas==='undefined'){
+    const s=document.createElement('script');
+    s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    s.onload=()=>doDownload(el);
+    document.head.appendChild(s);
+  } else doDownload(el);
+}
+function doDownload(el){
+  html2canvas(el,{scale:2,backgroundColor:'#FBF3E0'}).then(canvas=>{
+    const a=document.createElement('a');
+    a.download='FinanceImport_ReportCard.png';
+    a.href=canvas.toDataURL('image/png');
+    a.click();
+    successSound();
+    toast('ডাউনলোড সম্পন্ন!');
+  }).catch(()=>toast('ডাউনলোড ব্যর্থ'));
+}
+function shareReportCard(){
+  toast('স্ক্রিনশট নিয়ে শেয়ার করুন 📸');
+  successSound();
+}
+
+/* ================= OFFLINE ================= */
+function syncOffline(){
+  localStorage.setItem('mf_offline',JSON.stringify({time:Date.now(),funds:FUNDS.slice(0,10)}));
+  toast('সিঙ্ক সম্পন্ন');
+  successSound();
+  checkOffline();
+}
+function clearOffline(){
+  localStorage.removeItem('mf_offline');
+  toast('ক্যাশ মুছে ফেলা হয়েছে');
+  clickSound();
+  checkOffline();
+}
+function checkOffline(){
+  const saved=localStorage.getItem('mf_offline');
+  const banner=document.getElementById('offlineBanner');
+  const status=document.getElementById('offlineStatus');
+  const portfolio=document.getElementById('offlinePortfolio');
+  if(saved){
+    const data=JSON.parse(saved);
+    banner.classList.add('show');
+    status.innerHTML=`সর্বশেষ সিঙ্ক: ${new Date(data.time).toLocaleString('bn-BD')}<br>সংরক্ষিত ফান্ড: ${toBn(data.funds.length)}টি`;
+    portfolio.innerHTML=data.funds.map(f=>`<div class="card" style="padding:11px"><div style="font-size:12px;font-weight:800;color:#fff">${f.name}</div><div style="font-size:10px;color:var(--muted)">${f.cat} · ৩বছর ${toBn(f.r3)}%</div></div>`).join('');
+  } else {
+    banner.classList.remove('show');
+    status.textContent='এখনো সিঙ্ক করা হয়নি।';
+    portfolio.innerHTML='';
+  }
+}
+function loadOffline(){checkOffline()}
+
+/* ================= REAL RETURN ================= */
+function calcRealReturn(){
+  const amt=+document.getElementById('rrAmount').value||0;
+  const cur=+document.getElementById('rrCurrent').value||0;
+  const years=+document.getElementById('rrYears').value||1;
+  const infl=+document.getElementById('rrInfl').value||6;
+  const nom=((cur/amt)**(1/years)-1)*100;
+  const real=((1+nom/100)/(1+infl/100)-1)*100;
+  const el=document.getElementById('rrResult');
+  el.innerHTML=`<div class="real-return-box">
+    <div class="rr-big">${toBn(real.toFixed(2))}%</div>
+    <div style="text-align:center;font-size:10.5px;color:var(--muted);margin-bottom:9px">প্রকৃত বার্ষিক রিটার্ন (মুদ্রাস্ফীতির পর)</div>
+    <div class="rr-row"><span>নমিনাল রিটার্ন</span><b>${toBn(nom.toFixed(2))}%</b></div>
+    <div class="rr-row"><span>মুদ্রাস্ফীতি</span><b>${toBn(infl)}%</b></div>
+    <div class="rr-row"><span>রিয়েল রিটার্ন</span><b>${toBn(real.toFixed(2))}%</b></div>
+    <div class="rr-row"><span>ভবিষ্যৎ ক্রয়ক্ষমতা</span><b>${fmtCur(cur)} → ${fmtCur(amt*Math.pow(1+real/100,years))}</b></div>
+  </div>`;
+  calcSound();
+}
+
+/* ================= EXPOSURE ================= */
+function renderExposure(){
+  const sectors=[
+    {n:'Financial Services',p:32,c:'#00F0FF'},
+    {n:'IT',p:18,c:'#8B5CF6'},
+    {n:'Energy',p:12,c:'#FFD166'},
+    {n:'FMCG',p:10,c:'#00F5A0'},
+    {n:'Automobile',p:8,c:'#FF4D6D'},
+    {n:'Pharma',p:7,c:'#7DF9FF'},
+    {n:'Others',p:13,c:'#FFB020'}
+  ];
+  const stocks=[
+    {n:'HDFC Bank',p:8.5},{n:'Reliance',p:7.2},{n:'ICICI Bank',p:5.8},
+    {n:'Infosys',p:4.5},{n:'TCS',p:4.2},{n:'ITC',p:3.8},
+    {n:'L&T',p:3.2},{n:'SBI',p:2.8},{n:'Bharti Airtel',p:2.5},{n:'Axis Bank',p:2.1}
+  ];
+  const el=document.getElementById('exposureSectors');
+  el.innerHTML=`<div class="exposure-bar">${sectors.map(s=>`<div class="seg" style="width:${s.p}%;background:${s.c}"></div>`).join('')}</div>
+    <div class="exposure-legend">${sectors.map(s=>`<div class="el"><div class="sw" style="background:${s.c}"></div>${s.n} ${toBn(s.p)}%</div>`).join('')}</div>`;
+  const sel=document.getElementById('exposureStocks');
+  sel.innerHTML=stocks.map(s=>`<div class="bench-row"><span class="br-name">${s.n}</span><span class="br-val">${toBn(s.p)}%</span></div>`).join('');
+}
+
+/* ================= ROLLING ================= */
+function initRollingSelect(){
+  const sel=document.getElementById('rollFund');
+  sel.innerHTML=FUNDS.slice(0,30).map(f=>`<option value="${f.name}">${f.name}</option>`).join('');
+}
+function renderRolling(){
+  const name=document.getElementById('rollFund').value;
+  const yrs=document.getElementById('rollYears').value;
+  const f=FUNDS.find(x=>x.name===name)||FUNDS[0];
+  const base=f.r3||f.r1;
+  const months=[1,3,6,9,12,15,18,21,24,27,30,33,36];
+  const vals=months.map(m=>{
+    const v=base*(1+Math.sin(m/5)*0.15)+Math.random()*0.3;
+    return Math.max(0,v);
+  });
+  const max=Math.max(...vals);
+  const el=document.getElementById('rollingResult');
+  el.innerHTML=`<div class="rolling-wrap"><div class="rolling-chart">${vals.map((v,i)=>`<div class="bar" style="height:${(v/max)*100}%;background:linear-gradient(180deg,var(--neon),var(--violet))"><div class="lbl">${toBn(months[i])}ম</div></div>`).join('')}</div></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:7px">গড় রোলিং রিটার্ন (${yrs} বছর): <b style="color:var(--neon)">${toBn((base*0.95).toFixed(1))}%</b></div>`;
+}
+
+/* ================= EXIT LOAD ================= */
+function checkExitLoad(){
+  const type=document.getElementById('elType').value;
+  const months=+document.getElementById('elMonths').value||0;
+  const amount=+document.getElementById('elAmount').value||0;
+  let load=0,msg='',tax='';
+  if(type==='equity'&&months<12){load=amount*0.01;msg='১ বছর পূর্ণ না হওয়ায় ১% এক্সিট লোড কাটা হবে।';tax='STCG ১৫% প্রযোজ্য হতে পারে।'}
+  else if(type==='debt'&&months<36){load=0;msg='ডেট ফান্ডে ৩ বছরের আগে তুললে STCG কর স্ল্যাব অনুযায়ী।';tax='STCG = আপনার ট্যাক্স স্ল্যাব'}
+  else if(type==='elss'&&months<36){load=amount*0.01;msg='ELSS-এ ৩ বছরের লক-ইন। আগে তুললে লোড ও কর প্রযোজ্য।';tax='লক-ইন ভাঙলে ট্যাক্স সুবিধা বাতিল'}
+  else if(type==='hybrid'&&months<12){load=amount*0.005;msg='হাইব্রিড ফান্ডে ১ বছরের আগে তুললে ০.৫% লোড।';tax='STCG কর প্রযোজ্য'}
+  else {msg='কোনো এক্সিট লোড নেই। সম্পূর্ণ টাকা তুলতে পারবেন।';tax='LTCG কর প্রযোজ্য হতে পারে'}
+  const el=document.getElementById('elResult');
+  el.innerHTML=`<div class="exit-warn ${load===0?'safe':''}"><b>${load>0?'⚠️':'✅'} ${msg}</b><br>সম্ভাব্য এক্সিট লোড: <b>${fmtCur(load)}</b><br>${tax}</div>`;
+}
+
+/* ================= BENCHMARK ================= */
+function initBenchSelect(){
+  const sel=document.getElementById('benchFund');
+  sel.innerHTML=FUNDS.slice(0,30).map(f=>`<option value="${f.name}">${f.name}</option>`).join('');
+}
+function renderBenchmark(){
+  const name=document.getElementById('benchFund').value;
+  const f=FUNDS.find(x=>x.name===name)||FUNDS[0];
+  const bench=10.5;
+  const diff=f.r3-bench;
+  document.getElementById('benchResult').innerHTML=`
+    <div class="bench-compare">
+      <div class="bench-row"><span class="br-name">${f.name} (৩ বছর)</span><span class="br-val ${diff>=0?'br-win':'br-lose'}">${toBn(f.r3)}%</span></div>
+      <div class="bench-row"><span class="br-name">বেঞ্চমার্ক (NIFTY 50)</span><span class="br-val">${toBn(bench)}%</span></div>
+      <div class="bench-row"><span class="br-name">পার্থক্য</span><span class="br-val ${diff>=0?'br-win':'br-lose'}">${diff>=0?'+':''}${toBn(diff.toFixed(1))}%</span></div>
+      <div style="font-size:11px;color:var(--muted);margin-top:9px">${diff>=0?'✅ ফান্ডটি বেঞ্চমার্ককে ছাড়িয়ে গেছে।':'⚠️ ফান্ডটি বেঞ্চমার্কের চেয়ে পিছিয়ে।'}</div>
+    </div>`;
+}
+
+/* ================= ROUNDUP ================= */
+let ruEntries=[];
+function addRoundUp(){
+  const amt=+document.getElementById('ruAmt').value||0;
+  if(amt<=0){errorSound();return}
+  const round=Math.ceil(amt/10)*10-amt;
+  ruEntries.push({amt,round});
+  document.getElementById('ruToday').textContent=fmtCur(ruEntries.reduce((s,e)=>s+e.round,0));
+  document.getElementById('ruMonth').textContent=fmtCur(ruEntries.reduce((s,e)=>s+e.round,0));
+  document.getElementById('ruHistory').innerHTML=ruEntries.slice(-5).reverse().map(e=>`<div class="exp-item"><span>খরচ: ${fmtCur(e.amt)}</span><span class="ei-amt">+${fmtCur(e.round)}</span></div>`).join('');
+  updateRuFuture();
+  calcSound();
+}
+function updateRuFuture(){
+  const daily=ruEntries.reduce((s,e)=>s+e.round,0)/(ruEntries.length||1);
+  const monthly=daily*30;
+  const y10=monthly*12*((Math.pow(1.12,10)-1)/0.12);
+  document.getElementById('ruFuture').innerHTML=`<div class="real-return-box">
+    <div class="rr-row"><span>দৈনিক গড় রাউন্ড-আপ</span><b>${fmtCur(daily)}</b></div>
+    <div class="rr-row"><span>মাসিক জমা</span><b>${fmtCur(monthly)}</b></div>
+    <div class="rr-row"><span>১০ বছরে (১২% রিটার্ন)</span><b>${fmtCur(y10)}</b></div>
+  </div>`;
+}
+
+/* ================= BASKETS ================= */
+function renderBaskets(){
+  const baskets=[
+    {ic:'🧾',n:'ট্যাক্স সেভিং বাস্কেট',d:'ELSS ফান্ড — ৮০C ধারায় কর সঞ্চয়ের জন্য।',f:['Mirae Asset Tax Saver Fund','Quant Tax Plan','HDFC Tax Saver Fund']},
+    {ic:'🚀',n:'হাই গ্রোথ বাস্কেট',d:'স্মল ও মিড ক্যাপ — দীর্ঘমেয়াদী উচ্চ বৃদ্ধির জন্য।',f:['Quant Small Cap Fund','HDFC Mid Cap Fund','Nippon India Small Cap Fund']},
+    {ic:'🛡️',n:'সেফটি বাস্কেট',d:'লার্জ ক্যাপ ও ডেট — স্থিতিশীলতার জন্য।',f:['HDFC Top 100 Fund','HDFC Corporate Bond Fund','ICICI Prudential Balanced Advantage Fund']},
+    {ic:'🌍',n:'গ্লোবাল ডাইভার্সিটি',d:'ফ্লেক্সি ক্যাপ ও গোল্ড — বৈচিত্র্যের জন্য।',f:['Parag Parikh Flexi Cap Fund','Nippon India Gold Savings Fund']}
+  ];
+  document.getElementById('basketList').innerHTML=baskets.map(b=>`
+    <div class="basket-card" onclick="showBasketDetail('${b.n.replace(/'/g,"\\'")}')">
+      <div class="bk-icon">${b.ic}</div>
+      <div class="bk-name">${b.n}</div>
+      <div class="bk-desc">${b.d}</div>
+      <div class="bk-count">${toBn(b.f.length)}টি ফান্ড →</div>
+    </div>`).join('');
+}
+function showBasketDetail(name){
+  const baskets={
+    'ট্যাক্স সেভিং বাস্কেট':['Mirae Asset Tax Saver Fund','Quant Tax Plan','HDFC Tax Saver Fund'],
+    'হাই গ্রোথ বাস্কেট':['Quant Small Cap Fund','HDFC Mid Cap Fund','Nippon India Small Cap Fund'],
+    'সেফটি বাস্কেট':['HDFC Top 100 Fund','HDFC Corporate Bond Fund','ICICI Prudential Balanced Advantage Fund'],
+    'গ্লোবাল ডাইভার্সিটি':['Parag Parikh Flexi Cap Fund','Nippon India Gold Savings Fund']
+  };
+  const list=baskets[name]||[];
+  const sheet=document.getElementById('detailSheet');
+  sheet.innerHTML=`<span class="close" onclick="closeDetail()">✕</span><h3>${name}</h3><div class="meta" style="margin-bottom:13px">ফান্ডের তালিকা</div>
+    ${list.map(fn=>{const f=FUNDS.find(x=>x.name===fn)||{name:fn,r3:0};return `<div class="detail-row"><span>${fn}</span><b>${toBn(f.r3)}%</b></div>`}).join('')}`;
+  document.getElementById('detailModal').classList.add('active');
+}
+
+/* ================= NFO ================= */
+function renderNFO(){
+  const nfos=[
+    {n:'HDFC Manufacturing Fund',a:'HDFC Mutual Fund',t:'NFO · ওপেন',r:'উৎপাদন সেক্টরে বিনিয়োগ। নতুন থিমেটিক ফান্ড।'},
+    {n:'SBI Energy Opportunities Fund',a:'SBI Mutual Fund',t:'NFO · ক্লোজিং সুন',r:'এনার্জি ট্রানজিশন সেক্টরে ফোকাস।'},
+    {n:'ICICI Prudential Housing Opportunities Fund',a:'ICICI Prudential Mutual Fund',t:'NFO · ওপেন',r:'হাউজিং ও রিয়েল এস্টেট সেক্টরে বিনিয়োগ।'}
+  ];
+  document.getElementById('nfoList').innerHTML=nfos.map(n=>`
+    <div class="nfo-item"><div class="nfo-name">${n.n}</div><div class="nfo-amc">${n.a}</div>
+    <span class="nfo-tag">${n.t}</span><div class="nfo-review">${n.r}</div></div>`).join('');
+}
+
+/* ================= SMART SWP ================= */
+function calcSmartSWP(){
+  const corpus=+document.getElementById('spCorpus').value||0;
+  const ret=+document.getElementById('spRet').value||10;
+  const monthly=+document.getElementById('spMonthly').value||0;
+  const years=+document.getElementById('spYears').value||20;
+  const r=ret/12/100,n=years*12;
+  const fv=corpus*Math.pow(1+r,n)-(monthly*((Math.pow(1+r,n)-1)/r));
+  const el=document.getElementById('spResult');
+  el.innerHTML=`<div class="swp-plan-result">
+    <div class="row"><span>মোট মূলধন</span><b>${fmtCur(corpus)}</b></div>
+    <div class="row"><span>মাসিক উইথড্র</span><b>${fmtCur(monthly)}</b></div>
+    <div class="row"><span>${toBn(years)} বছর পর অবশিষ্ট</span><b style="color:${fv>0?'var(--green)':'var(--red)'}">${fmtCur(Math.max(0,fv))}</b></div>
+    ${fv<0?'<div class="warn">⚠️ এই উইথড্র রেটে মূলধন শেষ হয়ে যাবে। উইথড্র কমান বা রিটার্ন বাড়ান।</div>':'<div style="font-size:11px;color:var(--green);margin-top:7px">✅ মূলধন সুরক্ষিত থাকবে।</div>'}
+  </div>`;
+  document.getElementById('spTips').innerHTML=`<div class="meta" style="line-height:1.9">• মাসিক উইথড্র মূলধনের ৪-৬%-এর মধ্যে রাখুন।<br>• ডাইভার্সিফাইড পোর্টফোলিও রাখুন।<br>• প্রতি বছর রিটার্ন পর্যালোচনা করুন।<br>• জরুরি তহবিল আলাদা রাখুন।</div>`;
+  calcSound();
+}
+
+/* ================= CART ================= */
+let cart=[];
+function addToCart(name){
+  if(!cart.includes(name)){cart.push(name);toast('কার্টে যোগ হয়েছে');successSound()}
+  else toast('আগেই কার্টে আছে');
+  updateCartBadge();
+  if(document.getElementById('p-cart').classList.contains('active'))renderCart();
+  closeDetail();
+}
+function updateCartBadge(){
+  const b=document.getElementById('cartBadge');
+  b.style.display=cart.length?'flex':'none';
+  document.getElementById('cartCount').textContent=toBn(cart.length);
+}
+function searchCart(){
+  const q=(document.getElementById('cartSearch').value||'').toLowerCase();
+  const list=FUNDS.filter(f=>q&&(f.name.toLowerCase().includes(q)||f.amc.toLowerCase().includes(q))).slice(0,10);
+  document.getElementById('cartSearchList').innerHTML=list.map(f=>`<div class="fund-select" onclick="addToCart('${f.name.replace(/'/g,"\\'")}')"><div class="fs-check">+</div><div class="fs-info"><div class="fs-name">${f.name}</div><div class="fs-meta">${f.cat} · ${toBn(f.r3)}%</div></div></div>`).join('');
+}
+function renderCart(){
+  const el=document.getElementById('cartList');
+  if(!cart.length){el.innerHTML='<div class="empty"><div class="ic">🛒</div><div>কার্ট খালি</div></div>'}
+  else{
+    el.innerHTML=cart.map(n=>{
+      const f=FUNDS.find(x=>x.name===n)||{name:n,cat:'',r3:0};
+      return `<div class="card" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:12.5px;font-weight:800;color:#fff">${f.name}</div><div style="font-size:10px;color:var(--muted)">${f.cat} · ৩বছর ${toBn(f.r3)}%</div></div><button onclick="removeFromCart('${n.replace(/'/g,"\\'")}')" style="background:none;border:none;color:var(--red);font-size:16px;cursor:pointer">✕</button></div></div>`;
+    }).join('');
+  }
+  document.getElementById('cartSummary').innerHTML=cart.length?`<div class="card"><h3>🛒 কার্ট সারাংশ</h3><div class="meta">মোট ${toBn(cart.length)}টি ফান্ড নির্বাচিত।</div><button class="btn btn-primary" style="margin-top:9px" onclick="toast('বিনিয়োগ প্রক্রিয়া শুরু হয়েছে!')">একবারে বিনিয়োগ করুন →</button></div>`:'';
+}
+function removeFromCart(name){
+  cart=cart.filter(x=>x!==name);
+  updateCartBadge();
+  renderCart();
+  clickSound();
+}
+function loadCart(){updateCartBadge()}
+
+/* ================= WATCHLIST ================= */
+let watchlist=[];
+function addToWatchlist(name){
+  if(!watchlist.includes(name)){watchlist.push(name);localStorage.setItem('mf_watch',JSON.stringify(watchlist));toast('ওয়াচলিস্টে যোগ হয়েছে');successSound()}
+  else toast('আগেই আছে');
+  closeDetail();
+  if(document.getElementById('p-watchlist').classList.contains('active'))renderWatchlist();
+}
+function renderWatchlist(){
+  const el=document.getElementById('wlList');
+  if(!watchlist.length){el.innerHTML='<div class="empty"><div class="ic">👁️</div><div>ওয়াচলিস্ট খালি</div></div>';return}
+  el.innerHTML=watchlist.map(n=>{
+    const f=FUNDS.find(x=>x.name===n)||{name:n,r3:0};
+    return `<div class="fund" onclick="showFundDetail('${n.replace(/'/g,"\\'")}')"><div class="fi"><div class="fn">${f.name}</div><div class="fc">${f.cat||''}</div></div><div class="fr"><div class="rv pos">${toBn(f.r3)}%</div></div></div>`;
+  }).join('');
+}
+function searchWatchlist(){
+  const q=(document.getElementById('wlSearch').value||'').toLowerCase();
+  const list=FUNDS.filter(f=>q&&(f.name.toLowerCase().includes(q)||f.amc.toLowerCase().includes(q))).slice(0,10);
+  document.getElementById('wlSearchList').innerHTML=list.map(f=>`<div class="fund-select" onclick="addToWatchlist('${f.name.replace(/'/g,"\\'")}')"><div class="fs-check">+</div><div class="fs-info"><div class="fs-name">${f.name}</div><div class="fs-meta">${f.cat} · ${toBn(f.r3)}%</div></div></div>`).join('');
+}
+function loadWatchlist(){try{watchlist=JSON.parse(localStorage.getItem('mf_watch')||'[]')}catch(e){}}
+
+/* ================= PLAN ================= */
+let plan=[];
+function saveToPlan(name){
+  if(!plan.includes(name)){plan.push(name);localStorage.setItem('mf_plan',JSON.stringify(plan));toast('প্ল্যানে সংরক্ষিত');successSound()}
+  closeDetail();
+  if(document.getElementById('p-plan').classList.contains('active'))renderPlan();
+}
+function renderPlan(){
+  const el=document.getElementById('planBox');
+  if(!plan.length){el.innerHTML='<div class="empty"><div class="ic">⭐</div><div>কোনো সংরক্ষিত পরিকল্পনা নেই</div></div>';return}
+  el.innerHTML=plan.map(n=>{
+    const f=FUNDS.find(x=>x.name===n)||{name:n,r3:0,cat:''};
+    return `<div class="card" style="padding:12px"><div style="font-size:12.5px;font-weight:800;color:#fff">${f.name}</div><div style="font-size:10px;color:var(--muted)">${f.cat} · ৩বছর ${toBn(f.r3)}%</div></div>`;
+  }).join('');
+}
+function loadPlan(){try{plan=JSON.parse(localStorage.getItem('mf_plan')||'[]')}catch(e){}}
+
+/* ================= QUIZ ================= */
+function pick(el,gid){
+  document.querySelectorAll('#'+gid+' .qopt').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  clickSound();
+}
+function toggleMulti(el,gid){
+  el.classList.toggle('sel');
+  clickSound();
+}
+function updateRiskLabel(){
+  const v=+document.getElementById('riskSlider').value;
+  const labels=['','খুব কম','কম','মাঝারি','বেশি','খুব বেশি'];
+  document.getElementById('riskLabel').textContent=labels[v];
+  document.querySelectorAll('#riskometer .seg').forEach((s,i)=>s.classList.toggle('active',i<v));
+}
+function makeRec(){
+  const horizon=document.querySelector('#q1 .sel')?.dataset.v||'long';
+  const risk=+document.getElementById('riskSlider').value;
+  const goals=[...document.querySelectorAll('#q3 .sel')].map(e=>e.dataset.v);
+  const pref=[...document.querySelectorAll('#q4 .sel')].map(e=>e.dataset.v);
+  let scored=FUNDS.map(f=>{
+    let s=0;
+    if(goals.includes('tax')&&f.cat==='ELSS')s+=30;
+    if(goals.includes('income')&&(f.cat==='Debt'||f.cat==='Hybrid'))s+=20;
+    if(goals.includes('growth')&&['Small Cap','Mid Cap','Flexi Cap'].includes(f.cat))s+=25;
+    if(goals.includes('preserve')&&['Large Cap','Debt','Index'].includes(f.cat))s+=20;
+    if(risk>=4&&['Small Cap','Mid Cap'].includes(f.cat))s+=20;
+    if(risk<=2&&['Debt','Large Cap','Hybrid'].includes(f.cat))s+=20;
+    if(pref.includes('aggressive')&&f.r3>20)s+=15;
+    if(pref.includes('stable')&&f.ter<1.6)s+=10;
+    s+=f.r3*0.5;
+    return {f,s};
+  }).sort((a,b)=>b.s-a.s).slice(0,10);
+  document.getElementById('recBox').innerHTML=scored.map((x,i)=>`
+    <div class="rec">
+      <div class="top"><div class="rk">${toBn(i+1)}</div><div><div class="nm">${x.f.name} <span class="rec-badge rb-highest">${i<3?'বেস্ট ম্যাচ':'সুপারিশ'}</span></div><div class="am">${x.f.amc} · ${x.f.cat}</div></div></div>
+      <div class="stats2">
+        <div class="s2">৩ বছর<b>${toBn(x.f.r3)}%</b></div>
+        <div class="s2">৫ বছর<b>${x.f.r5?toBn(x.f.r5)+'%':'—'}</b></div>
+        <div class="s2">TER<b>${toBn(x.f.ter)}%</b></div>
+        <div class="s2">ঝুঁকি<b>${riskLabelBn(x.f.risk)}</b></div>
+      </div>
+      <div class="why"><b>কেন?</b> আপনার প্রোফাইল অনুযায়ী এই ফান্ডটি ভালো ম্যাচ।</div>
+    </div>`).join('');
+  tab('rec');
+  successSound();
+}
+
+/* ================= ALLOCATOR ================= */
+let allocFreq='monthly';
+function setAllocFreq(el,v){
+  document.querySelectorAll('#allocFreq .freq-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  allocFreq=v;
+  document.getElementById('allocAmtLabel').textContent={daily:'দৈনিক বিনিয়োগ (₹)',weekly:'সাপ্তাহিক বিনিয়োগ (₹)',monthly:'মাসিক বিনিয়োগ (₹)',yearly:'বার্ষিক বিনিয়োগ (₹)'}[v];
+  renderAllocation();
+}
+function renderAllocation(){
+  const cap=+document.getElementById('allocCapital').value||0;
+  const risk=+document.getElementById('allocRisk').value||3;
+  const allocs={
+    1:[{c:'Debt',p:60},{c:'Large Cap',p:30},{c:'Hybrid',p:10}],
+    2:[{c:'Debt',p:40},{c:'Large Cap',p:40},{c:'Hybrid',p:20}],
+    3:[{c:'Large Cap',p:40},{c:'Mid Cap',p:20},{c:'Debt',p:20},{c:'Hybrid',p:20}],
+    4:[{c:'Large Cap',p:30},{c:'Mid Cap',p:25},{c:'Small Cap',p:20},{c:'Flexi Cap',p:15},{c:'Debt',p:10}],
+    5:[{c:'Small Cap',p:30},{c:'Mid Cap',p:30},{c:'Large Cap',p:20},{c:'Flexi Cap',p:20}]
+  };
+  const list=allocs[risk]||allocs[3];
+  document.getElementById('allocResult').innerHTML=list.map(a=>`
+    <div class="alloc-row"><span class="al-cat">${a.c}</span><span class="al-pct">${toBn(a.p)}% · ${fmtCur(cap*a.p/100)}</span></div>
+    <div class="alloc-bar"><div class="fill" style="width:${a.p}%"></div></div>`).join('');
+  document.getElementById('allocDetail').innerHTML=list.map(a=>{
+    const f=FUNDS.find(x=>x.cat===a.c);
+    return f?`<div class="fund" onclick="showFundDetail('${f.name.replace(/'/g,"\\'")}')"><div class="fi"><div class="fn">${f.name}</div><div class="fc">${f.cat} · ${toBn(f.r3)}%</div></div></div>`:'';
+  }).join('');
+  calcSound();
+}
+
+/* ================= SIP ================= */
+let sipFreq='monthly',sips=[];
+function setSipFreq(el,v){
+  document.querySelectorAll('#sipFreq .freq-btn').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');
+  sipFreq=v;
+  document.getElementById('sipAmtLabel').textContent={daily:'দৈনিক SIP (₹)',weekly:'সাপ্তাহিক SIP (₹)',monthly:'মাসিক SIP (₹)',yearly:'বার্ষিক SIP (₹)'}[v];
+}
+function addSip(){
+  const name=document.getElementById('sipName').value.trim()||'SIP';
+  const amt=+document.getElementById('sipAmt').value||0;
+  const ret=+document.getElementById('sipRet').value||12;
+  const years=+document.getElementById('sipYears').value||10;
+  if(amt<=0){errorSound();return}
+  const perYear={daily:365,weekly:52,monthly:12,yearly:1}[sipFreq];
+  const n=years*perYear;
+  const r=ret/100/perYear;
+  const fv=amt*((Math.pow(1+r,n)-1)/r)*(1+r);
+  sips.push({name,amt,freq:sipFreq,ret,years,fv});
+  localStorage.setItem('mf_sips',JSON.stringify(sips));
+  renderSipList();
+  successSound();
+  toast('SIP যোগ হয়েছে');
+}
+function renderSipList(){
+  const el=document.getElementById('sipList');
+  if(!sips.length){el.innerHTML='<div class="empty"><div class="ic">📅</div><div>কোনো SIP নেই</div></div>'}
+  else{
+    el.innerHTML=sips.map((s,i)=>`<div class="sip-card"><div class="sc-top"><div><div class="sc-name">${s.name}</div><div class="sc-meta">${s.freq} · ${toBn(s.years)} বছর · ${toBn(s.ret)}%</div></div><div class="sc-amt">${fmtCur(s.amt)}</div></div><div class="sc-bar"><div class="sc-fill" style="width:${Math.min(100,s.fv/1000000*100)}%"></div></div><div class="sc-meta" style="margin-top:4px">ভবিষ্যৎ মূল্য: ${fmtCur(s.fv)}</div></div>`).join('');
+  }
+  document.getElementById('sipSummary').innerHTML=sips.length?`<div class="card"><h3>📊 SIP সারাংশ</h3><div class="meta">মোট বিনিয়োগ: ${fmtCur(sips.reduce((a,s)=>a+s.amt*12,0))} · মোট ভবিষ্যৎ মূল্য: ${fmtCur(sips.reduce((a,s)=>a+s.fv,0))}</div></div>`:'';
+}
+function loadSips(){try{sips=JSON.parse(localStorage.getItem('mf_sips')||'[]')}catch(e){}}
+
+/* ================= EXPENSE ================= */
+let expenses=[];
+function addExpense(){
+  const name=document.getElementById('expName').value.trim();
+  const amt=+document.getElementById('expAmt').value||0;
+  const freq=document.getElementById('expFreq').value;
+  const cat=document.getElementById('expCat').value;
+  if(!name||amt<=0){errorSound();return}
+  expenses.push({name,amt,freq,cat});
+  localStorage.setItem('mf_exp',JSON.stringify(expenses));
+  renderExpenseList();
+  successSound();
+  toast('খরচ যোগ হয়েছে');
+  document.getElementById('expName').value='';
+}
+function renderExpenseList(){
+  const el=document.getElementById('expList');
+  if(!expenses.length){el.innerHTML='<div class="empty"><div class="ic">💸</div><div>কোনো খরচ নেই</div></div>'}
+  else{
+    el.innerHTML=expenses.map((e,i)=>`<div class="exp-item"><span class="ei-name">${e.name} <span style="font-size:9px;color:var(--muted)">${e.cat}·${e.freq}</span></span><span class="ei-amt">${fmtCur(e.amt)}</span><button class="ei-del" onclick="removeExpense(${i})">✕</button></div>`).join('');
+  }
+  const monthly=expenses.reduce((s,e)=>{
+    return s+e.amt*(e.freq==='daily'?30:e.freq==='weekly'?4.3:e.freq==='yearly'?1/12:1);
+  },0);
+  document.getElementById('expSummary').innerHTML=expenses.length?`<div class="exp-total"><div class="et-row"><span>মাসিক মোট খরচ</span><b class="et-highlight">${fmtCur(monthly)}</b></div><div class="et-row"><span>বার্ষিক মোট খরচ</span><b>${fmtCur(monthly*12)}</b></div></div>`:'';
+}
+function removeExpense(i){expenses.splice(i,1);localStorage.setItem('mf_exp',JSON.stringify(expenses));renderExpenseList();clickSound()}
+function loadExpenses(){try{expenses=JSON.parse(localStorage.getItem('mf_exp')||'[]')}catch(e){}}
+
+/* ================= COMPARE ================= */
+let cmpSel1=null,cmpSel2=null;
+function searchCompare(n){
+  const q=(document.getElementById('cmpSearch'+n).value||'').toLowerCase();
+  const list=FUNDS.filter(f=>q&&f.name.toLowerCase().includes(q)).slice(0,8);
+  document.getElementById('cmpList'+n).innerHTML=list.map(f=>`<div class="fund-select" onclick="pickCompare(${n},'${f.name.replace(/'/g,"\\'")}')"><div class="fs-info"><div class="fs-name">${f.name}</div><div class="fs-meta">${f.cat} · ${toBn(f.r3)}%</div></div></div>`).join('');
+}
+function pickCompare(n,name){
+  if(n===1)cmpSel1=name;else cmpSel2=name;
+  document.getElementById('cmpSearch'+n).value=name;
+  document.getElementById('cmpList'+n).innerHTML='';
+  clickSound();
+}
+function compareSelected(){
+  if(!cmpSel1||!cmpSel2){errorSound();toast('দুটি ফান্ড নির্বাচন করুন');return}
+  const f1=FUNDS.find(x=>x.name===cmpSel1),f2=FUNDS.find(x=>x.name===cmpSel2);
+  if(!f1||!f2)return;
+  document.getElementById('cmpResult').innerHTML=`
+    <div class="bench-row"><span class="br-name">${f1.name}</span><span class="br-val">${toBn(f1.r3)}%</span></div>
+    <div class="bench-row"><span class="br-name">${f2.name}</span><span class="br-val">${toBn(f2.r3)}%</span></div>
+    <div class="bench-row"><span class="br-name">TER</span><span class="br-val">${toBn(f1.ter)}% vs ${toBn(f2.ter)}%</span></div>
+    <div style="font-size:11px;color:var(--muted);margin-top:9px">${f1.r3>f2.r3?'🏆 '+f1.name+' এগিয়ে':'🏆 '+f2.name+' এগিয়ে'}</div>`;
+  calcSound();
+}
+
+/* ================= TAX ================= */
+function calcTax(){
+  const type=document.getElementById('taxType').value;
+  const buy=+document.getElementById('taxBuy').value||0;
+  const sell=+document.getElementById('taxSell').value||0;
+  const months=+document.getElementById('taxMonths').value||0;
+  const slab=+document.getElementById('taxSlab').value||30;
+  const gain=sell-buy;
+  let tax=0,note='';
+  if(gain<=0){note='ক্ষতি হয়েছে — কোনো কর নেই।'}
+  else if(type==='equity'||type==='elss'){
+    if(months>=12){tax=Math.max(0,gain-100000)*0.10;note='LTCG ১০% (₹১ লাখ ছাড়)'}
+    else{tax=gain*0.15;note='STCG ১৫%'}
+  } else {
+    if(months>=36){tax=gain*slab/100;note='LTCG স্ল্যাব অনুযায়ী'}
+    else{tax=gain*slab/100;note='STCG স্ল্যাব অনুযায়ী'}
+  }
+  document.getElementById('taxResult').innerHTML=`<div class="tax-result">
+    <div class="row"><span>মূলধনী লাভ</span><b>${fmtCur(gain)}</b></div>
+    <div class="row"><span>প্রযোজ্য কর</span><b>${fmtCur(tax)}</b></div>
+    <div class="row"><span>কর-পরবর্তী লাভ</span><b>${fmtCur(gain-tax)}</b></div>
+    <div style="margin-top:7px;font-size:10.5px;color:var(--muted)">${note}</div>
+  </div>`;
+  calcSound();
+}
+
+/* ================= GOAL TRACKER ================= */
+let goals=[];
+function addGoalTracker(){
+  const name=document.getElementById('gtName').value.trim();
+  const target=+document.getElementById('gtTarget').value||0;
+  const saved=+document.getElementById('gtSaved').value||0;
+  if(!name||target<=0){errorSound();return}
+  goals.push({name,target,saved});
+  localStorage.setItem('mf_goals',JSON.stringify(goals));
+  renderGoalTracker();
+  successSound();
+  toast('লক্ষ্য যোগ হয়েছে');
+}
+function renderGoalTracker(){
+  const el=document.getElementById('gtList');
+  if(!goals.length){el.innerHTML='<div class="empty"><div class="ic">🎯</div><div>কোনো লক্ষ্য নেই</div></div>'}
+  else{
+    el.innerHTML=goals.map(g=>{
+      const pct=Math.min(100,g.saved/g.target*100);
+      return `<div class="gt-card"><div class="gt-top"><span class="gt-name">${g.name}</span><span class="gt-pct">${toBn(pct.toFixed(0))}%</span></div><div class="gt-meta">${fmtCur(g.saved)} / ${fmtCur(g.target)}</div><div class="gt-bar"><div class="gt-fill" style="width:${pct}%"></div></div></div>`;
+    }).join('');
+  }
+}
+function loadGoals(){try{goals=JSON.parse(localStorage.getItem('mf_goals')||'[]')}catch(e){}}
+
+/* ================= GOAL PLANNER ================= */
+function calcGoalPlan(){
+  const price=+document.getElementById('goalPrice').value||0;
+  const inv=+document.getElementById('goalInv').value||0;
+  const ret=+document.getElementById('goalRet').value||12;
+  const years=+document.getElementById('goalYears').value||5;
+  const savings=+document.getElementById('goalSavings').value||0;
+  const r=ret/12/100,n=years*12;
+  const fvInv=inv*((Math.pow(1+r,n)-1)/r)*(1+r);
+  const fvSav=savings*Math.pow(1+ret/100,years);
+  const total=fvInv+fvSav;
+  const el=document.getElementById('goalPlanResult');
+  el.innerHTML=`<div class="goal-result">
+    <div class="row"><span>লক্ষ্যমাত্রা</span><b>${fmtCur(price)}</b></div>
+    <div class="row"><span>বিনিয়োগ থেকে ভবিষ্যৎ মূল্য</span><b>${fmtCur(fvInv)}</b></div>
+    <div class="row"><span>বর্তমান সঞ্চয় থেকে</span><b>${fmtCur(fvSav)}</b></div>
+    <div class="row"><span>মোট প্রত্যাশিত</span><b style="color:${total>=price?'var(--green)':'var(--red)'}">${fmtCur(total)}</b></div>
+    <div style="font-size:11px;margin-top:7px">${total>=price?'✅ আপনার পরিকল্পনা যথেষ্ট!':'⚠️ ঘাটতি '+fmtCur(price-total)+' — বিনিয়োগ বাড়ান।'}</div>
+  </div>`;
+  calcSound();
+}
+
+/* ================= NEWS ================= */
+function renderNews(){
+  const news=[
+    {ic:'📈',t:'NIFTY ৫০ নতুন উচ্চতায়',time:'২ ঘন্টা আগে'},
+    {ic:'💰',t:'SIP বিনিয়োগে রেকর্ড',time:'৫ ঘন্টা আগে'},
+    {ic:'🏦',t:'RBI সুদের হার অপরিবর্তিত',time:'১ দিন আগে'},
+    {ic:'📊',t:'ইকুইটি ফান্ডে ₹১০,০০০ কোটি প্রবাহ',time:'২ দিন আগে'},
+    {ic:'🥇',t:'সোনার দাম স্থির',time:'৩ দিন আগে'}
+  ];
+  document.getElementById('newsBox').innerHTML=news.map(n=>`<div class="news-item"><div class="ni-icon">${n.ic}</div><div class="ni-body"><div class="ni-title">${n.t}</div><div class="ni-time">${n.time}</div></div></div>`).join('');
+}
+
+/* ================= COMMODITY ================= */
+function renderCommodity(){
+  const gold=FUNDS.filter(f=>f.cat==='Gold');
+  document.getElementById('commodityBox').innerHTML=gold.map(f=>`<div class="comm-fund"><div class="cfn">${f.name}</div><div class="cfm">${f.amc} · TER ${toBn(f.ter)}%</div><div class="cfr">৩বছর ${toBn(f.r3)}%</div></div>`).join('');
+}
+
+/* ================= INDUSTRY ================= */
+function renderIndustry(){
+  const inds=[
+    {n:'টেকনোলজি',d:'AI ও ডিজিটাল ট্রান্সফরমেশন',f:['HDFC Flexi Cap Fund','Parag Parikh Flexi Cap Fund']},
+    {n:'ফাইন্যান্স',d:'ব্যাংকিং ও NBFC বৃদ্ধি',f:['ICICI Prudential Large Cap Fund','HDFC Top 100 Fund']},
+    {n:'হেলথকেয়ার',d:'স্বাস্থ্যসেবা ব্যয় বৃদ্ধি',f:['SBI Flexicap Fund','Kotak Flexicap Fund']},
+    {n:'এনার্জি',d:'নবায়নযোগ্য শক্তি',f:['Nippon India Large Cap Fund','Quant Flexi Cap Fund']},
+    {n:'ম্যানুফ্যাকচারিং',d:'Make in India উদ্যোগ',f:['HDFC Mid Cap Fund','Kotak Emerging Equity Fund']}
+  ];
+  document.getElementById('industryBox').innerHTML=inds.map(i=>`<div class="ind-card"><div class="ii">🏭</div><div class="in">${i.n}</div><div class="id">${i.d}</div><div class="ig">${i.f.join(' · ')}</div></div>`).join('');
+}
+
+/* ================= PORTFOLIO ================= */
+let portfolio=[];
+function addPortfolioItem(){
+  const name=document.getElementById('ptName').value.trim();
+  const invested=+document.getElementById('ptInvested').value||0;
+  const current=+document.getElementById('ptCurrent').value||0;
+  const units=+document.getElementById('ptUnits').value||0;
+  const cat=document.getElementById('ptCat').value;
+  const months=+document.getElementById('ptMonths').value||0;
+  if(!name||invested<=0){errorSound();return}
+  portfolio.push({name,invested,current,units,cat,months});
+  localStorage.setItem('mf_port',JSON.stringify(portfolio));
+  renderPortfolioList();
+  successSound();
+  toast('বিনিয়োগ যোগ হয়েছে');
+  document.getElementById('ptName').value='';
+}
+function renderPortfolioList(){
+  const el=document.getElementById('ptList');
+  if(!portfolio.length){el.innerHTML='<div class="empty"><div class="ic">📈</div><div>কোনো বিনিয়োগ নেই</div></div>'}
+  else{
+    el.innerHTML=portfolio.map((p,i)=>{
+      const gain=p.current-p.invested;
+      const pct=p.invested?gain/p.invested*100:0;
+      return `<div class="pt-card"><div class="pt-top"><span class="pt-name">${p.name}</span><span class="pt-val">${fmtCur(p.current)}</span></div><div class="pt-meta"><span>বিনিয়োগ: ${fmtCur(p.invested)}</span><span class="${gain>=0?'pt-gain':'pt-loss'}">${gain>=0?'+':''}${fmtCur(gain)} (${toBn(pct.toFixed(1))}%)</span></div><div class="pt-bar"><div class="pt-fill" style="width:${Math.min(100,pct+50)}%"></div></div><button onclick="removePortfolio(${i})" style="background:none;border:none;color:var(--red);font-size:11px;cursor:pointer;margin-top:5px">মুছুন</button></div>`;
+    }).join('');
+  }
+  const totalInv=portfolio.reduce((s,p)=>s+p.invested,0);
+  const totalCur=portfolio.reduce((s,p)=>s+p.current,0);
+  document.getElementById('ptSummary').innerHTML=portfolio.length?`<div class="card"><h3>📊 মোট পোর্টফোলিও</h3><div class="meta">মোট বিনিয়োগ: ${fmtCur(totalInv)}<br>বর্তমান মূল্য: ${fmtCur(totalCur)}<br>মোট লাভ: <b style="color:${totalCur>=totalInv?'var(--green)':'var(--red)'}">${fmtCur(totalCur-totalInv)}</b></div></div>`:'';
+}
+function removePortfolio(i){portfolio.splice(i,1);localStorage.setItem('mf_port',JSON.stringify(portfolio));renderPortfolioList();clickSound()}
+function loadPortfolio(){try{portfolio=JSON.parse(localStorage.getItem('mf_port')||'[]')}catch(e){}}
+
+/* ================= CALCULATOR ================= */
+let invFreq='monthly',rate=12;
+function setFreq(el,v){document.querySelectorAll('#invType .freq-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');invFreq=v;clickSound()}
+function setRate(el){document.querySelectorAll('#rateBtns .rate-btn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');rate=el.dataset.v;document.getElementById('customRateRow').style.display=rate==='custom'?'flex':'none';clickSound()}
+function calcCompound(){
+  const amt=+document.getElementById('cAmt').value||0;
+  const years=+document.getElementById('cYears').value||0;
+  const extra=+document.getElementById('cExtra').value||0;
+  const infl=+document.getElementById('cInfl').value||6;
+  const r=rate==='custom'?(+document.getElementById('cCustomRate').value||12):+rate;
+  const perYear={monthly:12,weekly:52,yearly:1}[invFreq];
+  const n=years*perYear;
+  const rr=r/100/perYear;
+  const fv=amt*((Math.pow(1+rr,n)-1)/rr)*(1+rr)+extra*((Math.pow(1+r/100,years)-1)/(r/100));
+  const invested=amt*perYear*years+extra*years;
+  document.getElementById('calcResult').innerHTML=`<div class="calc-result"><div class="big">${fmtCur(fv)}</div><div class="small">ভবিষ্যৎ মূল্য</div><div class="grid"><div class="item">মোট বিনিয়োগ<b>${fmtCur(invested)}</b></div><div class="item">মোট লাভ<b>${fmtCur(fv-invested)}</b></div><div class="item">রিয়েল রিটার্ন<b>${toBn((((fv/invested)**(1/years)-1)*100-infl).toFixed(1))}%</b></div><div class="item">গুণক<b>${toBn((fv/invested).toFixed(2))}x</b></div></div></div>`;
+  calcSound();
+}
+function calcGoal(){
+  const amt=+document.getElementById('gAmt').value||0;
+  const years=+document.getElementById('gYears').value||0;
+  const r=+document.getElementById('gRet').value||12;
+  const rr=r/12/100,n=years*12;
+  const sip=amt*rr/((Math.pow(1+rr,n)-1)*(1+rr));
+  document.getElementById('goalResult').innerHTML=`<div class="calc-result"><div class="big">${fmtCur(sip)}</div><div class="small">প্রয়োজনীয় মাসিক SIP</div></div>`;
+  calcSound();
+}
+
+/* ================= LOSS ================= */
+function renderLoss(){
+  document.getElementById('lossBox').innerHTML=`
+  <div class="tip-card"><div class="ti">🧘</div><div class="tt">আতঙ্কিত হবেন না</div><div class="tb">বাজার পড়া মানেই ক্ষতি নয় — এটি দীর্ঘমেয়াদী বিনিয়োগকারীর জন্য সুযোগ।</div></div>
+  <div class="tip-card"><div class="ti">📅</div><div class="tt">SIP চালিয়ে যান</div><div class="tb">বাজার পড়লে SIP-তে বেশি ইউনিট মেলে, যা ভবিষ্যতে ভালো রিটার্ন দেয়।</div></div>
+  <div class="tip-card"><div class="ti">📊</div><div class="tt">ফান্ডের ভিত্তি পরীক্ষা করুন</div><div class="tb">যদি ফান্ডের ফান্ডামেন্টাল খারাপ না হয়, বিক্রি না করে ধৈর্য ধরুন।</div></div>
+  <div class="tip-card"><div class="ti">🎯</div><div class="tt">লক্ষ্য থেকে বিচ্যুত হবেন না</div><div class="tb">আপনার আর্থিক লক্ষ্য মনে রাখুন — দীর্ঘমেয়াদে বাজার ঘুরে দাঁড়ায়।</div></div>`;
+}
+
+/* ================= WITHDRAW ================= */
+function renderWithdraw(){
+  document.getElementById('withdrawBox').innerHTML=`
+  <div class="tip-card"><div class="ti">⏳</div><div class="tt">সময়ের আগে তুলবেন না</div><div class="tb">ইকুইটি ফান্ডে ৫+ বছর রাখলে রিটার্নের সম্ভাবনা অনেক বেশি।</div></div>
+  <div class="tip-card"><div class="ti">🧾</div><div class="tt">কর বিবেচনা করুন</div><div class="tb">১ বছরের আগে তুললে STCG ১৫% এবং ১ বছরের পরে LTCG ১০% (₹১ লাখের বেশি লাভে)।</div></div>
+  <div class="tip-card"><div class="ti">💰</div><div class="tt">SWP ব্যবহার করুন</div><div class="tb">নিয়মিত আয়ের জন্য একবারে না তুলে SWP-এর মাধ্যমে ধাপে ধাপে তুলুন।</div></div>
+  <div class="tip-card"><div class="ti">📉</div><div class="tt">বাজার পড়লে তুলবেন না</div><div class="tb">পতনের সময়ে টাকা তুললে ক্ষতি নিশ্চিত হয়। বাজার ঘুরে দাঁড়ানো পর্যন্ত অপেক্ষা করুন।</div></div>`;
+}
+
+/* ================= TIPS ================= */
+function renderTips(){
+  const tips=[
+    {i:'🕰️',t:'সময়ই সম্পদ',b:'যত আগে শুরু করবেন, তত বেশি কম্পাউন্ডিংয়ের সুবিধা পাবেন।'},
+    {i:'📅',t:'SIP চালিয়ে যান',b:'নিয়মিত বিনিয়োগ বাজারের ওঠানামা মসৃণ করে।'},
+    {i:'🎯',t:'লক্ষ্য নির্ধারণ করুন',b:'স্পষ্ট আর্থিক লক্ষ্য থাকলে বিনিয়োগে শৃঙ্খলা আসে।'},
+    {i:'💼',t:'ডাইভার্সিফাই করুন',b:'সব ডিম এক ঝুড়িতে রাখবেন না — বিভিন্ন ফান্ডে বিনিয়োগ করুন।'},
+    {i:'🧾',t:'কর সঞ্চয় করুন',b:'ELSS-এর মাধ্যমে ৮০C ধারায় কর সঞ্চয় করুন।'},
+    {i:'📊',t:'প্রতি বছর পর্যালোচনা',b:'পোর্টফোলিও বছরে একবার পর্যালোচনা করুন।'}
+  ];
+  document.getElementById('tipsBox').innerHTML=tips.map(t=>`<div class="tip-card"><div class="ti">${t.i}</div><div class="tt">${t.t}</div><div class="tb">${t.b}</div></div>`).join('');
+}
+
+/* ================= EDU ================= */
+function renderEdu(){
+  const edus=[
+    {t:'📈 মিউচুয়াল ফান্ড কী?',b:'মিউচুয়াল ফান্ড হলো একটি পুলড ইনভেস্টমেন্ট ভেহিকল, যেখানে অনেক বিনিয়োগকারীর টাকা একত্র করে পেশাদার ফান্ড ম্যানেজার শেয়ার, বন্ড ইত্যাদিতে বিনিয়োগ করেন।'},
+    {t:'📅 SIP কী?',b:'SIP (Systematic Investment Plan) হলো নিয়মিত বিরতিতে নির্দিষ্ট পরিমাণ টাকা মিউচুয়াল ফান্ডে বিনিয়োগ করার পদ্ধতি।'},
+    {t:'💰 NAV কী?',b:'NAV (Net Asset Value) হলো ফান্ডের প্রতি ইউনিটের দাম। প্রতিদিন বাজারের ক্লোজিংয়ের পর এটি গণনা করা হয়।'},
+    {t:'🧾 ELSS কী?',b:'ELSS (Equity Linked Savings Scheme) হলো ট্যাক্স সেভিং মিউচুয়াল ফান্ড, যা ৮০C ধারায় কর ছাড় দেয়। এতে ৩ বছরের লক-ইন থাকে।'},
+    {t:'⚖️ এক্সিট লোড কী?',b:'কিছু ফান্ড নির্দিষ্ট সময়ের আগে টাকা তুললে এক্সিট লোড কাটে। এটি ফান্ডের নিয়ম অনুযায়ী ভিন্ন হয়।'}
+  ];
+  document.getElementById('eduBox').innerHTML=edus.map(e=>`<div class="edu-card"><div class="ec-title">${e.t}</div><div class="ec-body">${e.b}</div></div>`).join('');
+}
+
+/* ================= FAQ ================= */
+function renderFAQ(){
+  const faqs=[
+    {q:'মিউচুয়াল ফান্ডে বিনিয়োগ নিরাপদ?',a:'মিউচুয়াল ফান্ড বাজার-সংক্রান্ত ঝুঁকির অধীন। তবে দীর্ঘমেয়াদে ডাইভার্সিফিকেশনের কারণে ঝুঁকি কম থাকে।'},
+    {q:'কত টাকা দিয়ে শুরু করা যায়?',a:'মাত্র ₹৫০০ দিয়ে SIP শুরু করা যায়।'},
+    {q:'SIP না লাম্পসাম?',a:'SIP বাজারের ওঠানামা মসৃণ করে এবং নিয়মিত বিনিয়োগে শৃঙ্খলা আনে।'},
+    {q:'ফান্ড কীভাবে বাছব?',a:'ফান্ডের রিটার্ন, ঝুঁকি, ব্যয় অনুপাত (TER) ও ফান্ড ম্যানেজারের অভিজ্ঞতা দেখে বাছুন।'},
+    {q:'কর কীভাবে গণনা হয়?',a:'ইকুইটিতে ১ বছরের কম হলে STCG ১৫%, ১ বছরের বেশি হলে LTCG ১০% (₹১ লাখ ছাড়)।'}
+  ];
+  document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`<div class="acc-item" onclick="this.classList.toggle('open')"><h4><span class="num">${toBn(i+1)}</span>${f.q}</h4><div class="acc-a">${f.a}</div></div>`).join('');
+}
+
+/* ================= AI ================= */
+function askAI(){
+  const input=document.getElementById('aiInput');
+  const q=input.value.trim();
+  if(!q)return;
+  input.value='';
+  addAIMsg(q,'user');
+  const ans=getAIAnswer(q);
+  setTimeout(()=>addAIMsg(ans,'bot'),400);
+}
+function quickAsk(q){document.getElementById('aiInput').value=q;askAI()}
+function addAIMsg(text,type){
+  const el=document.getElementById('aiChat');
+  el.innerHTML+=`<div class="ai-msg ${type==='user'?'user':''}">${text}</div>`;
+  el.scrollTop=el.scrollHeight;
+}
+function getAIAnswer(q){
+  const l=q.toLowerCase();
+  if(l.includes('sip'))return 'SIP (Systematic Investment Plan) হলো নিয়মিত বিরতিতে নির্দিষ্ট পরিমাণ টাকা মিউচুয়াল ফান্ডে বিনিয়োগ করার পদ্ধতি। এটি বাজারের ওঠানামা মসৃণ করে এবং দীর্ঘমেয়াদে ভালো রিটার্ন দেয়।';
+  if(l.includes('elss'))return 'ELSS (Equity Linked Savings Scheme) হলো ট্যাক্স সেভিং মিউচুয়াল ফান্ড। ৮০C ধারায় বছরে ₹১.৫ লাখ পর্যন্ত বিনিয়োগে কর ছাড় পাওয়া যায়। ৩ বছরের লক-ইন থাকে।';
+  if(l.includes('swp'))return 'SWP (Systematic Withdrawal Plan) হলো নিয়মিত বিরতিতে ফান্ড থেকে টাকা তোলার পদ্ধতি। অবসরের পর নিয়মিত আয়ের জন্য উপযোগী।';
+  if(l.includes('ট্যাক্স')||l.includes('tax'))return 'ইকুইটি ফান্ডে: ১ বছরের কম হলে STCG ১৫%, ১ বছরের বেশি হলে LTCG ১০% (₹১ লাখ ছাড়)। ডেট ফান্ডে কর স্ল্যাব অনুযায়ী।';
+  if(l.includes('ঝুঁকি')||l.includes('risk'))return 'ঝুঁকি বুঝতে ফান্ডের রিস্কোমিটার ও রিটার্নের ওঠানামা দেখুন। আপনার বয়স, আয়ের স্থিতিশীলতা ও বিনিয়োগের সময়কাল বিবেচনা করুন।';
+  if(l.includes('কোন ফান্ড')||l.includes('ভালো'))return 'সেরা ফান্ড নির্ভর করে আপনার লক্ষ্য ও ঝুঁকি সহনশীলতার উপর। প্রশ্নমালা পূরণ করে সুপারিশ নিন বা ফান্ড তুলনা করুন।';
+  if(l.includes('নেভি')||l.includes('nav'))return 'NAV (Net Asset Value) হলো ফান্ডের প্রতি ইউনিটের দাম। প্রতিদিন বাজার বন্ধের পর গণনা করা হয়।';
+  return 'দুঃখিত, আমি এই প্রশ্নের উত্তর জানি না। অনুগ্রহ করে SIP, ELSS, SWP, ট্যাক্স বা ঝুঁকি সম্পর্কে জিজ্ঞাসা করুন।';
+}
+
+/* ================= SPLASH & INIT ================= */
+setTimeout(()=>{
+  document.getElementById('splash').classList.add('out');
+  setTimeout(()=>{
+    document.getElementById('splash').style.display='none';
+    const user=localStorage.getItem('mf_user');
+    if(user){
+      try{
+        const u=JSON.parse(user);
+        document.getElementById('ub').textContent=u.name.charAt(0).toUpperCase();
+      }catch(e){}
+      document.getElementById('app').classList.add('active');
+      initApp();
+    } else {
+      document.getElementById('auth').classList.add('active');
+      initApp();
+    }
+  },700);
+},2600);
+</script>
+</body>
+</html>

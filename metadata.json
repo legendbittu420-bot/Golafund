@@ -1,0 +1,8 @@
+{
+  "name": "All Mutual Fund — Next-Gen Finance",
+  "description": "Latest 2026 Indian mutual fund explorer, SIP/SWP/STP/Tax calculators, AI wealth assistant, portfolio tracker, and investor report card with Bengali, English, and Hindi support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

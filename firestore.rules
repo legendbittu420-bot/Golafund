@@ -1,0 +1,295 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && isVerified() && request.auth.uid == userId;
+    }
+
+    function parentUserExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // Validation Blueprints
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'language', 'theme', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'age', 'place', 'otherInfo', 'photoURL', 'language', 'theme', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128 && data.uid == userId && data.uid == request.auth.uid
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && (!('email' in data) || (data.email is string && data.email.size() <= 160))
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 20))
+        && (!('age' in data) || (data.age is number && data.age >= 1 && data.age <= 120))
+        && (!('place' in data) || (data.place is string && data.place.size() <= 100))
+        && (!('otherInfo' in data) || (data.otherInfo is string && data.otherInfo.size() <= 240))
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.language in ['bn', 'en', 'hi']
+        && data.theme in ['midnight', 'light', 'emerald', 'royal']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPortfolioItem(data, userId) {
+      return data.keys().hasAll(['ownerId', 'fundName', 'category', 'invested', 'currentValue', 'units', 'months', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'fundName', 'amc', 'category', 'invested', 'currentValue', 'units', 'months', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.fundName is string && data.fundName.size() >= 1 && data.fundName.size() <= 180
+        && (!('amc' in data) || (data.amc is string && data.amc.size() <= 120))
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.invested is number && data.invested >= 0 && data.invested <= 10000000000
+        && data.currentValue is number && data.currentValue >= 0 && data.currentValue <= 10000000000
+        && data.units is number && data.units >= 0 && data.units <= 1000000000
+        && data.months is number && data.months >= 0 && data.months <= 1200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSipPlan(data, userId) {
+      return data.keys().hasAll(['ownerId', 'fundName', 'amount', 'frequency', 'expectedReturn', 'years', 'futureValue', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'fundName', 'amount', 'frequency', 'expectedReturn', 'years', 'futureValue', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.fundName is string && data.fundName.size() >= 1 && data.fundName.size() <= 180
+        && data.amount is number && data.amount > 0 && data.amount <= 100000000
+        && data.frequency in ['daily', 'weekly', 'monthly', 'yearly']
+        && data.expectedReturn is number && data.expectedReturn >= 0 && data.expectedReturn <= 100
+        && data.years is number && data.years >= 1 && data.years <= 60
+        && data.futureValue is number && data.futureValue >= 0 && data.futureValue <= 1000000000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGoal(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'targetAmount', 'savedAmount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'targetAmount', 'savedAmount', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.targetAmount is number && data.targetAmount > 0 && data.targetAmount <= 10000000000
+        && data.savedAmount is number && data.savedAmount >= 0 && data.savedAmount <= 10000000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExpense(data, userId) {
+      return data.keys().hasAll(['ownerId', 'name', 'amount', 'frequency', 'category', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'amount', 'frequency', 'category', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.amount is number && data.amount > 0 && data.amount <= 100000000
+        && data.frequency in ['daily', 'weekly', 'monthly', 'yearly']
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSavedFundItem(data, userId) {
+      return data.keys().hasAll(['ownerId', 'fundName', 'category', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'fundName', 'category', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.fundName is string && data.fundName.size() >= 1 && data.fundName.size() <= 180
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCartItem(data, userId) {
+      return data.keys().hasAll(['ownerId', 'fundName', 'category', 'sipAmount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'fundName', 'category', 'sipAmount', 'createdAt', 'updatedAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.fundName is string && data.fundName.size() >= 1 && data.fundName.size() <= 180
+        && data.category is string && data.category.size() >= 1 && data.category.size() <= 60
+        && data.sipAmount is number && data.sipAmount >= 0 && data.sipAmount <= 100000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInvestorReport(data, userId) {
+      return data.keys().hasAll(['ownerId', 'investorName', 'age', 'city', 'fundNames', 'score', 'avgR3', 'reportCode', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'investorName', 'age', 'city', 'fundNames', 'score', 'avgR3', 'reportCode', 'createdAt'])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.investorName is string && data.investorName.size() >= 1 && data.investorName.size() <= 100
+        && data.age is number && data.age >= 1 && data.age <= 120
+        && data.city is string && data.city.size() >= 1 && data.city.size() <= 80
+        && data.fundNames is list && data.fundNames.size() >= 1 && data.fundNames.size() <= 50 && data.fundNames[0] is string
+        && data.score is number && data.score >= 0 && data.score <= 100
+        && data.avgR3 is number && data.avgR3 >= -100 && data.avgR3 <= 500
+        && data.reportCode is string && data.reportCode.size() >= 1 && data.reportCode.size() <= 30 && data.reportCode.matches('^[A-Z0-9\\-]+$')
+        && data.createdAt is timestamp;
+    }
+
+    // User Profile (PII isolated strictly to owner)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && (!('email' in existing()) || incoming().email == existing().email)
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'phone', 'age', 'place', 'otherInfo', 'photoURL', 'language', 'theme', 'updatedAt']);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /portfolio/{itemId} {
+        allow get: if isValidId(userId) && isValidId(itemId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(itemId)
+          && isOwner(userId)
+          && isValidPortfolioItem(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(itemId)
+          && isOwner(userId)
+          && isValidPortfolioItem(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['fundName', 'amc', 'category', 'invested', 'currentValue', 'units', 'months', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(itemId) && isOwner(userId);
+      }
+
+      match /sips/{sipId} {
+        allow get: if isValidId(userId) && isValidId(sipId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(sipId)
+          && isOwner(userId)
+          && isValidSipPlan(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(sipId)
+          && isOwner(userId)
+          && isValidSipPlan(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['fundName', 'amount', 'frequency', 'expectedReturn', 'years', 'futureValue', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(sipId) && isOwner(userId);
+      }
+
+      match /goals/{goalId} {
+        allow get: if isValidId(userId) && isValidId(goalId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(goalId)
+          && isOwner(userId)
+          && isValidGoal(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(goalId)
+          && isOwner(userId)
+          && isValidGoal(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'targetAmount', 'savedAmount', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(goalId) && isOwner(userId);
+      }
+
+      match /expenses/{expenseId} {
+        allow get: if isValidId(userId) && isValidId(expenseId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(expenseId)
+          && isOwner(userId)
+          && isValidExpense(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(expenseId)
+          && isOwner(userId)
+          && isValidExpense(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'amount', 'frequency', 'category', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(expenseId) && isOwner(userId);
+      }
+
+      match /watchlist/{watchId} {
+        allow get: if isValidId(userId) && isValidId(watchId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(watchId)
+          && isOwner(userId)
+          && isValidSavedFundItem(incoming(), userId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(watchId) && isOwner(userId);
+      }
+
+      match /savedPlans/{planId} {
+        allow get: if isValidId(userId) && isValidId(planId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(planId)
+          && isOwner(userId)
+          && isValidSavedFundItem(incoming(), userId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(planId) && isOwner(userId);
+      }
+
+      match /cart/{cartId} {
+        allow get: if isValidId(userId) && isValidId(cartId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(cartId)
+          && isOwner(userId)
+          && isValidCartItem(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentUserExists(userId);
+        allow update: if isValidId(userId) && isValidId(cartId)
+          && isOwner(userId)
+          && isValidCartItem(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['sipAmount', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(cartId) && isOwner(userId);
+      }
+
+      match /reports/{reportId} {
+        allow get: if isValidId(userId) && isValidId(reportId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+        allow create: if isValidId(userId) && isValidId(reportId)
+          && isOwner(userId)
+          && isValidInvestorReport(incoming(), userId)
+          && incoming().createdAt == request.time
+          && parentUserExists(userId);
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(reportId) && isOwner(userId);
+      }
+    }
+  }
+}
